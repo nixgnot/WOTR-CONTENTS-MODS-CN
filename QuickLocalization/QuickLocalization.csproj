@@ -1,87 +1,58 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="GamePath.props" Condition="Exists('GamePath.props')" />
+  <Import Project="..\GamePath.props" Condition="!Exists('GamePath.props') And Exists('..\GamePath.props')" />
+  <Import Project="..\..\GamePath.props" Condition="!Exists('GamePath.props') And !Exists('..\GamePath.props') And Exists('..\..\GamePath.props')" />
 
   <PropertyGroup>
-    <!--
-			Enables the latest C# language features. Runtime features are limited by the .NET framework version, so some
-			features (e.g. Default Interfaces) are not available.
-		-->
+    <WrathInstallDir Condition="'$(WrathInstallDir)' == '' and '$(WrathPath)' != ''">$(WrathPath)</WrathInstallDir>
+    <WrathInstallDir Condition="'$(WrathInstallDir)' == ''">D:\SteamLibrary\steamapps\common\Pathfinder Second Adventure</WrathInstallDir>
     <LangVersion>latest</LangVersion>
-    <!-- Latest .NET version supported by Wrath / Unity -->
     <TargetFramework>net48</TargetFramework>
-    <!-- Needed to use publicized assembly -->
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    
     <AssemblyName>QuickLocalization</AssemblyName>
     <RootNamespace>QuickLocalization</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <AutoDeploy Condition="'$(AutoDeploy)' == ''">false</AutoDeploy>
+    <RestoreAdditionalProjectSources>https://api.nuget.org/v3/index.json;E:\Program\Caches\NuGet\packages</RestoreAdditionalProjectSources>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="QuickLocalization.Tests\**" />
+    <EmbeddedResource Remove="QuickLocalization.Tests\**" />
+    <None Remove="QuickLocalization.Tests\**" />
+    <Compile Remove="dist\**" />
+    <EmbeddedResource Remove="dist\**" />
+    <None Remove="dist\**" />
     <Compile Remove="lib\**" />
     <EmbeddedResource Remove="lib\**" />
     <None Remove="lib\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AssemblyPublicizer" Version="*">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="ILRepack.MSBuild.Task" Version="*" />
-    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" IncludeAssets="build; contentfiles" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Main Wrath Assembly, Publicized -->
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(SolutionDir)lib\Assembly-CSharp.dll</HintPath>
-    </Reference>
-
-    <!-- Wrath Assemblies -->
-    <Reference Include="Assembly-CSharp-firstpass.dll">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="Owlcat.Runtime.Core">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\Owlcat.Runtime.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="Owlcat.Runtime.UI">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\Owlcat.Runtime.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="Owlcat.Runtime.Validation">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\Owlcat.Runtime.Validation.dll</HintPath>
-    </Reference>
-    <Reference Include="Owlcat.Runtime.Visual">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\Owlcat.Runtime.Visual.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-
-    <!-- UMM & Harmony -->
-    <Reference Include="0Harmony">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\UnityModManager\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityModManager">
-      <HintPath>$(WrathPath)\Wrath_Data\Managed\UnityModManager\UnityModManager.dll</HintPath>
-    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Assembly-CSharp.dll" Publicize="true" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Owlcat.Runtime.Core.dll" Publicize="true" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Owlcat.Runtime.UI.dll" Publicize="true" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Owlcat.Runtime.Validation.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\Owlcat.Runtime.Visual.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\UnityEngine.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\UnityModManager\0Harmony.dll" Private="false" />
+    <Reference Include="$(WrathInstallDir)\Wrath_Data\Managed\UnityModManager\UnityModManager.dll" Publicize="true" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="assets">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="basictemplate_assets">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="Info.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -90,49 +61,14 @@
     </None>
   </ItemGroup>
 
-  <!-- Generates Assembly-CSharp_public.dll -->
-  <Target Name="Publicize" AfterTargets="Clean">
-    <ItemGroup>
-      <Assemblies Include="$(WrathPath)\Wrath_Data\Managed\Assembly-CSharp.dll" />
-      <PublicAssembly Include="$(SolutionDir)lib\Assembly-CSharp_public.dll" />
-      <RenamedAssembly Include="$(SolutionDir)lib\Assembly-CSharp.dll" />
-    </ItemGroup>
-
-    <RemoveDir Directories="$(SolutionDir)lib/" />
-    <PublicizeTask InputAssemblies="@(Assemblies)" OutputDir="$(SolutionDir)lib/" />
-    <!-- ILRepack requires the assembly name match the reference so remove _public -->
-    <Move SourceFiles="@(PublicAssembly)" DestinationFiles="@(RenamedAssembly)" />
-  </Target>
-
-  <!-- Automatically deploys the mod on build -->
-  <Target Name="Deploy" AfterTargets="Build">
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(AutoDeploy)' == 'true'">
     <ItemGroup>
       <Assembly Include="$(OutputPath)\$(AssemblyName).dll" />
       <ModConfig Include="$(OutputPath)\Info.json" />
       <ModLocalizationConfig Include="$(OutputPath)\config.json" />
-      <Assets Include="$(OutputPath)\*_assets" />
     </ItemGroup>
-
-    <Copy SourceFiles="@(Assembly)" DestinationFolder="$(WrathPath)\Mods\$(MSBuildProjectName)" />
-    <Copy SourceFiles="@(ModConfig)" DestinationFolder="$(WrathPath)\Mods\$(MSBuildProjectName)" />
-    <Copy SourceFiles="@(ModLocalizationConfig)" DestinationFolder="$(WrathPath)\Mods\$(MSBuildProjectName)" />
-    <Copy SourceFiles="@(Assets)" DestinationFolder="$(WrathPath)\Mods\$(MSBuildProjectName)" />
+    <Copy SourceFiles="@(Assembly)" DestinationFolder="$(WrathInstallDir)\Mods\$(MSBuildProjectName)" />
+    <Copy SourceFiles="@(ModConfig)" DestinationFolder="$(WrathInstallDir)\Mods\$(MSBuildProjectName)" />
+    <Copy SourceFiles="@(ModLocalizationConfig)" DestinationFolder="$(WrathInstallDir)\Mods\$(MSBuildProjectName)" />
   </Target>
-
-  <!-- Automatically creates a release zip -->
-  <Target Name="ZipRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-    <ItemGroup>
-      <Assembly Include="$(OutputPath)\$(AssemblyName).dll" />
-      <ModConfig Include="$(OutputPath)\Info.json" />
-      <ModLocalizationConfig Include="$(OutputPath)\config.json" />
-      <Assets Include="$(OutputPath)\*_assets" />
-    </ItemGroup>
-
-    <Copy SourceFiles="@(Assembly)" DestinationFolder="$(OutputPath)\$(AssemblyName)" />
-    <Copy SourceFiles="@(ModConfig)" DestinationFolder="$(OutputPath)\$(AssemblyName)" />
-    <Copy SourceFiles="@(ModLocalizationConfig)" DestinationFolder="$(OutputPath)\$(AssemblyName)" />
-    <Copy SourceFiles="@(Assets)" DestinationFolder="$(OutputPath)\$(AssemblyName)" />
-    <ZipDirectory SourceDirectory="$(OutputPath)\$(AssemblyName)" DestinationFile="$(OutputPath)\$(AssemblyName).zip" Overwrite="true" />
-  </Target>
-
 </Project>

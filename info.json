@@ -13,7 +13,21 @@
         "Settings.json",
         "Spells.json"
       ],
-      "lastUpdate": "2025-08-27T08:47:49.000000+0800"
+      "lastUpdate": "2025-08-27T00:47:49Z",
+      "fileHashes": {
+        "Archetypes.json": "2aa9b7c2e431392f574e275aca0682aa2274612c2020b4ffcc133d532e5a8eb6",
+        "BugFixes.json": "285386bcbda5b2338822b19266a2b90c6d87e9da18401f9148c69e469c11bcb7",
+        "ClassFeatures.json": "285386bcbda5b2338822b19266a2b90c6d87e9da18401f9148c69e469c11bcb7",
+        "Components.json": "285386bcbda5b2338822b19266a2b90c6d87e9da18401f9148c69e469c11bcb7",
+        "Features.json": "18e89e000d0dd08d0baaf97aa5ce4edb98aaaf7c2719e3a9a4ea881387567c9b",
+        "Homebrew.json": "8e1435d78e09b4ca2d24e212af993ce2b0aa91fdb77b0e35ef40d260ccbce660",
+        "Settings.json": "41be954985389bb819f8164c96b954c848653a55904f812b172393dd559c9693",
+        "Spells.json": "b5d3597812e603af3e58f0b5342a2c260fc780bbfcd1ff06afa3a4f529d4141e"
+      },
+      "modIds": [
+        "AddedFeats",
+        "AddedFeats_Recompile"
+      ]
     },
     {
       "desc": "人类替换特性 - 提供来自规则书的人类可选替换种族特性",
@@ -21,7 +35,13 @@
       "files": [
         "AlternateRacialTraits.json"
       ],
-      "lastUpdate": "2024-07-01T23:57:16.000000+0800"
+      "lastUpdate": "2024-07-01T15:57:16Z",
+      "fileHashes": {
+        "AlternateRacialTraits.json": "9e14cde365673e01f833ee7671e8a6cb900b8e7d5ec58437c97a0fa3e4d6294f"
+      },
+      "modIds": [
+        "AlternateRacialTraits"
+      ]
     },
     {
       "desc": "自动增长加值 - 引入变体规则，角色无需给予加值和属性的物品，将在等级成长过程中自动获得这些加值",
@@ -36,7 +56,20 @@
         "Settings.json",
         "UI.json"
       ],
-      "lastUpdate": "2023-11-25T22:26:00.000000+0800"
+      "lastUpdate": "2023-11-25T14:26:00Z",
+      "fileHashes": {
+        "Abilities.json": "496d2f9b9d4482ebf009c8db50f64650c29204891588de618a349db4bc5285d5",
+        "Attunement.json": "d58dda1671030abaa9d0ca2a4dee165a4a92c1bffbb4c9b819883472415f91a0",
+        "Items.json": "005d88f050d69c11f6ec415595ef6075505bec8468cc3a6821b6ca4a5df8b2e4",
+        "LegendaryArmor.json": "35d670d1c54f882f8445ff68f18cd84388d55994fe7da483a33e5560b3890aec",
+        "LegendaryGifts.json": "092d48a9db5a1ebd04e4f453d10f12cd318824455826ab4a4ef6348fd1bca02d",
+        "LegendaryWeapon.json": "5dcaeb317c87194b803e2858545017c5a5e9ab744bc1156f2142937acf41fedd",
+        "Settings.json": "b1e930b777115ac9d237cbd0df53fc54262b0aa65e45b170ee1f69f58a32355a",
+        "UI.json": "fe3342b8c55b97e3a93783d8596ad4888bba97e3887586d2923701dafe74c022"
+      },
+      "modIds": [
+        "AutomaticBonusProgression"
+      ]
     },
     {
       "desc": "更多背景 - 修改了大量原版背景，还加入几个新背景，包括奥法技工、骑士、终焉之墙骑士团等",
@@ -44,7 +77,13 @@
       "files": [
         "zhCN.json"
       ],
-      "lastUpdate": "2024-08-17T07:22:48.000000+0800"
+      "lastUpdate": "2024-08-16T23:22:48Z",
+      "fileHashes": {
+        "zhCN.json": "0a3c9498bc9c74f07237bc667fb3e22e926ec9e14f231499867c0bb9d73a352b"
+      },
+      "modIds": [
+        "BetterBackgrounds"
+      ]
     },
     {
       "desc": "拳师职业 - 加入了Brawler拳师职业",
@@ -52,7 +91,13 @@
       "files": [
         "Brawler.json"
       ],
-      "lastUpdate": "2024-07-04T21:11:45.000000+0800"
+      "lastUpdate": "2024-07-04T13:11:45Z",
+      "fileHashes": {
+        "Brawler.json": "7b4da7f4f226c61ba9d1651dbd8ec36efea529a5782107ecd178bef4f84a183e"
+      },
+      "modIds": [
+        "BrawlerClassWrath"
+      ]
     },
     {
       "desc": "法师虚学派 - 增加了法师的虚学派",
@@ -60,7 +105,14 @@
       "files": [
         "BrokenFeatures.json"
       ],
-      "lastUpdate": "2023-03-12T17:54:48.000000+0800"
+      "lastUpdate": "2023-03-12T09:54:48Z",
+      "fileHashes": {
+        "BrokenFeatures.json": "e1cd4608ff404340806c60e4429d0491cc06bc05e4e5717b7a164813a8c7b63e"
+      },
+      "modIds": [
+        "CyniikalBrokenFeatures",
+        "BrokenFeatures"
+      ]
     },
     {
       "desc": "BubbleTweaks - 游戏微调和平衡性修改",
@@ -68,7 +120,13 @@
       "files": [
         "BubbleTweaks.json"
       ],
-      "lastUpdate": "2023-03-24T23:44:35.000000+0800"
+      "lastUpdate": "2023-03-24T15:44:35Z",
+      "fileHashes": {
+        "BubbleTweaks.json": "55717460eab453e24a7491c26633d1e130683e35faca0dee57445039d281f69c"
+      },
+      "modIds": [
+        "BubbleTweaks"
+      ]
     },
     {
       "desc": "CO+扩展 - 大型MOD，增加很多新内容，法术专长为主，包括多种变体和职业特性",
@@ -83,7 +141,20 @@
         "Settings.json",
         "Spells.json"
       ],
-      "lastUpdate": "2023-12-01T22:29:16.000000+0800"
+      "lastUpdate": "2023-12-01T14:29:16Z",
+      "fileHashes": {
+        "Archetypes.json": "630190edc80e2daa55bb290bd0e2d7b815379ed2bf24df61e9128ae1f27d4f09",
+        "BugFixes.json": "573cc8ca1aa0808dfc83d938fe5d17f0b20197b7e4a0f659b69cc51e89511723",
+        "ClassFeatures.json": "0fab99ed56926030f53a8cbabcebc9fcfa5dd09df521fec78522aebd47f60df5",
+        "Components.json": "db24aa6660217b3be8076558051eff6b538178b28eaabf7844d953c662f052d1",
+        "Feats.json": "e70d8f55021e8a43f30e85778666ef76b41e68e5d2eaafa730514b08ecb0522a",
+        "Homebrew.json": "f4118ab1dcb7c084baf5ab0fec9466decb36c3d84ff6ddb60a29d66b7600ec67",
+        "Settings.json": "f14ee29ba28b14b7e6dd445f12f283f37825732ca3ec896c16bdb8c73268698d",
+        "Spells.json": "c07c0942c6d2a1b06214b54a217b16ed860f0bcfba45b56f7e3380b0d62410e1"
+      },
+      "modIds": [
+        "CharacterOptionsPlus"
+      ]
     },
     {
       "desc": "神圣圣徒 - 新增先知变体神圣圣徒",
@@ -91,7 +162,13 @@
       "files": [
         "Commander.json"
       ],
-      "lastUpdate": "2024-08-17T08:37:22.000000+0800"
+      "lastUpdate": "2024-08-17T00:37:22Z",
+      "fileHashes": {
+        "Commander.json": "49554d732f61808d5c058e02e22677b3d76dee5aceb5dca5e87f5d12c2a5dbf3"
+      },
+      "modIds": [
+        "Commander"
+      ]
     },
     {
       "desc": "Cowboys&Demons - 增加枪械及配套职业",
@@ -99,7 +176,14 @@
       "files": [
         "Cowboys&Demons.json"
       ],
-      "lastUpdate": "2026-09-06T18:59:34.000000+0800"
+      "lastUpdate": "2026-09-06T10:59:34Z",
+      "fileHashes": {
+        "Cowboys&Demons.json": "ac3b386994f08242d30b2b6b3b8912c0b89fcf8ea1bdd833ed1bac7d66481008"
+      },
+      "modIds": [
+        "Cowboys&Demons",
+        "CowboysAndDemons"
+      ]
     },
     {
       "desc": "死亡骑士 - 添加以魔兽世界中的死亡骑士为原型的反圣武士变体",
@@ -107,7 +191,13 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2025-02-27T21:07:28.000000+0800"
+      "lastUpdate": "2025-02-27T13:07:28Z",
+      "fileHashes": {
+        "LocalizedStrings.json": "cef7e3abe8c4c616f70432952b2fc32cf01d0275f6ef651ec06a7dacd23f8283"
+      },
+      "modIds": [
+        "Deathknight"
+      ]
     },
     {
       "desc": "DragonChanges - 对龙类相关内容进行调整和改进",
@@ -115,7 +205,13 @@
       "files": [
         "DragonChanges.json"
       ],
-      "lastUpdate": "2026-09-08T00:43:22.000000+0800"
+      "lastUpdate": "2026-09-07T16:43:22Z",
+      "fileHashes": {
+        "DragonChanges.json": "7ba771f8eb39141dafa6c810f49b18a5031a7e8c441010594cae91f039d6d481"
+      },
+      "modIds": [
+        "DragonChanges"
+      ]
     },
     {
       "desc": "DragonFix - 修复龙类相关的BUG和问题",
@@ -123,7 +219,14 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2025-06-30T23:09:24.000000+0800"
+      "lastUpdate": "2025-06-30T15:09:24Z",
+      "fileHashes": {
+        "LocalizedStrings.json": "d90d3b92b0945126c19bfb5d498686fa69a16e02774d25b000da282a1490cd2c"
+      },
+      "modIds": [
+        "DragonFixes",
+        "DragonFix"
+      ]
     },
     {
       "desc": "Ebon的内容mod - Ebon制作的内容扩展MOD",
@@ -131,7 +234,14 @@
       "files": [
         "EbonsContentMod.json"
       ],
-      "lastUpdate": "2025-02-02T19:13:31.000000+0800"
+      "lastUpdate": "2025-02-02T11:13:31Z",
+      "fileHashes": {
+        "EbonsContentMod.json": "d9aec6e66ec20b3f3d07626eeefe37165bf0e980cace7cdb04446bb2574bdf64"
+      },
+      "modIds": [
+        "EbonsContentMod",
+        "EbonsContent"
+      ]
     },
     {
       "desc": "持久重置 - 对持久相关机制进行重制和调整",
@@ -139,7 +249,13 @@
       "files": [
         "EnduringRework.json"
       ],
-      "lastUpdate": "2024-11-16T13:46:20.000000+0800"
+      "lastUpdate": "2024-11-16T05:46:20Z",
+      "fileHashes": {
+        "EnduringRework.json": "8a8892b406ab0da1efe971fac0c7d4756219d6a03b81b67990956f6975e0ec87"
+      },
+      "modIds": [
+        "EnduringRework"
+      ]
     },
     {
       "desc": "FinessableSabers - 使军刀类武器可以使用武器娴熟专长",
@@ -147,7 +263,13 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2024-06-19T19:42:23.000000+0800"
+      "lastUpdate": "2024-06-19T11:42:23Z",
+      "fileHashes": {
+        "LocalizedStrings.json": "375f78618f9e16b2e9588ac85943de6cab454c0c20344060ca56311eb5bec738"
+      },
+      "modIds": [
+        "FinessableSabers"
+      ]
     },
     {
       "desc": "半身人游击者 - 新增半身人游击者相关内容",
@@ -155,7 +277,13 @@
       "files": [
         "HalflingPartisan.json"
       ],
-      "lastUpdate": "2024-08-14T20:57:40.000000+0800"
+      "lastUpdate": "2024-08-14T12:57:40Z",
+      "fileHashes": {
+        "HalflingPartisan.json": "0c21c9ec96e741f0bbea396ee6643011d9003ed7fc894193828716718a7e38ed"
+      },
+      "modIds": [
+        "HalflingPartisan"
+      ]
     },
     {
       "desc": "房规变体 - 提供大量自制的职业变体选项",
@@ -165,7 +293,15 @@
         "NinjazhCN.json",
         "zhCN.json"
       ],
-      "lastUpdate": "2025-09-17T19:39:02.000000+0800"
+      "lastUpdate": "2025-09-17T11:39:02Z",
+      "fileHashes": {
+        "ACTestingGrounds.json": "50cd74ec7f3215012aa12ef3a7b2484d3bd54350abdd82ae2d134c6175fb3471",
+        "NinjazhCN.json": "938dd1f717ee58019acc2539815c4af9ac8ccec000937c83f7995e3f51a7a112",
+        "zhCN.json": "8240f78e1176422b37d464dc0c2e684170dd9848f7815e9a69754e403c08cb62"
+      },
+      "modIds": [
+        "HomebrewArchetypes"
+      ]
     },
     {
       "desc": "3.5e邪术师 - 移植并改编DND3.5E的邪术师到WOTR，增加原邪术师职业和相关专长",
@@ -173,7 +309,13 @@
       "files": [
         "HomebrewWarlock.json"
       ],
-      "lastUpdate": "2024-07-20T21:41:57.000000+0800"
+      "lastUpdate": "2024-07-20T13:41:57Z",
+      "fileHashes": {
+        "HomebrewWarlock.json": "1bf21707056f93991a6297350bc045cbb3862779ff62537a7c1be3abcf003f35"
+      },
+      "modIds": [
+        "HomebrewWarlock"
+      ]
     },
     {
       "desc": "自定义爱乌 - 允许自定义爱乌的成长和发展",
@@ -181,7 +323,13 @@
       "files": [
         "LevelableAivu.json"
       ],
-      "lastUpdate": "2024-07-11T21:38:33.000000+0800"
+      "lastUpdate": "2024-07-11T13:38:33Z",
+      "fileHashes": {
+        "LevelableAivu.json": "84968f1203822b2ee842435037e333139492761eb3a86035023e5bbced87c7e2"
+      },
+      "modIds": [
+        "LevelableAivu"
+      ]
     },
     {
       "desc": "魔法军械库 - 新增两个装备：弱效猛力投掷腰带和驴背短衫",
@@ -189,7 +337,13 @@
       "files": [
         "MagicArmory.json"
       ],
-      "lastUpdate": "2024-05-05T08:52:13.000000+0800"
+      "lastUpdate": "2024-05-05T00:52:13Z",
+      "fileHashes": {
+        "MagicArmory.json": "5b104e3b78f4de61a78be6058a2c53ef7c06fc86c294418ad79678751eabd66d"
+      },
+      "modIds": [
+        "MagicArmory"
+      ]
     },
     {
       "desc": "通灵者 - 增加通灵者职业",
@@ -197,7 +351,13 @@
       "files": [
         "MediumClass.json"
       ],
-      "lastUpdate": "2026-09-25T03:26:06.000000+0800"
+      "lastUpdate": "2026-09-24T19:26:06Z",
+      "fileHashes": {
+        "MediumClass.json": "e349bdda03b06e1460a7a13ec36d971e58cd49b9e3a77273065226ce160235b8"
+      },
+      "modIds": [
+        "MediumClass"
+      ]
     },
     {
       "desc": "催眠师 - 增加催眠师职业及变体：迷踪侠、欺诈怪客等",
@@ -209,7 +369,17 @@
         "Homebrew.json",
         "Settings.json"
       ],
-      "lastUpdate": "2024-08-02T12:07:46.000000+0800"
+      "lastUpdate": "2024-08-02T04:07:46Z",
+      "fileHashes": {
+        "Archetypes.json": "3c39f7592b4585d22f0f22e56d111ca4e8b37eb867ea1e3f0dace010be46ebfe",
+        "ClassFeatures.json": "67f74a6b615bfc9a652b5f2587b86ba6fe11840c46951790a819ed969a90ed70",
+        "Features.json": "8e6c3b567842ecc7de8e3ec7d2cc17495212770aa4ceb076f5764fe6017ba019",
+        "Homebrew.json": "3faa52af2cea9a4d74b83891fe99653b6bcf42252deb141fcfc046e72523ae10",
+        "Settings.json": "29e1e1cd9b1bb2da211c5b41832d4b91625663cd9936096ee362780bd216834d"
+      },
+      "modIds": [
+        "Mesmerist"
+      ]
     },
     {
       "desc": "MPE扩展 - 游戏风格扩展MOD，增加新的游戏玩法和选项",
@@ -217,7 +387,13 @@
       "files": [
         "MorvarchsPlaystyleExpansions.json"
       ],
-      "lastUpdate": "2023-06-05T19:21:04.000000+0800"
+      "lastUpdate": "2023-06-05T11:21:04Z",
+      "fileHashes": {
+        "MorvarchsPlaystyleExpansions.json": "f73d1627a8d1847473351f16e96d734eb291ec9e146a582200173d11b1d60459"
+      },
+      "modIds": [
+        "MorvarchsPlaystyleExpansions"
+      ]
     },
     {
       "desc": "神秘骚乱 - 大型内容扩展MOD，增加神秘相关的法术、能力和机制",
@@ -225,7 +401,13 @@
       "files": [
         "MysticalMayhem.json"
       ],
-      "lastUpdate": "2025-03-17T22:20:37.000000+0800"
+      "lastUpdate": "2025-03-17T14:20:37Z",
+      "fileHashes": {
+        "MysticalMayhem.json": "ebedf038275d40c766d29b302c75dd111d7ac9be0191312b62a113a9ab205e72"
+      },
+      "modIds": [
+        "MysticalMayhem"
+      ]
     },
     {
       "desc": "九剑 - 添加来自DND中九剑的武技系统，包含专长和武技，所有武技无需准备可自由使用",
@@ -233,7 +415,14 @@
       "files": [
         "Nine Swords.json"
       ],
-      "lastUpdate": "2026-06-09T13:54:33.000000+0800"
+      "lastUpdate": "2026-06-09T05:54:33Z",
+      "fileHashes": {
+        "Nine Swords.json": "246290e17cc7b00608a3b8150bb663f7e25e909263f53ec6d554843ac258cd63"
+      },
+      "modIds": [
+        "VoidHeadWOTRNineSwords",
+        "Nine Swords"
+      ]
     },
     {
       "desc": "战争之路 - 添加第三方资源战争之路中的武技系统，包含多种武术流派、击技和架势",
@@ -243,7 +432,15 @@
         "RadiantDawn.json",
         "VeiledMoon.json"
       ],
-      "lastUpdate": "2023-12-31T22:13:16.000000+0800"
+      "lastUpdate": "2023-12-31T14:13:16Z",
+      "fileHashes": {
+        "Main.json": "6dd899ede0296033cc923a7932c5e697f7bf7a5753a62338f3b353c8dd2eb6ff",
+        "RadiantDawn.json": "5b37cc24727c580e95c126dcf7a7b9847a9839b4da7e6bd20f4f9fdfd3a38fcf",
+        "VeiledMoon.json": "764c78e3d12446b181ad54c07c76a235da62f0fe9b1c86455e2a153e5459530e"
+      },
+      "modIds": [
+        "PathofWar"
+      ]
     },
     {
       "desc": "灵能MOD - 增加了灵能内容，目前增加了魂刃基础职业和少量灵能专长，仍在开发阶段",
@@ -251,7 +448,13 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2024-07-19T22:48:08.000000+0800"
+      "lastUpdate": "2024-07-19T14:48:08Z",
+      "fileHashes": {
+        "LocalizedStrings.json": "81b04850fcfb2a2bf4465d42e831d187275bf2d82aa416ac010a5e3cf8f1ba86"
+      },
+      "modIds": [
+        "Psionics"
+      ]
     },
     {
       "desc": "RespecMod - 提供角色重新分配属性点和技能点的功能",
@@ -259,7 +462,14 @@
       "files": [
         "RespecMod.json"
       ],
-      "lastUpdate": "2024-04-06T16:06:14.000000+0800"
+      "lastUpdate": "2024-04-06T08:06:14Z",
+      "fileHashes": {
+        "RespecMod.json": "861134d6647b05bd8a070840740d87a693e67791883c8260dac17e0b2e043f7a"
+      },
+      "modIds": [
+        "RespecWrath",
+        "RespecMod"
+      ]
     },
     {
       "desc": "SmolCraft - 小型制作和生活系统扩展",
@@ -267,7 +477,13 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2024-04-19T20:43:05.000000+0800"
+      "lastUpdate": "2024-04-19T12:43:05Z",
+      "fileHashes": {
+        "LocalizedStrings.json": "71df2e90cda6f0309ff3b26b31c04264f116cc1612b13289cd6c2f6e1be98d31"
+      },
+      "modIds": [
+        "SmolCraft"
+      ]
     },
     {
       "desc": "游荡剑客 - 增加基础职业游荡剑客及变体：灵感之刃、灵使剑客、花间诗剑、雷斯兰暴徒",
@@ -275,7 +491,13 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2025-01-20T20:31:05.000000+0800"
+      "lastUpdate": "2025-01-20T12:31:05Z",
+      "fileHashes": {
+        "LocalizedStrings.json": "22e8cfa290a64408bb65a47836fca5c3f8eb88f29bbe66f7c02b13bc6fb82387"
+      },
+      "modIds": [
+        "Swashbuckler"
+      ]
     },
     {
       "desc": "切换投掷 - 小型MOD，持有匕首和星刃时会多出开关型能力，可以自由在远程使用和近战使用间切换",
@@ -283,7 +505,13 @@
       "files": [
         "ToggleableThrowingWeapons.json"
       ],
-      "lastUpdate": "2023-03-11T17:40:32.000000+0800"
+      "lastUpdate": "2023-03-11T09:40:32Z",
+      "fileHashes": {
+        "ToggleableThrowingWeapons.json": "bed10c3e51669a31890602de5faf91c1e45ef94a1cc9df873edb8a83e16aef4c"
+      },
+      "modIds": [
+        "ToggleableThrowingWeapons"
+      ]
     },
     {
       "desc": "原创魔战 - 训练有素的魔战士和传承者变体",
@@ -291,7 +519,14 @@
       "files": [
         "Trained Magus&Scion.json"
       ],
-      "lastUpdate": "2024-06-23T08:25:02.000000+0800"
+      "lastUpdate": "2024-06-23T00:25:02Z",
+      "fileHashes": {
+        "Trained Magus&Scion.json": "46e0c97900332fa9f6cf962725353666c7284b4b1ecb7efd213adfce1328d94b"
+      },
+      "modIds": [
+        "Trained Magus&Scion",
+        "TrainedMagusAndScion"
+      ]
     },
     {
       "desc": "施法者变体 - 新增多种施法者职业的变体选项",
@@ -305,7 +540,19 @@
         "Settings.json",
         "Weapons.json"
       ],
-      "lastUpdate": "2023-11-25T22:27:59.000000+0800"
+      "lastUpdate": "2023-11-25T14:27:59Z",
+      "fileHashes": {
+        "Archetypes.json": "9463b07ef0d6ae355b7bc281f36124f9fa47b878ffbc0aa77d1070fbd075b8ac",
+        "ClassFeatures.json": "b423bb45501e0fa49d3b77e635f800a29f1fdcf5a58e00c7e04a7ff7833045f2",
+        "Classes.json": "32e507c4cbb79a894cb0a88afd6b37d879ddee6a93b3ac641e9a9465874c3481",
+        "Feats.json": "b423bb45501e0fa49d3b77e635f800a29f1fdcf5a58e00c7e04a7ff7833045f2",
+        "Homebrew.json": "ea16822dce012b7179ef5713f990bdaf884a73b95738b3c0ae749f72bd675f0a",
+        "Settings.json": "349cf3da513defa065103aff25956829ac4912c9506477e299dec38f8a4c71b7",
+        "Weapons.json": "df7c0e711e6eb5343973eb79c176b236077084ec729cffa90140d59ac9304f01"
+      },
+      "modIds": [
+        "TransfiguredCasterArchetypes"
+      ]
     },
     {
       "desc": "召唤师 - 添加召唤师职业，包含进化召唤神话能力和相关法术",
@@ -320,7 +567,20 @@
         "Spells.json",
         "Units.json"
       ],
-      "lastUpdate": "2025-02-02T19:06:54.000000+0800"
+      "lastUpdate": "2025-02-02T11:06:54Z",
+      "fileHashes": {
+        "CharacterClasses.json": "7c97918713e60c626d77f23851e71e6a6e87bf8c92f0683341a2e1e21a13ce52",
+        "Features.json": "d68d32923dac1933b065b6b92a8fff94e2dfc4d92847177491f26ee6e8d8ce18",
+        "Other.json": "5cada29124805d8e0454dc5b67225bbf87075cffd53418e9c56f674708220e2c",
+        "Progression.json": "db77ee2729fefa35a582f6b1c7ff8f0e8cd79fcfaceab812ebe77ae86fe54452",
+        "Scrolls.json": "1d1ba423acf6f297788daacca2c2c1e249f1635570977b88d6020aea73c4be61",
+        "Settings.json": "4d32d2958b16c179044bb08f34a69775c308147e45ab244b7e9eb572af47c700",
+        "Spells.json": "75cd9cacdda03a5560eb71a4537b22e8e11eedaf80f51d4fb80129e5a48f312b",
+        "Units.json": "211c7e3fbcc42a0675b0b9ba124268f8fc2f0e33aad8114e55dd7bf12724e1fb"
+      },
+      "modIds": [
+        "WOTR_MAKING_FRIENDS"
+      ]
     },
     {
       "desc": "金龙/恶魔/魔鬼重做 - 对神话道途进行重制和平衡调整",
@@ -330,7 +590,17 @@
         "WOTR_PATH_OF_HELL.json",
         "WOTR_PATH_OF_RAGE.json"
       ],
-      "lastUpdate": "2024-05-01T17:25:42.000000+0800"
+      "lastUpdate": "2024-05-01T09:25:42Z",
+      "fileHashes": {
+        "WOTR_PATH_OF_BLING.json": "372d95b52a7246da5902a70b357eca2415ba1714931771ea5df4123be279e8f0",
+        "WOTR_PATH_OF_HELL.json": "e8d31bb919c15911c21f733e83d91a129f60196f45773f7a54845fc96d79ecab",
+        "WOTR_PATH_OF_RAGE.json": "7bdbc8c85d41d059bc3647954f1abd29144d9d6f4a63aff579793790c34e4fa3"
+      },
+      "modIds": [
+        "WOTR_PATH_OF_BLING",
+        "WOTR_PATH_OF_RAGE",
+        "WOTR_PATH_OF_HELL"
+      ]
     },
     {
       "desc": "World Crawl - 超大型重置Mod，几乎成为全新游戏",
@@ -338,7 +608,14 @@
       "files": [
         "WorldCrawl.json"
       ],
-      "lastUpdate": "2026-11-13T01:42:39.000000+0800"
+      "lastUpdate": "2026-11-12T17:42:39Z",
+      "fileHashes": {
+        "WorldCrawl.json": "2c62a5c0510bb9a289e2fc248ffdc7ec81db89d05edd803365afe503fc545421"
+      },
+      "modIds": [
+        "WorldCrawl",
+        "WrathScaling"
+      ]
     }
   ],
   "TTTLocalizationList": [
@@ -348,7 +625,13 @@
       "files": [
         "ExpandedContent(Fix).json"
       ],
-      "lastUpdate": "2026-09-06T18:54:50.000000+0800"
+      "lastUpdate": "2026-09-06T10:54:50Z",
+      "fileHashes": {
+        "ExpandedContent(Fix).json": "458e112214a5d814e85dd9b1ddcb86918a64a53302f9c6643df69302e7f29f4e"
+      },
+      "modIds": [
+        "ExpandedContent"
+      ]
     },
     {
       "desc": "异世界主角 - 提供异世界风格的角色创建和游戏体验",
@@ -356,7 +639,13 @@
       "files": [
         "IsekaiMod.json"
       ],
-      "lastUpdate": "2023-07-01T09:32:05.000000+0800"
+      "lastUpdate": "2023-07-01T01:32:05Z",
+      "fileHashes": {
+        "IsekaiMod.json": "caf7e4f79ca8ab815b74519aaa160c5a00143fe4a3f5d809cdc385da2854c674"
+      },
+      "modIds": [
+        "IsekaiMod"
+      ]
     },
     {
       "desc": "MCE内容扩展 - 增加反圣武士职业及变体、职业特性、专长、法术等新内容",
@@ -364,7 +653,13 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2025-07-09T13:49:20.000000+0800"
+      "lastUpdate": "2025-07-09T05:49:20Z",
+      "fileHashes": {
+        "LocalizationPack.json": "45a8f8a2755a0486015ae0ee4008dcc4c4f2c6279037a6367b1e42c25b564e24"
+      },
+      "modIds": [
+        "MicroscopicContentExpansion"
+      ]
     },
     {
       "desc": "牛头人种族 - 新增牛头人种族",
@@ -372,7 +667,13 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2023-06-26T19:55:27.000000+0800"
+      "lastUpdate": "2023-06-26T11:55:27Z",
+      "fileHashes": {
+        "LocalizationPack.json": "dbd7dea3e61987dff16d7f659e8f7e99ff889f18bb75b3c25fa93c36a5b3244b"
+      },
+      "modIds": [
+        "MinosRace"
+      ]
     },
     {
       "desc": "神话秘术 - 为秘术师职业添加神话能力和扩展内容",
@@ -380,7 +681,13 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2023-07-14T22:07:57.000000+0800"
+      "lastUpdate": "2023-07-14T14:07:57Z",
+      "fileHashes": {
+        "LocalizationPack.json": "d7cbe6ac0cb87cf540138b2eaaec0300763090eb6443dfdffec9a1070c72cd6a"
+      },
+      "modIds": [
+        "MythicArcanist"
+      ]
     },
     {
       "desc": "物品扩展 - 主要增加物品，包括约40件前作装备和10件新物品，修复辉光最终形态附魔效果",
@@ -388,7 +695,13 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2023-03-18T12:32:55.000000+0800"
+      "lastUpdate": "2023-03-18T04:32:55Z",
+      "fileHashes": {
+        "LocalizationPack.json": "02dd23a54303d85933c8e3085f78029f0aab6b3bc63956ee08ae393a8bf4768b"
+      },
+      "modIds": [
+        "SparsSorcerousSundries"
+      ]
     },
     {
       "desc": "TTT基础 - 提到正义之怒MOD就必定会提到TTT，新增海量游戏内容，包括变体、巅峰、法术、专长、种族、背景等，对原版做出大量修改和修复",
@@ -396,7 +709,13 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2024-07-05T18:49:06.000000+0800"
+      "lastUpdate": "2024-07-05T10:49:06Z",
+      "fileHashes": {
+        "LocalizationPack.json": "15cdec7c1aba90727ec1f5db673b4fe65221267d3fd6efddad4f6ff4f8dc0fb1"
+      },
+      "modIds": [
+        "TabletopTweaks-Base"
+      ]
     },
     {
       "desc": "TTT神话扩展 - TTT的扩展附件，主要集中在神话道途的修改，对神话能力、神话专长、道途均有修改",
@@ -404,7 +723,13 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2025-10-20T21:15:20.000000+0800"
+      "lastUpdate": "2025-10-20T13:15:20Z",
+      "fileHashes": {
+        "LocalizationPack.json": "1b4b9a3bfdb55f64b885387a07f6e6c10f5cecc38cac7149afe2d451fe67b235"
+      },
+      "modIds": [
+        "TabletopTweaks-Reworks"
+      ]
     },
     {
       "desc": "TTT夹击扩展 - TTT的新扩展附件，主要集中在夹击规则的修改，恢复了桌面规则对夹击角度的要求，同时增加了相关专长",
@@ -412,7 +737,13 @@
       "files": [
         "TabletopTweaks-Flanking.json"
       ],
-      "lastUpdate": "2023-04-05T09:53:40.000000+0800"
+      "lastUpdate": "2023-04-05T01:53:40Z",
+      "fileHashes": {
+        "TabletopTweaks-Flanking.json": "4f0836f3851eafa5557de5412065e2dc0fe81b197721250d44a406f6834a9602"
+      },
+      "modIds": [
+        "TabletopTweaks-Flanking"
+      ]
     },
     {
       "desc": "TOTF扩展 - 大型MOD，增加很多新内容，包括物品、法术等，重要改动：驱散魔法类现在成为了安全法术",
@@ -420,7 +751,13 @@
       "files": [
         "TomeOfTheFirebird.json"
       ],
-      "lastUpdate": "2025-02-03T09:58:17.000000+0800"
+      "lastUpdate": "2025-02-03T01:58:17Z",
+      "fileHashes": {
+        "TomeOfTheFirebird.json": "60340fe03e40fc32d6e8f283b5adae0aef39f2b6fd19c2478c8674e67572fd8b"
+      },
+      "modIds": [
+        "TomeOfTheFirebird"
+      ]
     }
   ]
 }

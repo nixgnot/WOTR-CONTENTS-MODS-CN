@@ -1,0 +1,63 @@
+name: Sync QuickLocalization Release Manifests
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.5.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync-manifests:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout main
+      uses: actions/checkout@v4
+      with:
+        ref: main
+        token: ${{ secrets.GITHUB_TOKEN }}
+        persist-credentials: true
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Determine release info
+      id: rel
+      shell: bash
+      run: |
+        if [ "${{ github.event_name }}" = "release" ]; then
+          echo "version=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          cat << 'EOF' > /tmp/ql_changelog.txt
+        ${{ github.event.release.body }}
+        EOF
+        else
+          echo "version=${{ github.event.inputs.version }}" >> "$GITHUB_OUTPUT"
+          echo "QuickLocalization v${{ github.event.inputs.version }}" > /tmp/ql_changelog.txt
+        fi
+
+    - name: Update manifests
+      run: |
+        python QuickLocalization/scripts/update_release_manifests.py \
+          --version "${{ steps.rel.outputs.version }}" \
+          --changelog-file /tmp/ql_changelog.txt
+
+    - name: Commit and push if changed
+      run: |
+        if git diff --quiet HEAD -- QuickLocalization/Info.json QuickLocalization/Repository.json QuickLocalization/ModFinderManifest.json; then
+          echo "Manifests already up to date."
+          exit 0
+        fi
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add QuickLocalization/Info.json QuickLocalization/Repository.json QuickLocalization/ModFinderManifest.json
+        git commit -m "chore(QuickLocalization): sync release manifests for ${{ steps.rel.outputs.version }}"
+        git push

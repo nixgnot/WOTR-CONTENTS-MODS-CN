@@ -5,17 +5,17 @@ on:
     branches: [ main ]
     paths:
       - 'QuickLocalization用汉化文本/**'
+      - 'update_info.py'
   workflow_dispatch:
 
-# 添加权限设置
 permissions:
-  contents: write  # 允许写入仓库内容
-  actions: read    # 允许读取actions
+  contents: write
+  actions: read
 
 jobs:
   update-info:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -23,35 +23,34 @@ jobs:
         fetch-depth: 0
         token: ${{ secrets.GITHUB_TOKEN }}
         persist-credentials: true
-    
+
     - name: Setup Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.x'
-    
+
     - name: Update info.json
-      run: python update_info.py
-    
+      run: |
+        python update_info.py
+        python update_info.py --self-test
+
     - name: Check for changes
       id: check_changes
       run: |
         if git diff --quiet HEAD -- info.json; then
-          echo "no_changes=true" >> $GITHUB_OUTPUT
+          echo "no_changes=true" >> "$GITHUB_OUTPUT"
           echo "info.json 没有变化"
         else
-          echo "no_changes=false" >> $GITHUB_OUTPUT
+          echo "no_changes=false" >> "$GITHUB_OUTPUT"
           echo "info.json 有变化"
           git diff --stat HEAD -- info.json
         fi
-    
+
     - name: Commit and push changes
       if: steps.check_changes.outputs.no_changes == 'false'
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
         git add info.json
-        git commit -m "自动更新 info.json 文件信息
-
-        - 更新文件列表和最后修改时间
-        - 检测到的变化: $(git diff --name-only HEAD~1 HEAD | grep 'QuickLocalization用汉化文本/' | wc -l) 个文件"
+        git commit -m "自动更新 info.json 文件信息"
         git push

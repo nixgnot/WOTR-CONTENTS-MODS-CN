@@ -59,6 +59,7 @@
 + ModFinder可以在[这里](https://github.com/Pathfinder-WOTR-Modding-Community/ModFinder)下载
 + ModFinder为绿色工具，可以在任何路径打开（但是最好不要用中文路径），会自动识别正义之怒的安装位置
 + ModFinder在启动时可能会出现弹框错误，发生此种情况多半是Github访问失败的导致的，请参照下一节解决
++ **QuickLocalization** 已适配 **UMM（Repository.json）** 与 **ModFinder（ExternalManifest）** 自动更新；升级本体时仅替换程序集与配置，不会覆盖你的个人汉化文件夹和设置
 
 ### GITHUB访问和MOD下载
 + 在国内很多网络环境，Github访问都存在一定抽风现象，会出现时不时打开失败。通常刷新就可以解决。如果实在问题严重，[Watt Toolkit](https://steampp.net/)可以帮到你。
@@ -98,17 +99,20 @@
 + 本工具是一个“外挂式”汉化工具，用于在其他MOD载入后，再外挂载入语言文件，实现不需要修改原MOD就能实现外挂汉化
 + 只要原MOD更新后没有修改语言文件，汉化也不会受到更新影响
 + 且本工具可以实现在游戏启动中动态重载文本，来帮助进行所见即所得的汉化或修改汉化文件错误
-+ 在[Release页面](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)可以找到最新QuickLocalization下载
++ 在[Release页面](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)可以找到最新QuickLocalization下载（亦支持通过 **UMM / ModFinder** 检测更新）
 + 在[这里](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/blob/main/QL%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md)可以阅读QuickLocalization的详细使用说明
 
-> 本MOD由@magicskysword制作，适用版本为WOTR 2.1<br>
-> 该版本为临时版本，不保证完善。但该MOD不涉及任何存档操作，不会对游戏本身造成任何影响。
+> 本MOD原版由 **@magicskysword** 制作，现持续维护并适配最新版本《开拓者：正义之怒》（2.7.0x）<br>
+> 本MOD不涉及任何存档修改，不会对游戏本体存档造成任何影响。
 
-+ UMM安装后，找到游戏文件夹下\Mods\QuickLocalization
-+ 新建一个**Localization**文件夹和一个**TTTLocalization**文件夹，然后放入汉化文件。
-+ 具体放入哪个文件夹和MOD本身本地化格式有关，此处我分享的文件已经分别放好了位置，请注意不要放错文件夹。
-+ 建议直接使用**code**按钮中的**Download Zip**打包下载所有附件。如果你没有安装汉化文件对应的MOD，不会影响实际运行但是QL会出现警告。觉得碍眼可以手动删除多余的汉化文件。
-+ 外挂汉化文件需为JSON格式，文件名不限（建议建立子文件夹并妥善命名，方便管理）
++ **快速上手（推荐，游戏内在线更新）：**
+  1. 使用 UMM 或 ModFinder 安装 **QuickLocalization** 后正常启动游戏。
+  2. 在游戏内按 `Ctrl+F10` 呼出 UMM 面板，打开 **QuickLocalization**：
+     + **汉化包管理**：启动时会自动检查本仓库最新汉化文本及本体新版本，可点击**一键更新全部**或**检测已装Mod汉化 / 一键补全已装Mod汉化**，通过 SHA256 校验按需增量下载对应汉化（支持多镜像故障转移，未安装的 MOD 会自动静默跳过不会刷警告；如需启动时全自动静默更新，可在「设置与日志」分页勾选）。
+     + **未汉化Mod检测与反馈**：可按需扫描已安装的 UMM 与 Owlcat MOD，识别「未汉化 / 部分未汉化 / 仓库已有汉化未下载」的 MOD。右上角和本分页均提供**「记录未汉化文本（用于反馈）」开关**（默认关闭，关闭时不挂载运行期捕获钩子，对游戏帧率零损耗；开启后仅在简体中文下自动记录遇到的英文漏译词条，并可一键**复制反馈摘要（Markdown）**或**导出反馈包（报告 + 可直接翻译的 JSON 模板）**至 `Mods\QuickLocalization\Feedback\`）。
++ **离线/手动安装汉化文本：**
+  + 如不便在游戏内直连下载，也可以直接点击本页上方 **Code -> Download Zip** 打包下载全部附件，将 `QuickLocalization用汉化文本` 中的 **Localization** 和 **TTTLocalization** 两个文件夹放入游戏目录 `\Mods\QuickLocalization\` 下即可（请勿随意改动目录层级）。
++ 外挂汉化文件需为 UTF-8 无签名 JSON 格式，文件名不限（建议按 MOD 建立子文件夹方便管理）。
 
 下方列表中写有【QL汉化】的MOD均需要使用QL挂载或者修正汉化文件
 本文档会不定期更新补充一些汉化

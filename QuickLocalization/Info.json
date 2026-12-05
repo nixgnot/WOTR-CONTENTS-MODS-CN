@@ -2,8 +2,10 @@
   "Id": "QuickLocalization",
   "DisplayName": "QuickLocalization",
   "Author": "skyswordkill",
-  "Version": "1.4.0",
+  "Version": "1.5.0",
   "ManagerVersion": "0.21.3",
   "AssemblyName": "QuickLocalization.dll",
-  "EntryMethod": "QuickLocalization.Main.Load"
+  "EntryMethod": "QuickLocalization.Main.Load",
+  "HomePage": "https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN",
+  "Repository": "https://raw.githubusercontent.com/nixgnot/WOTR-CONTENTS-MODS-CN/main/QuickLocalization/Repository.json"
 }

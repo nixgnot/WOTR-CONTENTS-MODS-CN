@@ -2,1009 +2,741 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using QuickLocalization.Core;
 using UnityModManagerNet;
 
 namespace QuickLocalization
 {
     /// <summary>
-    /// 配置文件结构
+    /// UMM Repository.json 远端结构（用于本体自检更新）。
     /// </summary>
-    public class DownloadConfig
+    internal class RemoteRepositoryInfo
     {
-        /// <summary>
-        /// 基础URL列表
-        /// </summary>
-        public List<string> BaseUrls { get; set; } = new List<string>();
-        
-        /// <summary>
-        /// 相对路径配置
-        /// </summary>
-        public RelativePaths RelativePaths { get; set; } = new RelativePaths();
+        public List<RemoteReleaseEntry> Releases { get; set; } = new List<RemoteReleaseEntry>();
+    }
+
+    internal class RemoteReleaseEntry
+    {
+        public string Id { get; set; }
+        public string Version { get; set; }
+        public string DownloadUrl { get; set; }
     }
 
     /// <summary>
-    /// 相对路径配置
+    /// 负责本地/远端汉化包双边扫描、SHA256 增量同步、原子写入及本体版本自检。
     /// </summary>
-    public class RelativePaths
+    public class LocalizationScanner : IDisposable
     {
-        /// <summary>
-        /// info.json相对路径
-        /// </summary>
-        public string Info { get; set; } = "info.json";
-        
-        /// <summary>
-        /// 常规本地化相对路径
-        /// </summary>
-        public string Localization { get; set; } = "QuickLocalization用汉化文本/Localization";
-        
-        /// <summary>
-        /// TTT本地化相对路径
-        /// </summary>
-        public string TttLocalization { get; set; } = "QuickLocalization用汉化文本/TTTLocalization";
-    }
+        private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
 
-    /// <summary>
-    /// 目录状态枚举
-    /// </summary>
-    public enum DirectoryStatus
-    {
-        /// <summary>
-        /// 最新 - 本地和远程版本一致
-        /// </summary>
-        Latest,
-        
-        /// <summary>
-        /// 有更新 - 远程版本比本地新
-        /// </summary>
-        HasUpdate,
-        
-        /// <summary>
-        /// 未下载 - 远程有但本地没有
-        /// </summary>
-        NotDownloaded,
-        
-        /// <summary>
-        /// 未记录 - 本地有但远程没有
-        /// </summary>
-        NotRecorded
-    }
+        private readonly HttpClient _httpClient;
+        private readonly string _modRootPath;
+        private readonly string _syncStatePath;
+        private readonly QuickLocalizationSettings _settings;
+        private readonly object _syncStateLock = new object();
 
-    /// <summary>
-    /// 目录类型枚举
-    /// </summary>
-    public enum DirectoryType
-    {
-        /// <summary>
-        /// 常规本地化
-        /// </summary>
-        Localization,
-        
-        /// <summary>
-        /// TTT本地化
-        /// </summary>
-        TTTLocalization
-    }
+        private DownloadConfig _config;
+        private SyncState _syncState;
+        private volatile string _preferredBaseUrl;
+        private GitHubInfo _lastRemoteInfo;
+        private string _lastActiveBaseUrl = string.Empty;
 
-    /// <summary>
-    /// 统一的目录项
-    /// </summary>
-    public class DirectoryItem
-    {
-        /// <summary>
-        /// 目录名称
-        /// </summary>
-        public string Name { get; set; }
-        
-        /// <summary>
-        /// 目录描述
-        /// </summary>
-        public string Description { get; set; }
-        
-        /// <summary>
-        /// 目录类型
-        /// </summary>
-        public DirectoryType Type { get; set; }
-        
-        /// <summary>
-        /// 目录状态
-        /// </summary>
-        public DirectoryStatus Status { get; set; }
-        
-        /// <summary>
-        /// 本地文件列表
-        /// </summary>
-        public List<string> LocalFiles { get; set; } = new List<string>();
-        
-        /// <summary>
-        /// 远程文件列表
-        /// </summary>
-        public List<string> RemoteFiles { get; set; } = new List<string>();
-        
-        /// <summary>
-        /// 本地最后修改时间
-        /// </summary>
-        public DateTime LocalLastModified { get; set; }
-        
-        /// <summary>
-        /// 远程最后修改时间
-        /// </summary>
-        public DateTime RemoteLastModified { get; set; }
-        
-        /// <summary>
-        /// 获取状态显示文本
-        /// </summary>
-        public string GetStatusText()
+        public UnityModManager.ModEntry.ModLogger Logger { get; set; }
+
+        public LocalizationScanner(UnityModManager.ModEntry modEntry, QuickLocalizationSettings settings = null)
         {
-            switch (Status)
-            {
-                case DirectoryStatus.Latest:
-                    return "最新";
-                case DirectoryStatus.HasUpdate:
-                    return "有更新";
-                case DirectoryStatus.NotDownloaded:
-                    return "未下载";
-                case DirectoryStatus.NotRecorded:
-                    return "未记录";
-                default:
-                    return "未知";
-            }
-        }
-        
-        /// <summary>
-        /// 获取操作按钮文本
-        /// </summary>
-        public string GetActionText()
-        {
-            switch (Status)
-            {
-                case DirectoryStatus.Latest:
-                    return "覆盖";
-                case DirectoryStatus.HasUpdate:
-                    return "更新";
-                case DirectoryStatus.NotDownloaded:
-                    return "下载";
-                case DirectoryStatus.NotRecorded:
-                    return ""; // 不显示按钮
-                default:
-                    return "";
-            }
-        }
-        
-        /// <summary>
-        /// 是否应该显示操作按钮
-        /// </summary>
-        public bool ShouldShowActionButton => Status != DirectoryStatus.NotRecorded;
-    }
-
-    /// <summary>
-    /// JSON文件摘要
-    /// </summary>
-    public class JsonSummary
-    {
-        /// <summary>
-        /// 文件路径
-        /// </summary>
-        public string Path { get; set; }
-        
-        /// <summary>
-        /// 最后更新日期
-        /// </summary>
-        public DateTime LastModified { get; set; }
-    }
-
-    /// <summary>
-    /// 数据目录摘要
-    /// </summary>
-    public class DirectorySummary
-    {
-        /// <summary>
-        /// 路径ID
-        /// </summary>
-        public string PathId { get; set; }
-        
-        /// <summary>
-        /// 所有扫描的JSON文件摘要列表
-        /// </summary>
-        public List<JsonSummary> JsonFiles { get; set; } = new List<JsonSummary>();
-        
-        /// <summary>
-        /// 最后更新日期（所有JSON文件中最大的更新日期）
-        /// </summary>
-        public DateTime LastModified => JsonFiles.Count > 0 ? JsonFiles.Max(j => j.LastModified) : DateTime.MinValue;
-        
-        /// <summary>
-        /// 是否标记为待更新
-        /// </summary>
-        public bool NeedsUpdate { get; set; }
-    }
-
-    /// <summary>
-    /// 扫描结果数据
-    /// </summary>
-    public class ScanResult
-    {
-        /// <summary>
-        /// 所有目录项列表（合并了本地和远程信息）
-        /// </summary>
-        public List<DirectoryItem> AllDirectories { get; set; } = new List<DirectoryItem>();
-        
-        /// <summary>
-        /// 常规本地化目录摘要列表（保留用于兼容性）
-        /// </summary>
-        public List<DirectorySummary> LocalizationDirectories { get; set; } = new List<DirectorySummary>();
-        
-        /// <summary>
-        /// TTT本地化目录摘要列表（保留用于兼容性）
-        /// </summary>
-        public List<DirectorySummary> TTTLocalizationDirectories { get; set; } = new List<DirectorySummary>();
-        
-        /// <summary>
-        /// 远程信息是否可用
-        /// </summary>
-        public bool RemoteInfoAvailable { get; set; } = false;
-        
-        /// <summary>
-        /// 远程信息获取错误消息
-        /// </summary>
-        public string RemoteInfoError { get; set; } = "";
-    }
-
-    /// <summary>
-    /// GitHub仓库信息结构
-    /// </summary>
-    public class GitHubInfoItem
-    {
-        public string desc { get; set; }
-        public string target { get; set; }
-        public List<string> files { get; set; } = new List<string>();
-        public string lastUpdate { get; set; }
-        
-        /// <summary>
-        /// 获取最后更新时间
-        /// </summary>
-        public DateTime GetLastUpdateTime()
-        {
-            if (string.IsNullOrEmpty(lastUpdate))
-                return DateTime.MinValue;
-
             try
             {
-                // 尝试多种时间格式解析
-                DateTime result;
-                
-                // 1. 尝试直接解析 (支持ISO 8601格式)
-                if (DateTime.TryParse(lastUpdate, out result))
-                {
-                    return result;
-                }
-                
-                // 2. 尝试精确格式解析
-                string[] formats = {
-                    "yyyy-MM-ddTHH:mm:ss.fffffffZ",        // UTC with microseconds
-                    "yyyy-MM-ddTHH:mm:ss.ffffffZ",         // UTC with 6 digits
-                    "yyyy-MM-ddTHH:mm:ss.fffffZ",          // UTC with 5 digits
-                    "yyyy-MM-ddTHH:mm:ss.ffffZ",           // UTC with 4 digits
-                    "yyyy-MM-ddTHH:mm:ss.fffZ",            // UTC with milliseconds
-                    "yyyy-MM-ddTHH:mm:ssZ",                // UTC without fractional seconds
-                    "yyyy-MM-ddTHH:mm:ss.fffffffzzz",      // With timezone and microseconds
-                    "yyyy-MM-ddTHH:mm:ss.ffffffzzz",       // With timezone and 6 digits
-                    "yyyy-MM-ddTHH:mm:ss.fffffzzz",        // With timezone and 5 digits
-                    "yyyy-MM-ddTHH:mm:ss.ffffzzz",         // With timezone and 4 digits
-                    "yyyy-MM-ddTHH:mm:ss.fffzzz",          // With timezone and milliseconds
-                    "yyyy-MM-ddTHH:mm:sszzz",              // With timezone without fractional seconds
-                    "yyyy-MM-ddTHH:mm:ss.fffffffK",        // Generic timezone
-                    "yyyy-MM-ddTHH:mm:ss.ffffffK",
-                    "yyyy-MM-ddTHH:mm:ss.fffffK",
-                    "yyyy-MM-ddTHH:mm:ss.ffffK",
-                    "yyyy-MM-ddTHH:mm:ss.fffK",
-                    "yyyy-MM-ddTHH:mm:ssK"
-                };
-                
-                foreach (var format in formats)
-                {
-                    if (DateTime.TryParseExact(lastUpdate, format, null, System.Globalization.DateTimeStyles.RoundtripKind, out result))
-                    {
-                        return result;
-                    }
-                }
-                
-                // 3. 尝试DateTimeOffset解析然后转换为DateTime
-                if (DateTimeOffset.TryParse(lastUpdate, out DateTimeOffset offsetResult))
-                {
-                    return offsetResult.DateTime;
-                }
-                
-                // 如果所有解析都失败，返回最小值
-                return DateTime.MinValue;
+                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             }
             catch
             {
-                // 解析失败，返回最小值
-                return DateTime.MinValue;
+                // 忽略不支持枚举值的旧运行时
             }
-        }
-    }
 
-    /// <summary>
-    /// GitHub仓库info.json结构
-    /// </summary>
-    public class GitHubInfo
-    {
-        public List<GitHubInfoItem> LocalizationList { get; set; } = new List<GitHubInfoItem>();
-        public List<GitHubInfoItem> TTTLocalizationList { get; set; } = new List<GitHubInfoItem>();
-    }
-
-    /// <summary>
-    /// 本地化文件扫描器
-    /// </summary>
-    public class LocalizationScanner
-    {
-        private readonly HttpClient _httpClient;
-        private DownloadConfig _config;
-        
-        /// <summary>
-        /// 日志记录器
-        /// </summary>
-        public UnityModManager.ModEntry.ModLogger Logger { get; set; }
-
-        public LocalizationScanner(UnityModManager.ModEntry modEntry)
-        {
-            _httpClient = new HttpClient();
-            _httpClient.DefaultRequestHeaders.Add("User-Agent", "QuickLocalization/1.0");
+            _modRootPath = modEntry.Path;
+            _syncStatePath = Path.Combine(_modRootPath, "sync_state.json");
+            _settings = settings ?? new QuickLocalizationSettings();
             Logger = modEntry.Logger;
-            LoadConfig(modEntry);
+
+            int timeoutSec = Math.Max(5, Math.Min(60, _settings.HttpTimeoutSeconds));
+            _httpClient = new HttpClient
+            {
+                Timeout = TimeSpan.FromSeconds(timeoutSec)
+            };
+            _httpClient.DefaultRequestHeaders.Add("User-Agent", $"QuickLocalization/{modEntry.Info.Version}");
+
+            LoadConfig();
+            LoadSyncState();
         }
 
-        /// <summary>
-        /// 加载配置文件
-        /// </summary>
-        private void LoadConfig(UnityModManager.ModEntry modEntry)
+        private void LoadConfig()
         {
+            var configPath = Path.Combine(_modRootPath, "config.json");
             try
             {
-                var configPath = Path.Combine(modEntry.Path, "config.json");
                 if (File.Exists(configPath))
                 {
-                    var configJson = File.ReadAllText(configPath);
-                    _config = JsonConvert.DeserializeObject<DownloadConfig>(configJson);
-                    Logger?.Log($"成功加载配置文件: {configPath}");
-                }
-                else
-                {
-                    Logger?.Log($"配置文件不存在，使用默认配置: {configPath}");
-                    _config = new DownloadConfig
+                    var json = File.ReadAllText(configPath, Encoding.UTF8);
+                    _config = JsonConvert.DeserializeObject<DownloadConfig>(json);
+                    if (_config != null)
                     {
-                        BaseUrls = new List<string>
+                        _config.BaseUrls ??= new List<string>();
+                        _config.RelativePaths ??= new RelativePaths();
+                        if (_config.BaseUrls.Count == 0)
                         {
-                            "https://raw.githubusercontent.com/magicskysword/WOTR-CONTENTS-MODS-CN/main",
-                            "https://cdn.jsdelivr.net/gh/magicskysword/WOTR-CONTENTS-MODS-CN@main"
-                        },
-                        RelativePaths = new RelativePaths()
-                    };
+                            _config.BaseUrls = DownloadConfig.CreateDefault().BaseUrls;
+                        }
+                        Logger?.Log($"成功加载配置文件: {configPath}");
+                        return;
+                    }
                 }
             }
             catch (Exception ex)
             {
-                Logger?.Error($"加载配置文件失败: {ex.Message}");
-                _config = new DownloadConfig
-                {
-                    BaseUrls = new List<string>
-                    {
-                        "https://raw.githubusercontent.com/magicskysword/WOTR-CONTENTS-MODS-CN/main",
-                        "https://cdn.jsdelivr.net/gh/magicskysword/WOTR-CONTENTS-MODS-CN@main"
-                    },
-                    RelativePaths = new RelativePaths()
-                };
+                Logger?.Error($"加载配置文件失败，将使用默认源: {ex.Message}");
             }
+
+            _config = DownloadConfig.CreateDefault();
         }
 
-        /// <summary>
-        /// 通用文件下载方法，支持多个镜像站故障转移
-        /// </summary>
-        /// <param name="relativePath">相对路径</param>
-        /// <returns>文件内容</returns>
-        public async Task<string> DownloadFileWithFallback(string relativePath)
+        private void LoadSyncState()
         {
-            Exception lastException = null;
-
-            foreach (var baseUrl in _config.BaseUrls)
+            lock (_syncStateLock)
             {
                 try
                 {
-                    var fullUrl = $"{baseUrl.TrimEnd('/')}/{relativePath.TrimStart('/')}";
-                    Logger?.Log($"尝试下载文件: {fullUrl}");
-                    
-                    var content = await _httpClient.GetStringAsync(fullUrl);
-                    Logger?.Log($"成功下载文件: {fullUrl}");
-                    
-                    // 如果是info.json文件，显示部分内容用于调试
-                    if (relativePath.Contains("info.json"))
+                    if (File.Exists(_syncStatePath))
                     {
-                        var lines = content.Split('\n');
-                        var previewLines = lines.Take(Math.Min(10, lines.Length));
-                        Logger?.Log($"Info.json文件内容预览（前10行）:");
-                        foreach (var line in previewLines)
+                        var json = File.ReadAllText(_syncStatePath, Encoding.UTF8);
+                        var parsed = JsonConvert.DeserializeObject<SyncState>(json);
+                        if (parsed != null)
                         {
-                            Logger?.Log($"  {line.Trim()}");
+                            parsed.Directories ??= new Dictionary<string, DirectorySyncRecord>(StringComparer.OrdinalIgnoreCase);
+                            parsed.FileHashCache ??= new Dictionary<string, FileHashCacheEntry>(StringComparer.OrdinalIgnoreCase);
+                            _syncState = parsed;
+                            return;
                         }
-                        Logger?.Log($"文件总大小: {content.Length} 字符");
                     }
-                    
-                    return content;
                 }
                 catch (Exception ex)
                 {
-                    Logger?.Error($"从 {baseUrl} 下载文件 {relativePath} 失败: {ex.Message}");
+                    Logger?.Error($"读取 sync_state.json 失败，将重新建立同步记录: {ex.Message}");
+                }
+
+                _syncState = new SyncState();
+            }
+        }
+
+        private void SaveSyncState()
+        {
+            lock (_syncStateLock)
+            {
+                try
+                {
+                    string json = JsonConvert.SerializeObject(_syncState, Formatting.Indented);
+                    WriteAllTextAtomic(_syncStatePath, json);
+                }
+                catch (Exception ex)
+                {
+                    Logger?.Error($"保存 sync_state.json 失败: {ex.Message}");
+                }
+            }
+        }
+
+        private List<string> GetOrderedBaseUrls()
+        {
+            var ordered = new List<string>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            void AddUrl(string raw)
+            {
+                if (string.IsNullOrWhiteSpace(raw)) return;
+                string cleaned = raw.Trim().TrimEnd('/');
+                if (seen.Add(cleaned))
+                {
+                    ordered.Add(cleaned);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(_preferredBaseUrl))
+            {
+                AddUrl(_preferredBaseUrl);
+            }
+
+            if (_settings?.CustomBaseUrls != null)
+            {
+                foreach (var u in _settings.CustomBaseUrls)
+                {
+                    AddUrl(u);
+                }
+            }
+
+            if (_config?.BaseUrls != null)
+            {
+                foreach (var u in _config.BaseUrls)
+                {
+                    AddUrl(u);
+                }
+            }
+
+            if (ordered.Count == 0)
+            {
+                foreach (var u in DownloadConfig.CreateDefault().BaseUrls)
+                {
+                    AddUrl(u);
+                }
+            }
+
+            return ordered;
+        }
+
+        public async Task<(string Content, string BaseUrl)> DownloadFileWithFallbackAsync(
+            string relativePath,
+            CancellationToken cancellationToken = default)
+        {
+            Exception lastException = null;
+            var urls = GetOrderedBaseUrls();
+
+            foreach (var baseUrl in urls)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                string fullUrl = UrlBuilder.BuildRawUrl(baseUrl, relativePath);
+                try
+                {
+                    using var response = await _httpClient.GetAsync(fullUrl, cancellationToken).ConfigureAwait(false);
+                    response.EnsureSuccessStatusCode();
+                    string content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    _preferredBaseUrl = baseUrl;
+                    return (content, baseUrl);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    Logger?.Log($"镜像 {baseUrl} 拉取 {relativePath} 失败: {ex.Message}");
                     lastException = ex;
                 }
             }
 
-            throw new Exception($"无法从任何源下载文件 {relativePath}。最后一个错误: {lastException?.Message}", lastException);
+            throw new Exception(
+                $"无法从任何镜像下载 {relativePath}: {lastException?.Message}",
+                lastException);
         }
 
-        /// <summary>
-        /// 尝试从多个源获取info.json内容
-        /// </summary>
-        private async Task<GitHubInfo> GetGitHubInfoWithFallback()
+        public Task<ScanResult> ScanLocalOnlyAsync(string modLocalizationDirectory, string tttLocalizationDirectory)
         {
-            var infoContent = await DownloadFileWithFallback(_config.RelativePaths.Info);
-            var gitHubInfo = JsonConvert.DeserializeObject<GitHubInfo>(infoContent);
-            
-            Logger?.Log($"成功获取GitHub信息，常规条目数：{gitHubInfo.LocalizationList.Count}，TTT条目数：{gitHubInfo.TTTLocalizationList.Count}");
-            
-            // 添加调试信息：列出每个target及其文件数量
-            Logger?.Log("=== 常规本地化目录调试信息 ===");
-            foreach (var item in gitHubInfo.LocalizationList)
+            return Task.Run(() =>
             {
-                var fileCount = item.files?.Count ?? 0;
-                Logger?.Log($"Target: {item.target}, 文件数量: {fileCount}, 描述: {item.desc}");
-                if (fileCount > 0 && item.files != null)
+                var localDirectories = CollectLocalDirectories(modLocalizationDirectory, tttLocalizationDirectory);
+                foreach (var item in localDirectories.Values)
                 {
-                    Logger?.Log($"  文件列表: [{string.Join(", ", item.files)}]");
+                    item.Status = DirectoryStatus.NotRecorded;
                 }
-                else
+
+                return new ScanResult
                 {
-                    Logger?.Log($"  ⚠️ 无文件列表或文件为空");
-                }
-            }
-            
-            Logger?.Log("=== TTT本地化目录调试信息 ===");
-            foreach (var item in gitHubInfo.TTTLocalizationList)
-            {
-                var fileCount = item.files?.Count ?? 0;
-                Logger?.Log($"Target: {item.target}, 文件数量: {fileCount}, 描述: {item.desc}");
-                if (fileCount > 0 && item.files != null)
-                {
-                    Logger?.Log($"  文件列表: [{string.Join(", ", item.files)}]");
-                }
-                else
-                {
-                    Logger?.Log($"  ⚠️ 无文件列表或文件为空");
-                }
-            }
-            Logger?.Log("=== 调试信息结束 ===");
-            
-            return gitHubInfo;
+                    AllDirectories = localDirectories.Values.ToList(),
+                    RemoteInfoAvailable = false,
+                    ScanCompletedUtc = DateTime.UtcNow
+                };
+            });
         }
 
-        /// <summary>
-        /// 扫描本地JSON文件并与远程info.json进行双边比较
-        /// </summary>
-        /// <param name="modLocalizationDirectory">常规本地化目录</param>
-        /// <param name="tttLocalizationDirectory">TTT本地化目录</param>
-        /// <returns>扫描结果</returns>
-        public async Task<ScanResult> ScanLocalFiles(string modLocalizationDirectory, string tttLocalizationDirectory)
+        public async Task<ScanResult> ScanAndCheckUpdatesAsync(
+            string modLocalizationDirectory,
+            string tttLocalizationDirectory,
+            CancellationToken cancellationToken = default)
         {
-            var result = new ScanResult();
+            var localDirectories = await Task.Run(
+                () => CollectLocalDirectories(modLocalizationDirectory, tttLocalizationDirectory),
+                cancellationToken).ConfigureAwait(false);
 
-            Logger?.Log("开始双边扫描本地文件和远程信息...");
-
-            // 1. 扫描本地目录
-            var localDirectories = new Dictionary<string, DirectoryItem>();
-
-            // 扫描常规本地化目录
-            if (Directory.Exists(modLocalizationDirectory))
-            {
-                ScanLocalDirectory(modLocalizationDirectory, DirectoryType.Localization, localDirectories);
-            }
-
-            // 扫描TTT本地化目录
-            if (Directory.Exists(tttLocalizationDirectory))
-            {
-                ScanLocalDirectory(tttLocalizationDirectory, DirectoryType.TTTLocalization, localDirectories);
-            }
-
-            // 2. 尝试获取远程info.json
             GitHubInfo gitHubInfo = null;
-            bool remoteInfoAvailable = false;
+            bool remoteAvailable = false;
+            string remoteError = string.Empty;
+            string activeBaseUrl = string.Empty;
 
             try
             {
-                gitHubInfo = await GetGitHubInfoWithFallback();
-                remoteInfoAvailable = true;
+                string infoRelPath = string.IsNullOrWhiteSpace(_config?.RelativePaths?.Info)
+                    ? "info.json"
+                    : _config.RelativePaths.Info;
+
+                var (infoContent, usedBaseUrl) = await DownloadFileWithFallbackAsync(infoRelPath, cancellationToken)
+                    .ConfigureAwait(false);
+                gitHubInfo = JsonConvert.DeserializeObject<GitHubInfo>(infoContent);
+                if (gitHubInfo == null)
+                {
+                    throw new InvalidDataException("info.json 反序列化结果为 null");
+                }
+                gitHubInfo.LocalizationList ??= new List<GitHubInfoItem>();
+                gitHubInfo.TTTLocalizationList ??= new List<GitHubInfoItem>();
+                remoteAvailable = true;
+                activeBaseUrl = usedBaseUrl;
+                _lastRemoteInfo = gitHubInfo;
+                _lastActiveBaseUrl = usedBaseUrl;
+                Logger?.Log(
+                    $"获取远程 info.json 成功 (源: {usedBaseUrl}): 常规 {gitHubInfo.LocalizationList.Count} 条, TTT {gitHubInfo.TTTLocalizationList.Count} 条");
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
-                Logger?.Error($"获取远程信息失败: {ex.Message}");
-                result.RemoteInfoError = ex.Message;
-                remoteInfoAvailable = false;
+                remoteAvailable = false;
+                remoteError = ex.Message;
+                Logger?.Error($"获取远程 info.json 失败: {ex.Message}");
             }
 
-            // 3. 处理远程信息并进行双边比较
-            var allDirectories = new Dictionary<string, DirectoryItem>();
-
-            if (remoteInfoAvailable && gitHubInfo != null)
-            {
-                // 处理常规本地化列表
-                ProcessRemoteInfo(gitHubInfo.LocalizationList, DirectoryType.Localization, localDirectories, allDirectories);
-
-                // 处理TTT本地化列表
-                ProcessRemoteInfo(gitHubInfo.TTTLocalizationList, DirectoryType.TTTLocalization, localDirectories, allDirectories);
-            }
-            else
-            {
-                Logger?.Log("远程信息不可用，将所有本地目录标记为未记录");
-            }
-
-            // 4. 处理只在本地存在的目录（未记录）
-            foreach (var localDir in localDirectories.Values)
-            {
-                if (!allDirectories.ContainsKey(localDir.Name))
-                {
-                    localDir.Status = DirectoryStatus.NotRecorded;
-                    allDirectories[localDir.Name] = localDir;
-                }
-            }
-
-            // 5. 设置结果
-            result.AllDirectories = allDirectories.Values.ToList();
-            result.RemoteInfoAvailable = remoteInfoAvailable;
-
-            // 保持兼容性，填充旧的结构
-            result.LocalizationDirectories = result.AllDirectories
-                .Where(d => d.Type == DirectoryType.Localization && d.Status != DirectoryStatus.NotDownloaded)
-                .Select(ConvertToDirectorySummary)
-                .ToList();
-
-            result.TTTLocalizationDirectories = result.AllDirectories
-                .Where(d => d.Type == DirectoryType.TTTLocalization && d.Status != DirectoryStatus.NotDownloaded)
-                .Select(ConvertToDirectorySummary)
-                .ToList();
-
-            Logger?.Log($"双边扫描完成，总目录数: {result.AllDirectories.Count}，远程信息可用: {remoteInfoAvailable}");
-
-            return result;
+            return BuildScanResult(localDirectories, gitHubInfo, remoteAvailable, remoteError, activeBaseUrl);
         }
 
         /// <summary>
-        /// 扫描本地目录并添加到本地目录字典
+        /// 单个或批量目录同步完成后，直接结合已缓存的远程清单重算本地状态，免除冗余网络请求。
         /// </summary>
-        private void ScanLocalDirectory(string baseDirectory, DirectoryType type, Dictionary<string, DirectoryItem> localDirectories)
+        public Task<ScanResult> RefreshLocalAgainstCachedRemoteAsync(
+            string modLocalizationDirectory,
+            string tttLocalizationDirectory,
+            CancellationToken cancellationToken = default)
         {
-            if (!Directory.Exists(baseDirectory))
-                return;
+            if (_lastRemoteInfo == null)
+            {
+                return ScanAndCheckUpdatesAsync(modLocalizationDirectory, tttLocalizationDirectory, cancellationToken);
+            }
 
-            var directories = Directory.GetDirectories(baseDirectory);
-            
-            foreach (var dirPath in directories)
+            return Task.Run(() =>
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var localDirectories = CollectLocalDirectories(modLocalizationDirectory, tttLocalizationDirectory);
+                return BuildScanResult(localDirectories, _lastRemoteInfo, true, string.Empty, _lastActiveBaseUrl);
+            }, cancellationToken);
+        }
+
+        private ScanResult BuildScanResult(
+            Dictionary<DirectoryKey, DirectoryItem> localDirectories,
+            GitHubInfo gitHubInfo,
+            bool remoteAvailable,
+            string remoteError,
+            string activeBaseUrl)
+        {
+            var merged = new Dictionary<DirectoryKey, DirectoryItem>();
+
+            if (remoteAvailable && gitHubInfo != null)
+            {
+                MergeRemoteEntries(gitHubInfo.LocalizationList, DirectoryType.Localization, localDirectories, merged);
+                MergeRemoteEntries(gitHubInfo.TTTLocalizationList, DirectoryType.TTTLocalization, localDirectories, merged);
+            }
+
+            foreach (var pair in localDirectories)
+            {
+                if (!merged.ContainsKey(pair.Key))
+                {
+                    pair.Value.Status = DirectoryStatus.NotRecorded;
+                    merged[pair.Key] = pair.Value;
+                }
+            }
+
+            return new ScanResult
+            {
+                AllDirectories = merged.Values.ToList(),
+                RemoteInfoAvailable = remoteAvailable,
+                RemoteInfoError = remoteError,
+                ActiveBaseUrl = activeBaseUrl,
+                ScanCompletedUtc = DateTime.UtcNow
+            };
+        }
+
+        private Dictionary<DirectoryKey, DirectoryItem> CollectLocalDirectories(
+            string modLocalizationDirectory,
+            string tttLocalizationDirectory)
+        {
+            var localDirectories = new Dictionary<DirectoryKey, DirectoryItem>();
+            bool cacheDirty = false;
+            cacheDirty |= ScanLocalDirectory(modLocalizationDirectory, DirectoryType.Localization, localDirectories);
+            cacheDirty |= ScanLocalDirectory(tttLocalizationDirectory, DirectoryType.TTTLocalization, localDirectories);
+            if (cacheDirty)
+            {
+                SaveSyncState();
+            }
+            return localDirectories;
+        }
+
+        private bool ScanLocalDirectory(
+            string baseDirectory,
+            DirectoryType type,
+            Dictionary<DirectoryKey, DirectoryItem> target)
+        {
+            bool cacheDirty = false;
+            if (string.IsNullOrEmpty(baseDirectory) || !Directory.Exists(baseDirectory))
+            {
+                return false;
+            }
+
+            foreach (var dirPath in Directory.GetDirectories(baseDirectory))
             {
                 var dirName = Path.GetFileName(dirPath);
-                var jsonFiles = Directory.GetFiles(dirPath, "*.json", SearchOption.AllDirectories);
-                
+                if (string.IsNullOrEmpty(dirName)) continue;
+
+                var jsonFiles = Directory.GetFiles(dirPath, "*.json", SearchOption.TopDirectoryOnly);
                 if (jsonFiles.Length == 0)
-                    continue;
+                {
+                    jsonFiles = Directory.GetFiles(dirPath, "*.json", SearchOption.AllDirectories);
+                }
 
-                var fileNames = jsonFiles.Select(f => Path.GetFileName(f)).ToList();
-                var lastModified = jsonFiles.Select(f => File.GetLastWriteTime(f)).Max();
+                if (jsonFiles.Length == 0) continue;
 
-                var item = new DirectoryItem
+                var fileNames = new List<string>(jsonFiles.Length);
+                var hashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                DateTime maxUtc = DateTime.MinValue;
+
+                foreach (var filePath in jsonFiles)
+                {
+                    string fileName = Path.GetFileName(filePath);
+                    fileNames.Add(fileName);
+
+                    string cacheKey = $"{type}|{dirName}/{fileName}";
+                    var fi = new FileInfo(filePath);
+                    DateTime utc = fi.LastWriteTimeUtc;
+                    long ticks = utc.Ticks;
+                    long len = fi.Length;
+
+                    string hash = null;
+                    lock (_syncStateLock)
+                    {
+                        if (_syncState.FileHashCache != null &&
+                            _syncState.FileHashCache.TryGetValue(cacheKey, out var cached) &&
+                            cached != null &&
+                            cached.Length == len &&
+                            cached.LastWriteTimeUtcTicks == ticks &&
+                            !string.IsNullOrEmpty(cached.Sha256))
+                        {
+                            hash = cached.Sha256;
+                        }
+                    }
+
+                    if (hash == null)
+                    {
+                        hash = UrlBuilder.ComputeFileSha256Hex(filePath);
+                        lock (_syncStateLock)
+                        {
+                            _syncState.FileHashCache ??= new Dictionary<string, FileHashCacheEntry>(StringComparer.OrdinalIgnoreCase);
+                            _syncState.FileHashCache[cacheKey] = new FileHashCacheEntry
+                            {
+                                Length = len,
+                                LastWriteTimeUtcTicks = ticks,
+                                Sha256 = hash
+                            };
+                        }
+                        cacheDirty = true;
+                    }
+
+                    hashes[fileName] = hash;
+                    if (utc > maxUtc)
+                    {
+                        maxUtc = utc;
+                    }
+                }
+
+                var key = new DirectoryKey(type, dirName);
+                target[key] = new DirectoryItem
                 {
                     Name = dirName,
-                    Description = "", // 本地没有描述信息
                     Type = type,
                     LocalFiles = fileNames,
-                    LocalLastModified = lastModified,
-                    Status = DirectoryStatus.NotRecorded // 默认为未记录，后续会更新
+                    LocalFileHashes = hashes,
+                    LocalLastModifiedUtc = maxUtc,
+                    Status = DirectoryStatus.NotRecorded
                 };
-
-                localDirectories[dirName] = item;
             }
+
+            return cacheDirty;
         }
 
-        /// <summary>
-        /// 处理远程信息并与本地进行比较
-        /// </summary>
-        private void ProcessRemoteInfo(List<GitHubInfoItem> remoteList, DirectoryType type, 
-            Dictionary<string, DirectoryItem> localDirectories, Dictionary<string, DirectoryItem> allDirectories)
+        private void MergeRemoteEntries(
+            List<GitHubInfoItem> remoteList,
+            DirectoryType type,
+            Dictionary<DirectoryKey, DirectoryItem> localDirectories,
+            Dictionary<DirectoryKey, DirectoryItem> merged)
         {
+            if (remoteList == null) return;
+
             foreach (var remoteItem in remoteList)
             {
-                var item = new DirectoryItem
+                if (remoteItem == null || string.IsNullOrWhiteSpace(remoteItem.target)) continue;
+
+                var key = new DirectoryKey(type, remoteItem.target);
+                localDirectories.TryGetValue(key, out var localItem);
+
+                DirectorySyncRecord syncRecord = null;
+                lock (_syncStateLock)
+                {
+                    _syncState?.Directories?.TryGetValue(key.ToStorageKey(), out syncRecord);
+                }
+
+                var status = SyncEvaluator.EvaluateDirectoryStatus(
+                    localItem?.LocalFiles,
+                    localItem?.LocalFileHashes,
+                    localItem?.LocalLastModifiedUtc ?? DateTime.MinValue,
+                    remoteItem,
+                    syncRecord,
+                    out var changedFiles);
+
+                merged[key] = new DirectoryItem
                 {
                     Name = remoteItem.target,
-                    Description = remoteItem.desc ?? "",
+                    Description = remoteItem.desc ?? string.Empty,
                     Type = type,
+                    Status = status,
+                    LocalFiles = localItem?.LocalFiles ?? new List<string>(),
+                    LocalFileHashes = localItem?.LocalFileHashes ?? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
+                    LocalLastModifiedUtc = localItem?.LocalLastModifiedUtc ?? DateTime.MinValue,
                     RemoteFiles = remoteItem.files ?? new List<string>(),
-                    RemoteLastModified = remoteItem.GetLastUpdateTime()
+                    RemoteFileHashes = remoteItem.fileHashes ?? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
+                    RemoteLastModifiedUtc = remoteItem.GetLastUpdateUtc(),
+                    ModIds = remoteItem.modIds ?? new List<string>(),
+                    ChangedFiles = changedFiles
                 };
-
-                // 检查是否存在对应的本地目录
-                if (localDirectories.TryGetValue(remoteItem.target, out var localItem))
-                {
-                    // 合并本地和远程信息
-                    item.LocalFiles = localItem.LocalFiles;
-                    item.LocalLastModified = localItem.LocalLastModified;
-
-                    // 确定状态
-                    if (item.RemoteLastModified > item.LocalLastModified)
-                    {
-                        item.Status = DirectoryStatus.HasUpdate;
-                    }
-                    else
-                    {
-                        item.Status = DirectoryStatus.Latest;
-                    }
-
-                    // 从本地目录字典中移除，避免重复处理
-                    localDirectories.Remove(remoteItem.target);
-                }
-                else
-                {
-                    // 远程有但本地没有
-                    item.Status = DirectoryStatus.NotDownloaded;
-                }
-
-                allDirectories[remoteItem.target] = item;
             }
         }
 
         /// <summary>
-        /// 将DirectoryItem转换为DirectorySummary（兼容性）
+        /// 同步单个目录（支持增量仅下变更文件，或强制覆写全量文件；原子替换落盘；仅全部成功才更新 sync_state）。
         /// </summary>
-        private DirectorySummary ConvertToDirectorySummary(DirectoryItem item)
+        public async Task<bool> SyncDirectoryAsync(
+            DirectoryItem directoryItem,
+            string targetBasePath,
+            bool forceOverwrite,
+            Action<int, int> progressCallback = null,
+            CancellationToken cancellationToken = default)
         {
-            var summary = new DirectorySummary
+            if (directoryItem == null || string.IsNullOrWhiteSpace(targetBasePath))
             {
-                PathId = item.Name,
-                NeedsUpdate = item.Status == DirectoryStatus.HasUpdate
-            };
-
-            foreach (var fileName in item.LocalFiles)
-            {
-                summary.JsonFiles.Add(new JsonSummary
-                {
-                    Path = fileName,
-                    LastModified = item.LocalLastModified
-                });
+                return false;
             }
 
-            return summary;
-        }
-
-        /// <summary>
-        /// 扫描指定目录
-        /// </summary>
-        /// <param name="baseDirectory">基础目录</param>
-        /// <returns>目录摘要列表</returns>
-        private List<DirectorySummary> ScanDirectory(string baseDirectory)
-        {
-            var result = new List<DirectorySummary>();
-            var directoryMap = new Dictionary<string, DirectorySummary>();
-
-            // 获取所有JSON文件
-            var jsonFiles = Directory.GetFiles(baseDirectory, "*.json", SearchOption.AllDirectories);
-
-            foreach (var jsonFile in jsonFiles)
-            {
-                // 获取相对路径 (兼容 .NET Framework 4.7.2)
-                var relativePath = GetRelativePath(baseDirectory, jsonFile);
-                var pathParts = relativePath.Split(Path.DirectorySeparatorChar);
-
-                // 只归类到一级目录
-                var firstLevelDir = pathParts.Length > 1 ? pathParts[0] : "Root";
-
-                // 创建或获取目录摘要
-                if (!directoryMap.ContainsKey(firstLevelDir))
-                {
-                    directoryMap[firstLevelDir] = new DirectorySummary
-                    {
-                        PathId = firstLevelDir
-                    };
-                }
-
-                // 添加JSON文件摘要
-                var fileInfo = new FileInfo(jsonFile);
-                directoryMap[firstLevelDir].JsonFiles.Add(new JsonSummary
-                {
-                    Path = relativePath,
-                    LastModified = fileInfo.LastWriteTime
-                });
-            }
-
-            result.AddRange(directoryMap.Values);
-            return result;
-        }
-
-        /// <summary>
-        /// 从GitHub获取info.json并比较更新状态
-        /// </summary>
-        /// <param name="scanResult">本地扫描结果</param>
-        /// <returns>更新后的扫描结果</returns>
-        public async Task<ScanResult> CheckUpdatesFromGitHub(ScanResult scanResult)
-        {
             try
             {
-                Logger?.Log("开始从GitHub检查更新...");
-                
-                // 使用故障转移机制获取GitHub信息
-                var gitHubInfo = await GetGitHubInfoWithFallback();
-                
-                // 检查常规本地化目录
-                CheckDirectoryUpdatesFromInfo(scanResult.LocalizationDirectories, gitHubInfo.LocalizationList);
-
-                // 检查TTT本地化目录
-                CheckDirectoryUpdatesFromInfo(scanResult.TTTLocalizationDirectories, gitHubInfo.TTTLocalizationList);
-                
-                // 标记远程信息可用
-                scanResult.RemoteInfoAvailable = true;
-                scanResult.RemoteInfoError = "";
-                
-                Logger?.Log("GitHub更新检查完成");
-            }
-            catch (Exception ex)
-            {
-                Logger?.Error($"从GitHub检查更新时出错: {ex}");
-                scanResult.RemoteInfoAvailable = false;
-                scanResult.RemoteInfoError = ex.Message;
-            }
-
-            return scanResult;
-        }
-
-        /// <summary>
-        /// 检查目录更新状态（使用info.json中的信息）
-        /// </summary>
-        /// <param name="directories">本地目录摘要列表</param>
-        /// <param name="gitHubList">GitHub信息列表</param>
-        private void CheckDirectoryUpdatesFromInfo(List<DirectorySummary> directories, List<GitHubInfoItem> gitHubList)
-        {
-            Logger?.Log($"开始检查目录更新，本地目录数: {directories.Count}，GitHub条目数: {gitHubList.Count}");
-            
-            foreach (var directory in directories)
-            {
-                Logger?.Log($"检查目录: {directory.PathId}");
-                
-                // 在GitHub信息中查找对应的target
-                var gitHubItem = gitHubList.FirstOrDefault(item => 
+                var allRemoteFiles = directoryItem.RemoteFiles ?? new List<string>();
+                if (allRemoteFiles.Count == 0)
                 {
-                    // 直接匹配
-                    if (item.target == directory.PathId) return true;
-                    
-                    // 匹配带括号的情况，如 "CharacterOptionsPlus(Fix)" 匹配 "CharacterOptionsPlus"
-                    if (item.target.Contains("(") && item.target.StartsWith(directory.PathId + "(")) return true;
-                    
-                    // 匹配路径末尾的情况
-                    if (item.target.EndsWith("/" + directory.PathId)) return true;
-                    
-                    return false;
-                });
-
-                if (gitHubItem != null)
-                {
-                    Logger?.Log($"找到匹配的GitHub条目: {gitHubItem.target}");
-                    
-                    var githubLastModified = gitHubItem.GetLastUpdateTime();
-                    Logger?.Log($"GitHub最后修改时间: {githubLastModified}, 本地最后修改时间: {directory.LastModified}");
-                    
-                    // 比较时间，如果GitHub上的更新时间大于本地，则标记为待更新
-                    if (githubLastModified > directory.LastModified)
-                    {
-                        directory.NeedsUpdate = true;
-                        Logger?.Log($"目录 {directory.PathId} 需要更新: GitHub({githubLastModified}) > 本地({directory.LastModified})");
-                    }
-                    else
-                    {
-                        Logger?.Log($"目录 {directory.PathId} 无需更新");
-                    }
-                }
-                else
-                {
-                    Logger?.Log($"未找到目录 {directory.PathId} 对应的GitHub条目");
-                }
-            }
-        }
-
-        /// <summary>
-        /// 获取相对路径 (兼容 .NET Framework 4.7.2)
-        /// </summary>
-        /// <param name="fromPath">起始路径</param>
-        /// <param name="toPath">目标路径</param>
-        /// <returns>相对路径</returns>
-        private string GetRelativePath(string fromPath, string toPath)
-        {
-            // 确保路径以目录分隔符结尾
-            if (!fromPath.EndsWith(Path.DirectorySeparatorChar.ToString()))
-            {
-                fromPath += Path.DirectorySeparatorChar;
-            }
-
-            var fromUri = new Uri(fromPath);
-            var toUri = new Uri(toPath);
-
-            if (fromUri.Scheme != toUri.Scheme)
-            {
-                return toPath; // 不同的URI方案，返回绝对路径
-            }
-
-            var relativeUri = fromUri.MakeRelativeUri(toUri);
-            var relativePath = Uri.UnescapeDataString(relativeUri.ToString());
-
-            // 将正斜杠转换为系统的目录分隔符
-            return relativePath.Replace('/', Path.DirectorySeparatorChar);
-        }
-
-        /// <summary>
-        /// 释放资源
-        /// </summary>
-        public void Dispose()
-        {
-            _httpClient?.Dispose();
-        }
-
-        /// <summary>
-        /// 下载单个目录的所有文件
-        /// </summary>
-        /// <param name="directoryItem">目录项</param>
-        /// <param name="targetBasePath">目标基础路径</param>
-        /// <param name="progressCallback">进度回调</param>
-        /// <returns>是否成功</returns>
-        public async Task<bool> DownloadDirectoryAsync(DirectoryItem directoryItem, string targetBasePath, Action<int, int> progressCallback = null)
-        {
-            try
-            {
-                Logger?.Log($"开始下载目录: {directoryItem.Name}");
-
-                // 构建目标目录路径
-                var targetDirectory = Path.Combine(targetBasePath, directoryItem.Name);
-                
-                // 如果目录不存在，创建目录
-                if (!Directory.Exists(targetDirectory))
-                {
-                    Directory.CreateDirectory(targetDirectory);
-                    Logger?.Log($"创建目录: {targetDirectory}");
-                }
-
-                // 获取远程文件列表
-                var files = directoryItem.RemoteFiles ?? new List<string>();
-                if (files.Count == 0)
-                {
-                    Logger?.Log($"目录 {directoryItem.Name} 没有文件需要下载");
                     progressCallback?.Invoke(0, 0);
                     return true;
                 }
 
-                // 下载每个文件
-                int successCount = 0;
-                for (int i = 0; i < files.Count; i++)
+                var targetDirectory = Path.Combine(targetBasePath, directoryItem.Name);
+                Directory.CreateDirectory(targetDirectory);
+
+                List<string> filesToDownload;
+                if (forceOverwrite ||
+                    directoryItem.Status == DirectoryStatus.NotDownloaded ||
+                    directoryItem.ChangedFiles == null ||
+                    directoryItem.ChangedFiles.Count == 0)
                 {
-                    var fileName = files[i];
-                    progressCallback?.Invoke(i + 1, files.Count);
-                    
+                    filesToDownload = allRemoteFiles.ToList();
+                }
+                else
+                {
+                    filesToDownload = directoryItem.ChangedFiles.ToList();
+                }
+
+                int total = filesToDownload.Count;
+                string remoteBase = GetCorrectBasePath(directoryItem.Type);
+                var updatedHashes = new Dictionary<string, string>(directoryItem.LocalFileHashes ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
+
+                for (int i = 0; i < total; i++)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    string fileName = filesToDownload[i];
+                    progressCallback?.Invoke(i + 1, total);
+
+                    string relativePath = $"{remoteBase}/{directoryItem.Name}/{fileName}";
+                    var (content, _) = await DownloadFileWithFallbackAsync(relativePath, cancellationToken).ConfigureAwait(false);
+
+                    // 校验 JSON 有效性，防止 CDN 返回 HTML 报错页破坏本地词库
                     try
                     {
-                        var relativePath = $"{GetCorrectBasePath(directoryItem.Type)}/{directoryItem.Name}/{fileName}";
-                        var fileContent = await DownloadFileWithFallback(relativePath);
-                        
-                        var targetFilePath = Path.Combine(targetDirectory, fileName);
-                        File.WriteAllText(targetFilePath, fileContent);
-                        
-                        Logger?.Log($"成功下载文件: {fileName}");
-                        successCount++;
+                        JsonConvert.DeserializeObject<JToken>(content);
                     }
-                    catch (Exception ex)
+                    catch (Exception jsonEx)
                     {
-                        Logger?.Error($"下载文件 {fileName} 失败: {ex.Message}");
+                        throw new InvalidDataException($"文件 {fileName} 不是有效的 JSON: {jsonEx.Message}", jsonEx);
+                    }
+
+                    string targetFilePath = Path.Combine(targetDirectory, fileName);
+                    WriteAllTextAtomic(targetFilePath, content);
+                    string fileHash = UrlBuilder.ComputeFileSha256Hex(targetFilePath);
+                    updatedHashes[fileName] = fileHash;
+
+                    var fi = new FileInfo(targetFilePath);
+                    string cacheKey = $"{directoryItem.Type}|{directoryItem.Name}/{fileName}";
+                    lock (_syncStateLock)
+                    {
+                        _syncState.FileHashCache ??= new Dictionary<string, FileHashCacheEntry>(StringComparer.OrdinalIgnoreCase);
+                        _syncState.FileHashCache[cacheKey] = new FileHashCacheEntry
+                        {
+                            Length = fi.Length,
+                            LastWriteTimeUtcTicks = fi.LastWriteTimeUtc.Ticks,
+                            Sha256 = fileHash
+                        };
+                    }
+                    Logger?.Log($"同步成功: {directoryItem.Name}/{fileName}");
+                }
+
+                // 清理远程已删除的旧 JSON（仅在下载全量通过后执行）
+                var remoteSet = new HashSet<string>(allRemoteFiles, StringComparer.OrdinalIgnoreCase);
+                foreach (var existingFile in Directory.GetFiles(targetDirectory, "*.json", SearchOption.TopDirectoryOnly))
+                {
+                    string existingName = Path.GetFileName(existingFile);
+                    if (!remoteSet.Contains(existingName))
+                    {
+                        File.Delete(existingFile);
+                        updatedHashes.Remove(existingName);
+                        Logger?.Log($"清理远程已移除的旧文件: {directoryItem.Name}/{existingName}");
                     }
                 }
 
-                Logger?.Log($"目录 {directoryItem.Name} 下载完成，成功: {successCount}/{files.Count}");
-                return successCount > 0;
+                lock (_syncStateLock)
+                {
+                    _syncState.Directories[directoryItem.Key.ToStorageKey()] = new DirectorySyncRecord
+                    {
+                        RemoteLastUpdateUtc = directoryItem.RemoteLastModifiedUtc,
+                        LastSyncedUtc = DateTime.UtcNow,
+                        FileHashes = updatedHashes
+                    };
+                }
+                SaveSyncState();
+
+                return true;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
-                Logger?.Error($"下载目录 {directoryItem.Name} 时发生错误: {ex.Message}");
+                Logger?.Error($"同步目录 {directoryItem.Name} 失败: {ex.Message}");
                 return false;
             }
         }
 
         /// <summary>
-        /// 更新单个目录（仅下载比本地更新的文件）
+        /// 批量更新或下载多个目录。返回 (成功目录数, 失败目录数)。
         /// </summary>
-        /// <param name="directoryItem">目录项</param>
-        /// <param name="targetBasePath">目标基础路径</param>
-        /// <param name="progressCallback">进度回调</param>
-        /// <returns>是否成功</returns>
-        public async Task<bool> UpdateDirectoryAsync(DirectoryItem directoryItem, string targetBasePath, Action<int, int> progressCallback = null)
+        public async Task<(int Succeeded, int Failed)> SyncDirectoriesBatchAsync(
+            IEnumerable<DirectoryItem> directories,
+            string modLocalizationDirectory,
+            string tttLocalizationDirectory,
+            Action<DirectoryItem, int, int> itemProgress = null,
+            CancellationToken cancellationToken = default)
         {
+            int ok = 0;
+            int fail = 0;
+            var list = directories?.ToList() ?? new List<DirectoryItem>();
+
+            foreach (var dir in list)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                string baseDir = dir.Type == DirectoryType.Localization
+                    ? modLocalizationDirectory
+                    : tttLocalizationDirectory;
+
+                bool success = await SyncDirectoryAsync(
+                    dir,
+                    baseDir,
+                    forceOverwrite: false,
+                    progressCallback: (curr, total) => itemProgress?.Invoke(dir, curr, total),
+                    cancellationToken: cancellationToken).ConfigureAwait(false);
+
+                if (success) ok++;
+                else fail++;
+            }
+
+            return (ok, fail);
+        }
+
+        /// <summary>
+        /// 检查 QuickLocalization 本体是否有新版本（读取镜像中的 QuickLocalization/Repository.json）。
+        /// </summary>
+        public async Task<SelfUpdateInfo> CheckSelfUpdateAsync(
+            string currentVersion,
+            CancellationToken cancellationToken = default)
+        {
+            var result = new SelfUpdateInfo
+            {
+                CurrentVersion = currentVersion ?? string.Empty
+            };
+
             try
             {
-                Logger?.Log($"开始更新目录: {directoryItem.Name}");
+                string repoPath = string.IsNullOrWhiteSpace(_config?.RelativePaths?.Repository)
+                    ? "QuickLocalization/Repository.json"
+                    : _config.RelativePaths.Repository;
 
-                // 检查远程更新时间
-                if (directoryItem.RemoteLastModified == DateTime.MinValue)
+                var (json, _) = await DownloadFileWithFallbackAsync(repoPath, cancellationToken).ConfigureAwait(false);
+                var repo = JsonConvert.DeserializeObject<RemoteRepositoryInfo>(json);
+                var release = repo?.Releases?.FirstOrDefault(r =>
+                    string.Equals(r.Id, "QuickLocalization", StringComparison.OrdinalIgnoreCase));
+
+                if (release != null && !string.IsNullOrWhiteSpace(release.Version))
                 {
-                    Logger?.Log($"目录 {directoryItem.Name} 无远程更新时间信息，跳过更新");
-                    return false;
+                    result.LatestVersion = release.Version.Trim();
+                    result.DownloadUrl = release.DownloadUrl ?? string.Empty;
+                    result.ReleasePageUrl = "https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases";
+                    result.HasUpdate = ModVersionComparer.IsNewer(result.LatestVersion, currentVersion);
                 }
-
-                var remoteTime = directoryItem.RemoteLastModified;
-                var localTime = directoryItem.LocalLastModified;
-
-                if (remoteTime <= localTime)
-                {
-                    Logger?.Log($"目录 {directoryItem.Name} 本地版本已是最新，无需更新");
-                    return true;
-                }
-
-                // 执行下载更新
-                return await DownloadDirectoryAsync(directoryItem, targetBasePath, progressCallback);
             }
             catch (Exception ex)
             {
-                Logger?.Error($"更新目录 {directoryItem.Name} 时发生错误: {ex.Message}");
-                return false;
+                result.Error = ex.Message;
             }
+
+            return result;
         }
 
-        /// <summary>
-        /// 覆写单个目录（强制下载所有文件）
-        /// </summary>
-        /// <param name="directoryItem">目录项</param>
-        /// <param name="targetBasePath">目标基础路径</param>
-        /// <param name="progressCallback">进度回调</param>
-        /// <returns>是否成功</returns>
-        public async Task<bool> OverwriteDirectoryAsync(DirectoryItem directoryItem, string targetBasePath, Action<int, int> progressCallback = null)
-        {
-            try
-            {
-                Logger?.Log($"开始覆写目录: {directoryItem.Name}");
-
-                // 构建目标目录路径
-                var targetDirectory = Path.Combine(targetBasePath, directoryItem.Name);
-                
-                // 如果目录存在，先删除
-                if (Directory.Exists(targetDirectory))
-                {
-                    Directory.Delete(targetDirectory, true);
-                    Logger?.Log($"删除现有目录: {targetDirectory}");
-                }
-
-                // 执行下载
-                return await DownloadDirectoryAsync(directoryItem, targetBasePath, progressCallback);
-            }
-            catch (Exception ex)
-            {
-                Logger?.Error($"覆写目录 {directoryItem.Name} 时发生错误: {ex.Message}");
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// 获取正确的基础路径
-        /// </summary>
-        /// <param name="type">目录类型</param>
-        /// <returns>基础路径</returns>
         private string GetCorrectBasePath(DirectoryType type)
         {
             return type switch
             {
-                DirectoryType.Localization => _config.RelativePaths.Localization,
-                DirectoryType.TTTLocalization => _config.RelativePaths.TttLocalization,
+                DirectoryType.Localization => _config?.RelativePaths?.Localization ?? "QuickLocalization用汉化文本/Localization",
+                DirectoryType.TTTLocalization => _config?.RelativePaths?.TttLocalization ?? "QuickLocalization用汉化文本/TTTLocalization",
                 _ => "QuickLocalization用汉化文本/Localization"
             };
+        }
+
+        private static void WriteAllTextAtomic(string targetPath, string content)
+        {
+            string dir = Path.GetDirectoryName(targetPath);
+            if (!string.IsNullOrEmpty(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            string tmpPath = targetPath + ".tmp";
+            File.WriteAllText(tmpPath, content, Utf8NoBom);
+            if (File.Exists(targetPath))
+            {
+                File.Replace(tmpPath, targetPath, null);
+            }
+            else
+            {
+                File.Move(tmpPath, targetPath);
+            }
+        }
+
+        public void Dispose()
+        {
+            _httpClient?.Dispose();
         }
     }
 }
