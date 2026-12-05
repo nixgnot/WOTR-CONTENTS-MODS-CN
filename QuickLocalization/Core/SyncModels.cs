@@ -1,0 +1,448 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace QuickLocalization.Core
+{
+    /// <summary>
+    /// 本地化目录类型。
+    /// </summary>
+    public enum DirectoryType
+    {
+        Localization = 0,
+        TTTLocalization = 1
+    }
+
+    /// <summary>
+    /// 目录同步状态。
+    /// </summary>
+    public enum DirectoryStatus
+    {
+        Latest = 0,
+        HasUpdate = 1,
+        NotDownloaded = 2,
+        NotRecorded = 3
+    }
+
+    /// <summary>
+    /// 由 (目录类型, 目录名称) 构成的唯一键，防止常规与 TTT 同名目录互相覆盖。
+    /// </summary>
+    public readonly struct DirectoryKey : IEquatable<DirectoryKey>
+    {
+        public DirectoryType Type { get; }
+        public string Name { get; }
+
+        public DirectoryKey(DirectoryType type, string name)
+        {
+            Type = type;
+            Name = name ?? string.Empty;
+        }
+
+        public string ToStorageKey() => $"{Type}|{Name}";
+
+        public bool Equals(DirectoryKey other)
+        {
+            return Type == other.Type &&
+                   string.Equals(Name, other.Name, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is DirectoryKey other && Equals(other);
+        }
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = ((int)Type * 397);
+                hash ^= StringComparer.OrdinalIgnoreCase.GetHashCode(Name ?? string.Empty);
+                return hash;
+            }
+        }
+
+        public static bool operator ==(DirectoryKey left, DirectoryKey right) => left.Equals(right);
+        public static bool operator !=(DirectoryKey left, DirectoryKey right) => !left.Equals(right);
+
+        public override string ToString() => $"{Type}:{Name}";
+    }
+
+    /// <summary>
+    /// 下载配置（对应 config.json）。
+    /// </summary>
+    public class DownloadConfig
+    {
+        public List<string> BaseUrls { get; set; } = new List<string>();
+        public RelativePaths RelativePaths { get; set; } = new RelativePaths();
+
+        public static DownloadConfig CreateDefault()
+        {
+            return new DownloadConfig
+            {
+                BaseUrls = new List<string>
+                {
+                    "https://raw.githubusercontent.com/nixgnot/WOTR-CONTENTS-MODS-CN/main",
+                    "https://cdn.jsdelivr.net/gh/nixgnot/WOTR-CONTENTS-MODS-CN@main"
+                },
+                RelativePaths = new RelativePaths()
+            };
+        }
+    }
+
+    /// <summary>
+    /// 仓库相对路径配置。
+    /// </summary>
+    public class RelativePaths
+    {
+        public string Info { get; set; } = "info.json";
+        public string Localization { get; set; } = "QuickLocalization用汉化文本/Localization";
+        public string TttLocalization { get; set; } = "QuickLocalization用汉化文本/TTTLocalization";
+        public string Repository { get; set; } = "QuickLocalization/Repository.json";
+    }
+
+    /// <summary>
+    /// 远程仓库 info.json 中的单条目录元数据（向后兼容旧版 1.4.0 字段）。
+    /// </summary>
+    public class GitHubInfoItem
+    {
+        public string desc { get; set; }
+        public string target { get; set; }
+        public List<string> files { get; set; } = new List<string>();
+        public string lastUpdate { get; set; }
+        public Dictionary<string, string> fileHashes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public List<string> modIds { get; set; } = new List<string>();
+
+        public DateTime GetLastUpdateUtc()
+        {
+            if (string.IsNullOrWhiteSpace(lastUpdate))
+            {
+                return DateTime.MinValue;
+            }
+
+            if (DateTimeOffset.TryParse(
+                lastUpdate.Trim(),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind | DateTimeStyles.AssumeUniversal,
+                out var dto))
+            {
+                return dto.UtcDateTime;
+            }
+
+            if (DateTimeOffset.TryParse(
+                lastUpdate.Trim(),
+                CultureInfo.CurrentCulture,
+                DateTimeStyles.AssumeUniversal,
+                out dto))
+            {
+                return dto.UtcDateTime;
+            }
+
+            return DateTime.MinValue;
+        }
+
+        // 保留旧方法名以防兼容性破坏
+        public DateTime GetLastUpdateTime() => GetLastUpdateUtc();
+    }
+
+    /// <summary>
+    /// 远程仓库 info.json 根结构。
+    /// </summary>
+    public class GitHubInfo
+    {
+        public List<GitHubInfoItem> LocalizationList { get; set; } = new List<GitHubInfoItem>();
+        public List<GitHubInfoItem> TTTLocalizationList { get; set; } = new List<GitHubInfoItem>();
+    }
+
+    /// <summary>
+    /// 单个汉化目录状态模型。
+    /// </summary>
+    public class DirectoryItem
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public DirectoryType Type { get; set; }
+        public DirectoryStatus Status { get; set; }
+        public List<string> LocalFiles { get; set; } = new List<string>();
+        public List<string> RemoteFiles { get; set; } = new List<string>();
+        public Dictionary<string, string> LocalFileHashes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, string> RemoteFileHashes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public List<string> ModIds { get; set; } = new List<string>();
+        public List<string> ChangedFiles { get; set; } = new List<string>();
+        public DateTime LocalLastModifiedUtc { get; set; }
+        public DateTime RemoteLastModifiedUtc { get; set; }
+
+        public DirectoryKey Key => new DirectoryKey(Type, Name);
+        public bool ShouldShowActionButton => Status != DirectoryStatus.NotRecorded;
+
+        public string GetStatusText()
+        {
+            switch (Status)
+            {
+                case DirectoryStatus.Latest:
+                    return "最新";
+                case DirectoryStatus.HasUpdate:
+                    return "有更新";
+                case DirectoryStatus.NotDownloaded:
+                    return "未下载";
+                case DirectoryStatus.NotRecorded:
+                    return "未记录";
+                default:
+                    return "未知";
+            }
+        }
+
+        public string GetActionText()
+        {
+            switch (Status)
+            {
+                case DirectoryStatus.Latest:
+                    return "覆盖";
+                case DirectoryStatus.HasUpdate:
+                    return "更新";
+                case DirectoryStatus.NotDownloaded:
+                    return "下载";
+                default:
+                    return string.Empty;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 双边扫描与更新对比总结果。
+    /// </summary>
+    public class ScanResult
+    {
+        public List<DirectoryItem> AllDirectories { get; set; } = new List<DirectoryItem>();
+        public bool RemoteInfoAvailable { get; set; }
+        public string RemoteInfoError { get; set; } = string.Empty;
+        public string ActiveBaseUrl { get; set; } = string.Empty;
+        public DateTime ScanCompletedUtc { get; set; }
+    }
+
+    /// <summary>
+    /// 持久化到本地 sync_state.json 的目录同步记录。
+    /// </summary>
+    public class DirectorySyncRecord
+    {
+        public DateTime RemoteLastUpdateUtc { get; set; }
+        public DateTime LastSyncedUtc { get; set; }
+        public Dictionary<string, string> FileHashes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// 持久化到本地 sync_state.json 的单文件 SHA256 缓存记录（用于免除未变更文件重复读盘哈希）。
+    /// </summary>
+    public class FileHashCacheEntry
+    {
+        public long Length { get; set; }
+        public long LastWriteTimeUtcTicks { get; set; }
+        public string Sha256 { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// 本地同步状态根结构。
+    /// </summary>
+    public class SyncState
+    {
+        public int SchemaVersion { get; set; } = 1;
+        public Dictionary<string, DirectorySyncRecord> Directories { get; set; } =
+            new Dictionary<string, DirectorySyncRecord>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, FileHashCacheEntry> FileHashCache { get; set; } =
+            new Dictionary<string, FileHashCacheEntry>(StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// 本地目录与远程清单的更新评估器（纯逻辑，支持文件 SHA256 与 sync_state 双重比较）。
+    /// </summary>
+    public static class SyncEvaluator
+    {
+        public static DirectoryStatus EvaluateDirectoryStatus(
+            IReadOnlyCollection<string> localFiles,
+            IReadOnlyDictionary<string, string> localFileHashes,
+            DateTime localLastModifiedUtc,
+            GitHubInfoItem remoteItem,
+            DirectorySyncRecord syncRecord,
+            out List<string> changedFiles)
+        {
+            changedFiles = new List<string>();
+            if (remoteItem == null)
+            {
+                return DirectoryStatus.NotRecorded;
+            }
+
+            var remoteFiles = remoteItem.files ?? new List<string>();
+            if (localFiles == null || localFiles.Count == 0)
+            {
+                changedFiles.AddRange(remoteFiles);
+                return DirectoryStatus.NotDownloaded;
+            }
+
+            var localSet = new HashSet<string>(localFiles, StringComparer.OrdinalIgnoreCase);
+            var remoteHashes = remoteItem.fileHashes;
+
+            // 1. 优先使用 SHA256 内容比对（完全免疫文件时间戳污染/解压时间变化）
+            if (remoteHashes != null && remoteHashes.Count > 0)
+            {
+                foreach (var file in remoteFiles)
+                {
+                    if (!localSet.Contains(file))
+                    {
+                        changedFiles.Add(file);
+                        continue;
+                    }
+
+                    if (remoteHashes.TryGetValue(file, out var remoteHash) && !string.IsNullOrEmpty(remoteHash))
+                    {
+                        if (localFileHashes == null ||
+                            !localFileHashes.TryGetValue(file, out var localHash) ||
+                            !string.Equals(localHash, remoteHash, StringComparison.OrdinalIgnoreCase))
+                        {
+                            changedFiles.Add(file);
+                        }
+                    }
+                }
+
+                // 若本地多出了远程已删除的文件，也视为有差异（在更新时清理）
+                var remoteSet = new HashSet<string>(remoteFiles, StringComparer.OrdinalIgnoreCase);
+                bool hasRemovedFiles = localFiles.Any(f => !remoteSet.Contains(f));
+
+                return (changedFiles.Count > 0 || hasRemovedFiles)
+                    ? DirectoryStatus.HasUpdate
+                    : DirectoryStatus.Latest;
+            }
+
+            // 2. 兼容旧版没有 fileHashes 的 info.json：比较文件缺失与规范化 UTC 时间戳
+            foreach (var file in remoteFiles)
+            {
+                if (!localSet.Contains(file))
+                {
+                    changedFiles.Add(file);
+                }
+            }
+
+            if (changedFiles.Count > 0)
+            {
+                return DirectoryStatus.HasUpdate;
+            }
+
+            var remoteUtc = remoteItem.GetLastUpdateUtc();
+            if (remoteUtc == DateTime.MinValue)
+            {
+                return DirectoryStatus.Latest;
+            }
+
+            if (syncRecord != null && syncRecord.RemoteLastUpdateUtc != DateTime.MinValue)
+            {
+                if (remoteUtc > syncRecord.RemoteLastUpdateUtc.AddSeconds(1))
+                {
+                    changedFiles.AddRange(remoteFiles);
+                    return DirectoryStatus.HasUpdate;
+                }
+                return DirectoryStatus.Latest;
+            }
+
+            if (remoteUtc > localLastModifiedUtc.AddSeconds(1))
+            {
+                changedFiles.AddRange(remoteFiles);
+                return DirectoryStatus.HasUpdate;
+            }
+
+            return DirectoryStatus.Latest;
+        }
+    }
+
+    /// <summary>
+    /// QuickLocalization 本体更新检查结果。
+    /// </summary>
+    public class SelfUpdateInfo
+    {
+        public string CurrentVersion { get; set; } = string.Empty;
+        public string LatestVersion { get; set; } = string.Empty;
+        public string DownloadUrl { get; set; } = string.Empty;
+        public string ReleasePageUrl { get; set; } = string.Empty;
+        public bool HasUpdate { get; set; }
+        public string Error { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// 与 ModFinder ModVersion.Parse 语义兼容的版本号解析与比较工具。
+    /// </summary>
+    public static class ModVersionComparer
+    {
+        private static readonly Regex SuffixRegex = new Regex(@"^(\d*)(\D+)$", RegexOptions.Compiled);
+
+        public static (int[] Numbers, string Suffix) Parse(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                return (Array.Empty<int>(), null);
+            }
+
+            string trimmed = raw.Trim();
+            if (trimmed.StartsWith("v", StringComparison.Ordinal))
+            {
+                trimmed = trimmed.Substring(1);
+            }
+
+            var parts = trimmed.Split('.');
+            var numbers = new int[parts.Length];
+            string suffix = null;
+
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (int.TryParse(parts[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out int num))
+                {
+                    numbers[i] = num;
+                }
+                else if (i == parts.Length - 1)
+                {
+                    var match = SuffixRegex.Match(parts[i]);
+                    if (match.Success)
+                    {
+                        if (int.TryParse(match.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int num2))
+                        {
+                            numbers[i] = num2;
+                        }
+                        string s = match.Groups[2].Value;
+                        if (!string.IsNullOrEmpty(s) && !s.Contains("-") && !s.Contains("alpha"))
+                        {
+                            suffix = s;
+                        }
+                    }
+                }
+            }
+
+            return (numbers, suffix);
+        }
+
+        public static int Compare(string leftRaw, string rightRaw)
+        {
+            var left = Parse(leftRaw);
+            var right = Parse(rightRaw);
+
+            int maxLen = Math.Max(left.Numbers.Length, right.Numbers.Length);
+            for (int i = 0; i < maxLen; i++)
+            {
+                int l = i < left.Numbers.Length ? left.Numbers[i] : 0;
+                int r = i < right.Numbers.Length ? right.Numbers[i] : 0;
+                int cmp = l.CompareTo(r);
+                if (cmp != 0)
+                {
+                    return cmp;
+                }
+            }
+
+            if (left.Suffix == null && right.Suffix == null) return 0;
+            if (left.Suffix == null) return -1;
+            if (right.Suffix == null) return 1;
+            return string.Compare(left.Suffix, right.Suffix, StringComparison.Ordinal);
+        }
+
+        public static bool IsNewer(string candidateVersion, string currentVersion)
+        {
+            return Compare(candidateVersion, currentVersion) > 0;
+        }
+    }
+}

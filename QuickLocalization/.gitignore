@@ -6,3 +6,8 @@
 bin/
 obj/
 lib/
+dist/
+TestResults/
+GamePath.props
+*.user
+*.cache

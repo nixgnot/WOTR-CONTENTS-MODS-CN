@@ -19,23 +19,34 @@
 
 
 ## QuickLocalization使用
-+ Quick Localization（简称QL）是由 **@magicskysword** 制作的一个“外挂式”汉化工具，用于在其他MOD载入后，再外挂载入语言文件
-+ 在[这里](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)可以找到最新QuickLocalization下载
++ Quick Localization（简称QL）最早由 **@magicskysword** 制作，是一个“外挂式”汉化工具，用于在其他MOD载入后，再外挂载入语言文件
++ 在[这里](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)可以找到最新QuickLocalization下载（亦支持通过 **UMM / ModFinder** 检测更新）
 ### 我为什么要使用QL
 + 使用外挂载入的方式，对于**没有语言文件的MOD**也能实现**不需要修改原MOD**即可汉化
 + 汉化文件**不受MOD更新影响**，尤其适合解决使用TTT语言接口的MOD的“**屎山问题**”
 + 各个MOD的汉化文件可以集中在一起，方便管理
++ **游戏内一键检查与增量更新汉化包**：通过文件 SHA256 比对只下载变更文件，并支持“一键补全已装MOD缺失汉化”与多镜像自动切换
++ **自动检测未汉化MOD与反馈导出**：自动对比本地已安装的 UMM / Owlcat MOD，并提供“记录未汉化文本（用于反馈）”开关，方便向作者或汉化群反馈漏译内容
 + 可以**不需要重启游戏**就动态重载文本，帮助快速修正汉化错误和确认汉化效果
 + 可以快速修正汉化文本，不需要等待原作者合并汉化文件
 + 仅对游戏文本进行操作，不会对存档、引擎等进行任何修改，兼容性高
 ### QL不能做什么？
 + 目前对于UMM的游戏内菜单（按ctrl+f10呼出的），QL无法实现汉化
-+ 某些代码中写法很特殊的文本，QL无法实现汉化
++ 某些代码中写法很特殊的文本（例如硬编码绕过本地化系统的字符串），QL无法直接替换；但可以通过“未汉化检测与反馈开关”记录下来用于排查
 ### QL使用指南
-+ **UMM安装**后，找到游戏文件夹下\Mods\QuickLocalization
-+ 新建一个**Localization**文件夹和一个**TTTLocalization**文件夹（一般会自动创建，最好确认一下），然后放入汉化文件。
-+ 具体汉化文件放入哪个文件夹和MOD本身本地化格式有关。请注意汉化文件的说明。
-+ 本文档分享的[汉化文件](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/tree/main/QuickLocalization%E7%94%A8%E6%B1%89%E5%8C%96%E6%96%87%E6%9C%AC)都已经放好了对应文件夹，打包下载即可，请勿改变文件结构。
++ **安装与升级本体**：将下载的 `QuickLocalization-<版本号>.zip` 拖入 **UMM** 或使用 **ModFinder** 安装/升级即可。升级时只会更新程序本体与基础源配置，不会覆盖你的 **Localization**、**TTTLocalization** 汉化文件、**Settings.xml** 设置及 **Feedback** 记录。
++ **游戏内管理与自动更新汉化包（推荐）**：
+  + 进入游戏后按 `Ctrl+F10` 呼出 UMM 菜单并展开 **QuickLocalization**。
+  + 默认会在启动时自动检查汉化包与 QL 本体更新（也可在**设置与日志**分页开启“启动检查发现更新时，自动静默下载并重载”）。
+  + 在**汉化包管理**分页中，可按「全部 / 已装Mod相关 / 有更新 / 未下载 / 最新」筛选，支持**一键更新全部**或点击**检测已装Mod汉化 -> 一键补全已装Mod汉化**。
+  + 对于你未安装原MOD的TTT汉化文件，QL默认会静默跳过而不再弹出黄色警告刷屏。
++ **未汉化MOD检测与反馈记录开关**：
+  + 切换到**未汉化Mod检测与反馈**分页，可查看所有已安装 UMM 与 Owlcat MOD 的汉化覆盖统计，区分「未汉化」「部分未汉化」「仓库已有汉化未下载」「已汉化」。
+  + 如想反馈游玩中见到的英文漏译，可打开**「记录未汉化文本（用于反馈）」**开关（默认关闭；关闭时会自动卸载运行期监听钩子，对游戏帧率零损耗）。
+  + 开启后仅在简体中文界面下记录实际显示的非原版英文词条（自动按 Key 去重，并尽量归属来源 MOD）；点击**复制反馈摘要(Markdown)** 可直接粘贴到群里或 GitHub Issue，点击**导出反馈包(MD+JSON模板)** 会在 `\Mods\QuickLocalization\Feedback\` 下生成完整报告与可直接用于汉化的模板文件。
++ **手动/离线放置汉化文件**：
+  + 如需手动放置，请将汉化文件放入游戏文件夹下的 `\Mods\QuickLocalization\Localization` 和 `\Mods\QuickLocalization\TTTLocalization` 中（注意不要放错对应目录）。
+  + 本文档分享的[汉化文件](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/tree/main/QuickLocalization%E7%94%A8%E6%B1%89%E5%8C%96%E6%96%87%E6%9C%AC)都已经放好了对应文件夹，离线打包下载后按原目录结构放入即可。
 
 ## 进阶：QL运行机制和文件格式
 + QL会自动加载**Localization**和**TTTLocalization**两个文件夹下所有后缀为**JSON**的文件，文件名不会影响加载。
