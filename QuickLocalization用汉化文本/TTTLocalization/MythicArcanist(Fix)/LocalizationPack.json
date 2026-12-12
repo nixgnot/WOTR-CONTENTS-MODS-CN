@@ -880,6 +880,55 @@
       "frFR": null,
       "zhCN": "对刃",
       "esES": null
+    },
+    {
+      "Key": "6ab4d4d708374303bfa1c0b2e92381c7",
+      "SimpleName": "ScrollOfForceArmor.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 力场护甲",
+      "zhCN": "卷轴：力场护甲"
+    },
+    {
+      "Key": "66c5f3e3ced94959b265c5f8ba67689f",
+      "SimpleName": "ScrollOfMageArmor2.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 法师护甲II",
+      "zhCN": "卷轴：法师护甲II"
+    },
+    {
+      "Key": "ac11b56aa8994dbc847ae57fc1c64320",
+      "SimpleName": "ScrollOfMageArmor3.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 法师护甲III",
+      "zhCN": "卷轴：法师护甲III"
+    },
+    {
+      "Key": "3f0cb574a79c4c74959cb4a5ef4c70bf",
+      "SimpleName": "ScrollOfMageArmor4.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 法师护甲IV",
+      "zhCN": "卷轴：法师护甲IV"
+    },
+    {
+      "Key": "a49ca6c9f6d94193b0b4941002ffb721",
+      "SimpleName": "ScrollOfMageShield2.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 护盾术II",
+      "zhCN": "卷轴：护盾术II"
+    },
+    {
+      "Key": "53cde0482dbe4968bb35acca7409688c",
+      "SimpleName": "ScrollOfMagicMissileGreater.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 高等魔法飞弹",
+      "zhCN": "卷轴：高等魔法飞弹"
+    },
+    {
+      "Key": "f2baa1af07a34d84afb1f7569aa8949e",
+      "SimpleName": "ScrollOfMagicMissileMastered.Name",
+      "ProcessTemplates": false,
+      "enGB": "Scroll of 大师魔法飞弹",
+      "zhCN": "卷轴：大师魔法飞弹"
     }
   ]
 }

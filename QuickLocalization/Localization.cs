@@ -92,9 +92,9 @@ public class MultiLocaleString : IStandardLocaleEntry
         }
     }
 
-    public string GetRawText(Locale locale = Locale.enGB)
+    internal string Translation(Locale locale)
     {
-        string text = locale switch
+        return locale switch
         {
             Locale.enGB => enGB,
             Locale.ruRU => ruRU,
@@ -102,9 +102,13 @@ public class MultiLocaleString : IStandardLocaleEntry
             Locale.frFR => frFR,
             Locale.zhCN => zhCN,
             Locale.esES => esES,
-            _ => enGB
+            _ => null
         };
+    }
 
+    public string GetRawText(Locale locale = Locale.enGB)
+    {
+        string text = Translation(locale);
         return string.IsNullOrEmpty(text) ? enGB : text;
     }
 

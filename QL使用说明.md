@@ -23,7 +23,8 @@
 + 在[这里](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)可以找到最新QuickLocalization下载（亦支持通过 **UMM / ModFinder** 检测更新）
 ### 我为什么要使用QL
 + 使用外挂载入的方式，对于**没有语言文件的MOD**也能实现**不需要修改原MOD**即可汉化
-+ 汉化文件**不受MOD更新影响**，尤其适合解决使用TTT语言接口的MOD的“**屎山问题**”
++ 汉化文件单独存放。原 Mod 更新后，如果键发生变化，TTT 包可以利用名称和英文原文重新匹配。
+
 + 各个MOD的汉化文件可以集中在一起，方便管理
 + **游戏内一键检查与增量更新汉化包**：通过文件 SHA256 比对只下载变更文件，并支持“一键补全已装MOD缺失汉化”与多镜像自动切换
 + **自动检测未汉化MOD与反馈导出**：自动对比本地已安装的 UMM / Owlcat MOD，并提供“记录未汉化文本（用于反馈）”开关，方便向作者或汉化群反馈漏译内容
@@ -32,26 +33,49 @@
 + 仅对游戏文本进行操作，不会对存档、引擎等进行任何修改，兼容性高
 ### QL不能做什么？
 + 目前对于UMM的游戏内菜单（按ctrl+f10呼出的），QL无法实现汉化
-+ 某些代码中写法很特殊的文本（例如硬编码绕过本地化系统的字符串），QL无法直接替换；但可以通过“未汉化检测与反馈开关”记录下来用于排查
++ 完全绕过游戏本地化接口的硬编码文本无法通过 QL 替换或录制。检测结果只代表扫描和游玩中观察到的词条。原 Mod 改了含义但保留原键时，仍需核对译文。
+
 ### QL使用指南
-+ **安装与升级本体**：将下载的 `QuickLocalization-<版本号>.zip` 拖入 **UMM** 或使用 **ModFinder** 安装/升级即可。升级时只会更新程序本体与基础源配置，不会覆盖你的 **Localization**、**TTTLocalization** 汉化文件、**Settings.xml** 设置及 **Feedback** 记录。
-+ **游戏内管理与自动更新汉化包（推荐）**：
-  + 进入游戏后按 `Ctrl+F10` 呼出 UMM 菜单并展开 **QuickLocalization**。
-  + 默认会在启动时自动检查汉化包与 QL 本体更新（也可在**设置与日志**分页开启“启动检查发现更新时，自动静默下载并重载”）。
-  + 在**汉化包管理**分页中，可按「全部 / 已装Mod相关 / 有更新 / 未下载 / 最新」筛选，支持**一键更新全部**或点击**检测已装Mod汉化 -> 一键补全已装Mod汉化**。
-  + 对于你未安装原MOD的TTT汉化文件，QL默认会静默跳过而不再弹出黄色警告刷屏。
-+ **未汉化MOD检测与反馈记录开关**：
-  + 切换到**未汉化Mod检测与反馈**分页，可查看所有已安装 UMM 与 Owlcat MOD 的汉化覆盖统计，区分「未汉化」「部分未汉化」「仓库已有汉化未下载」「已汉化」。
-  + 如想反馈游玩中见到的英文漏译，可打开**「记录未汉化文本（用于反馈）」**开关（默认关闭；关闭时会自动卸载运行期监听钩子，对游戏帧率零损耗）。
-  + 开启后仅在简体中文界面下记录实际显示的非原版英文词条（自动按 Key 去重，并尽量归属来源 MOD）；点击**复制反馈摘要(Markdown)** 可直接粘贴到群里或 GitHub Issue，点击**导出反馈包(MD+JSON模板)** 会在 `\Mods\QuickLocalization\Feedback\` 下生成完整报告与可直接用于汉化的模板文件。
-+ **手动/离线放置汉化文件**：
-  + 如需手动放置，请将汉化文件放入游戏文件夹下的 `\Mods\QuickLocalization\Localization` 和 `\Mods\QuickLocalization\TTTLocalization` 中（注意不要放错对应目录）。
-  + 本文档分享的[汉化文件](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/tree/main/QuickLocalization%E7%94%A8%E6%B1%89%E5%8C%96%E6%96%87%E6%9C%AC)都已经放好了对应文件夹，离线打包下载后按原目录结构放入即可。
+
+#### 安装和升级
+
+1. 安装 Unity Mod Manager（UMM），退出游戏。在 UMM 中安装 `QuickLocalization-1.6.0.zip`。本体包含 DLL、`Info.json` 和 `config.json`。手改过镜像配置的玩家请先备份 `config.json`。
+2. 使用离线译文时，将 `QuickLocalization-Packs-1.6.0.zip` 解压到临时目录，按需要将其中的 `QuickLocalization` 合并到游戏的 `Mods` 目录。只需安装对应原 Mod 的子目录，特别是带有修正性质的包。保留已有的自制文件，逐一比较同名文件后再决定是否替换。解压工具直接覆盖文件时，QL 无法拦截。
+3. 确认路径是 `Mods/QuickLocalization/QuickLocalization.dll`，译文位于同级的 `Localization` 和 `TTTLocalization` 子目录。避免多套一层 QuickLocalization。
+4. 进入游戏，选简体中文，按 `Ctrl+F10` 展开 QuickLocalization。查看顶部文件数、词条数和“设置与日志”。手动放入译文后点“重载汉化文本”，必要时重新打开游戏中的页面。
+
+#### 更新汉化包
+
+- 默认启动时检查更新，静默更新默认关闭。也可在“汉化包管理”点“检查更新”，再按已安装 Mod 筛选。首次使用在线包可先点“检测已装Mod汉化”，然后补全匹配到的缺失包。
+- 远程清单取自已发布的仓库。使用本地新版译文时，服务器可能仍是旧版。出现“本地修改”时请先核对版本。无网络时仍能加载本地文件。
+- 自动和批量更新跳过有本地修改的包。未曾同步的同名文件若与远端不同，也按本地修改保护。只有单包选择“覆盖”并再次确认，才会重下该包并替换同名文件；旧版保存在原文件旁的 `.bak` 文件中。
+- 同步时按清单检查 SHA256，校验不通过会尝试下一镜像。单包全部文件通过后才写入。清单外的自制文件会保留。只有已成功同步、之后没有改动且上游已移除的旧文件，才会被清理。
+- 需要回退时，退出游戏，先备份当前文件，再将对应备份还原到原文件名。不要把旧版本以 `.json` 为后缀留在加载目录内。
+
+#### 查漏、反馈与自制译文
+
+1. 打开“未汉化Mod检测与反馈”查看 UMM 和官方 Mod 的检测结果。静态扫描支持常见本地化 JSON 和嵌入资源。玩到未覆盖的内容时，可以临时打开“记录未汉化文本”，在简体中文下重现相关页面，再次检测。
+2. 点击单个 Mod 的模板导出按钮，或导出完整 Markdown 报告和 JSON 模板。单包模板在 `Feedback`，整包导出在时间戳子目录。预览只列部分样本，模板会保留完整待译清单。分享前检查内容，工具不会自动发送反馈。
+3. 将模板中的 `zhCN` 填好，保留原键、变量和标签。打开“生效译文”页，点“打开自制译文目录”，把标准数组格式的 JSON 放入 `Custom`。点击“重载汉化文本”，按键、译文或来源文件搜索，检查最后生效的文本。
+4. 关闭录制后历史记录仍保存在 `Feedback/live_capture.json`。清空需再次确认。旧记录损坏时，下次成功保存会将原文件备份为 `.bak`。
 
 ## 进阶：QL运行机制和文件格式
-+ QL会自动加载**Localization**和**TTTLocalization**两个文件夹下所有后缀为**JSON**的文件，文件名不会影响加载。
-+ 你可以自行改变子文件夹或者文件名来方便自己管理。
-+ 特别注意，语言文件的**编码格式**需要为**UTF-8无签名**，否则游戏中会乱码。
+
+QL 依次读取 `Localization`、`TTTLocalization`、`Custom` 下的 JSON，各目录内按路径排序。建议使用 UTF-8，允许 BOM。自制目录沿用标准数组格式，更新器不管理这里的文件。
+
+```json
+[
+  { "Key": "Example.Name", "zhCN": "示例" },
+  { "Key": "Example.Description", "zhCN": "获得 {0} 点加值。" }
+]
+```
+
+只读取当前游戏语言对应的字段，缺失、空字符串和纯空白均跳过。多个包使用同一个键且译文不同时，优先匹配游戏中当前的英文原文，无法区分时取最后加载的版本。自制目录的非空译文始终优先。移走自制文件并重载即可撤回覆盖。切换语言时重新选择对应语言字段，禁用 QL 时还原底层文本。
+
+例如 MediumClass 与 Mesmerist 复用了 `SurpriseStrike` 的名称和描述键，Cowboys&Demons 与 Swashbuckler 复用了 `Nimble.Description`。一个全局键只能显示一份文本。若原 Mod 同时使用这些键，建议在“生效译文”页核对来源，并按需放置相应的包。
+
+保留原文的 `{0}`、`{name}`、`{g|Encyclopedia:...}`、`{/g}`、`<b>` 等标记。JSON 中用 `\n` 表示换行。制作只在简体中文生效的自制包时，只需保留 Key 和 zhCN。
+
 + 下面是想要自制汉化文件和修改汉化文件的说明。你可能会需要以下工具：
    + 加强型文本编辑器，比如**EmEditor**
    + JSON语法检查工具，比如**VScode**或者[在线校验](https://www.sojson.com/)
@@ -120,7 +144,7 @@
 + 请注意汉化文件**最前面和最后面的[]**
 + 语言文件代码是**大小写敏感**的，请注意不要出错
 + 一般来说，将原始语言文件**复制一份**进行编辑最为简便。（注意你可能需要**修改文件头尾，或者将"Value"改为"zhCN"供QL识别**）
-+ 复制后的文件语言文件可能还有一些额外信息，比如"ProcessTemplates"、"enGB"等，可以**不必理会**。只要不破坏文件格式就不会影响QL识别
++ 复制后的文件语言文件可能还有一些额外信息，比如"ProcessTemplates"、"enGB"等，可能在其他语言下生效。制作专用中文补丁时可只保留 Key 和 zhCN
 + 你可以在[这里](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/tree/main/QuickLocalization%E7%94%A8%E6%B1%89%E5%8C%96%E6%96%87%E6%9C%AC/Localization)找到很多QL语言文件的例子
 + 完成汉化文件准备(**注意编码格式用utf-8！**)后，将其放置在 **\Mods\QuickLocalization\Localization** 即可生效
 + 你可以随时修改汉化文件，然后在游戏中Ctrl+F10呼出菜单，在QL中选择重载文本，即可看到更新后效果（可能需要关闭一下游戏中界面再打开）
@@ -249,48 +273,34 @@ TTT这个语言系统的本意可能是为了避免不同MOD间文本的冲突�
 其格式如下
 ```
 {
-  "ModPath":"***/Localization/LocalizationPack.json",
+  "ModPath":"ExampleMod/Localization/LocalizationPack.json",
   "LocalizedStrings": [
     {
       "Key": "1112223331001",
       "SimpleName": "MagicMissle.Name",
       "ProcessTemplates": true,
       "enGB": "Magic Missle",
-      "zhCN": "魔法飞弹",
-    },
-    ...
-    ]
+      "zhCN": "魔法飞弹"
+    }
+  ]
 }
 ```
-+ 请注意文本两端的{"ModPath":... "LocalizedStrings": [...]}和前述格式的区别
-+ **"ModPath"** 中，需要指定 **原MOD语言文件** 的位置，注意是\ 而不是 /
-+ 此处的 **"Key"** 、 **"ProcessTemplates"** 、 **"enGB"** 从原文件复制而来，实际不生效，**不需要理会**
+- `ModPath` 为相对游戏 `Mods` 目录的原 Mod 语言文件路径，推荐用正斜杠。若指定的文件不存在，整包跳过并计入顶部统计。可在设置中开启警告。
+- 复制原版的 `Key`、`SimpleName`、`enGB` 和 `ProcessTemplates`，将译文写入 `zhCN`。精确键优先。原文件同名条目有多种英文原文时，跨键映射需要英文也相符，避免不同描述串用一条译文。
+- 原文件中的多个键即使共用同一名称，也可以分别翻译。若没有 `ModPath`，只按键加载，不做同名映射。
+- [实际示例](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/blob/main/QuickLocalization%E7%94%A8%E6%B1%89%E5%8C%96%E6%96%87%E6%9C%AC/TTTLocalization/TomeOfTheFirebird/TomeOfTheFirebird.json)
 
-在这种模式下，QL的**工作机制有所不同**<br>
-QL会先去搜索**原MOD语言文件**，记录下所有 **"SimpleName"(文本名)** 为 **"MagicMissle.Name"** 的文本对应的 **"Key"(代码)**<br>
-在上面的例子里，就是1112223331001、1112223444555、1112223678909<br>
-随后，QL会将这三个Key**全部替换**为 **QL汉化文件中的汉化文本**<br>
+## 本地构建与验证
 
-+ 由于MOD更新后，**"SimpleName"(文本名)** 并不会改变，所以可以避免 **"Key"(代码)** 改变导致汉化失效
-+ 即使存在重复文本，QL也能完成**全部替换**，防止找不到正确文本
+在仓库根目录使用 PowerShell。运行时测试需 PowerShell 7.3 以上、本机游戏程序集及已安装 UMM。游戏路径不同时，给两个 PowerShell 脚本传入 `-WrathInstallDir`。
 
-额外说明：某些MOD有一部分文本使用**TTT文件格式**，但是一部分文本没有使用，此处可以混合使用QL两种模式，一部分不指定  **"SimpleName"(文本名)**，直接使用 **"Key"** 完成汉化<br>
-[示例](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/blob/main/QuickLocalization%E7%94%A8%E6%B1%89%E5%8C%96%E6%96%87%E6%9C%AC/TTTLocalization/TomeOfTheFirebird/TomeOfTheFirebird.json)
+```powershell
+python -X utf8 QuickLocalization/scripts/update_release_manifests.py --check
+pwsh -NoProfile -File QuickLocalization/scripts/build-and-package.ps1
+pwsh -NoProfile -File QuickLocalization/scripts/test-runtime.ps1
+python -X utf8 update_info.py
+python -X utf8 update_info.py --self-test
+python -X utf8 update_info.py --offline-pack QuickLocalization/dist/QuickLocalization-Packs-1.6.0.zip
+```
 
-
-**其他存在的问题**<br>
-使用QL挂载，能解决大部分**TTT文件格式** ，但是依然存在问题<br>
-很容易理解的是，按照这种工作模式，在 **QL汉化文件** 中不能存在重复的 **"SimpleName"(文本名)**（实际上会识别第一条文本并报错，但是可以正常读取） <br>
-如果你复制 **原MOD语言文件** 来制作  **QL汉化文件** ,你需要手动删除重复的**屎山文本** 来防止报错  <br>
-
-但是，有些MOD，在 **原MOD语言文件** 就存在，**并不是同一个文本** 但是 **"SimpleName"(文本名)** 相同的情况<br>
-其中大部分是原作者写错了，少部分是写法不规范故意为之<br>
-对于这种文本，如果使用 **QL汉化文件** 会导致**所有文本都被统一成一个** ，影响使用<br>
-+ 此处建议有二种解决办法
-   + 如果不需要汉化（原MOD已有），可以在 **QL汉化文件** 中删除对应字段，使用**原MOD语言文件**
-   + 如果需要汉化或对文本进行修改，可以在 **QL汉化文件** 中 **删除SimpleName行** ，直接使用**原MOD语言文件** 中查询获得的 **"Key"(一串代码数字)** 进行汉化，但是版本更新后依然需要修改
-
-
-
-
-
+运行时测试在独立进程中加载游戏程序集，使用临时文件和模拟镜像。它不会启动游戏。发布前仍需在游戏内核对 UMM 布局、实际对话和切换语言后的页面刷新。

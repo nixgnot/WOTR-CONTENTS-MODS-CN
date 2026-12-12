@@ -12,9 +12,10 @@ namespace QuickLocalization.Core
     {
         private static readonly Regex EncyclopediaTagRegex = new Regex(@"\{g\|[^}]*\}|\{/g\}", RegexOptions.Compiled);
         private static readonly Regex TemplateTagRegex = new Regex(@"\{mf\|([^|}]*)\|([^}]*)\}", RegexOptions.Compiled);
-        private static readonly Regex PlaceholderRegex = new Regex(@"\{\d+(?::[^}]*)?\}", RegexOptions.Compiled);
+        private static readonly Regex PlaceholderRegex = new Regex(@"\{(?:\d+(?::[^}]*)?|[a-zA-Z_]\w*)\}", RegexOptions.Compiled);
         private static readonly Regex RichTagRegex = new Regex(@"<[^>]+>", RegexOptions.Compiled);
         private static readonly Regex GuidHexRegex = new Regex(@"^[0-9a-fA-F]{32}$|^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$", RegexOptions.Compiled);
+        private static readonly Regex InternalNameRegex = new Regex(@"^[A-Za-z0-9]*[a-z][A-Z][a-zA-Z0-9]*[a-z][A-Z][a-zA-Z0-9]*$", RegexOptions.Compiled);
         private static readonly Regex DiceRegex = new Regex(@"^\d*d\d+(?:[+-]\d+)?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
         private static readonly Regex RomanNumeralRegex = new Regex(@"^(?=[MDCLXVI]+$)M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$", RegexOptions.Compiled);
         private static readonly Regex WordRegex = new Regex(@"[A-Za-z]{2,}", RegexOptions.Compiled);
@@ -99,7 +100,7 @@ namespace QuickLocalization.Core
                 {
                     rawAsciiLetters++;
                 }
-                else if (c == ' ')
+                else if (char.IsWhiteSpace(c))
                 {
                     hasSpace = true;
                 }
@@ -107,7 +108,7 @@ namespace QuickLocalization.Core
                 {
                     hasBracesOrAngle = true;
                 }
-                else if (c == '_' || c == '/' || c == '\\' || c == '.')
+                else if (c == '_' || c == '/' || c == '\\' || (c == '.' && i < text.Length - 1))
                 {
                     hasInternalSeparator = true;
                 }
@@ -129,12 +130,12 @@ namespace QuickLocalization.Core
                 return false;
             }
 
-            if (GuidHexRegex.IsMatch(cleaned))
+            if (cleaned.StartsWith("[unknown key:", StringComparison.OrdinalIgnoreCase) || GuidHexRegex.IsMatch(cleaned) || InternalNameRegex.IsMatch(cleaned))
             {
                 return false;
             }
 
-            if (!cleaned.Contains(" ") && (cleaned.Contains("_") || cleaned.Contains("/") || cleaned.Contains("\\") || cleaned.Contains(".")))
+            if (!cleaned.Contains(" ") && (cleaned.Contains("_") || cleaned.Contains("/") || cleaned.Contains("\\") || cleaned.TrimEnd('.').Contains(".")))
             {
                 return false;
             }

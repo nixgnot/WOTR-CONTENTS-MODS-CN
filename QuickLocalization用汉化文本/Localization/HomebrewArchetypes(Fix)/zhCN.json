@@ -1577,7 +1577,7 @@
         },
 		{
             "Key": "HomebrewArchtypes_MythicAbilityAbundantCastingDesc", 
-            "zhCN": "神话生物可以通过此能力唤回任意环级的法术，最多2+神话阶层次。"
+            "zhCN": "神话角色可以使用此能力唤回任意环级的法术，最多6次。"
         },
 		{
             "Key": "HomebrewArchtypes_SarenraeSword1Desc", 
@@ -4422,25 +4422,11 @@
         },
 		{
             "Key": "HomebrewArchtypes_ChampionOathDevotionName", 
-            "zhCN": "Oath of Devotion"
+            "zhCN": "奉献之誓"
         },
 		{
             "Key": "HomebrewArchtypes_ChampionOathDevotionDesc", 
-            "zhCN": "The Oath of Devotion binds a champion to the loftiest ideals of justice, virtue, and order. Sometimes called cavaliers, white knights, or holy warriors, these champions meet the ideal of the knight in shining armor, acting with honor in pursuit of justice and the greater good. They hold themselves to the highest standards of conduct, and some, for better or worse, hold the rest of the world to the same standards. Many who swear this oath are devoted to gods of law and good and use their gods' tenets as the measure of their devotion. They hold angels – the perfect servants of good – as their ideals, and incorporate images of angelic wings into their helmets or coats of arms.
-
-Tenets of Devotion
-
-Though the exact words and strictures of the Oath of Devotion vary, champions of this oath share these tenets.
-
-Honesty - Don't lie or cheat. Let your word be your promise.
-
-Courage - Never fear to act, though caution is wise.
-
-Compassion - Aid others, protect the weak, and punish those who threaten them. Show mercy to your foes, but temper it with wisdom.
-
-Honor - Treat others with fairness, and let your honorable deeds be an example to them. Do as much good as possible while causing the least amount of harm.
-
-Duty - Be responsible for your actions and their consequences, protect those entrusted to your care, and obey those who have just authority over you."
+            "zhCN": "奉献之誓要求英杰献身于正义、美德与秩序的崇高理想。这些英杰有时被称为骑士、白骑士或神圣武士。他们就像传说中身披闪亮盔甲的骑士，光明磊落，一心追求正义和众生的福祉。他们以最严苛的准则约束自己。无论是福是祸，有些人也以同样的标准要求世人。许多立下此誓的人信奉守序善良的神祇，以神谕教诲衡量自身的虔诚。他们视天使这些完美的良善仆从为楷模，在头盔或纹章上饰以天使的羽翼。\n\n奉献信条\n\n誓言的措辞与戒律虽各有不同，立下此誓的英杰都恪守以下信条。\n\n诚实——不说谎，不欺骗。言出必行。\n\n勇气——谨慎固然明智，却不可因恐惧而裹足不前。\n\n怜悯——援助他人，保护弱者，惩戒威胁他们之人。宽待敌人时也要明辨是非。\n\n荣誉——公平待人，以高尚的行为为他人作表率。尽可能多行善事，少造伤害。\n\n责任——为自己的行为及其后果负责。保护托付给你的人，服从正当的权威。"
         },
 		{
             "Key": "HomebrewArchtypes_ChampionOathAncientsName", 
@@ -5655,11 +5641,11 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "HomebrewArchtypes_BardArchetypeBladeName", 
-            "zhCN": "Blade"
+            "zhCN": "刀锋舞者"
         },
 		{
             "Key": "HomebrewArchtypes_BardArchetypeBladeDesc", 
-            "zhCN": "Blades are master artisans with bladed weapons. Everyone has seen a blade in action at fairs and carnivals. They are the knife throwers who pop balloons while blindfolded and swallow slender sabers such as those used by lawless pirates on the high seas. Blades also perform amazing displays of weapon skill and control as they flash various weapons all about their bodies with deadly precision."
+            "zhCN": "刀锋舞者精通各式利刃。人人都曾在集市和庆典上看过他们的表演。他们蒙着双眼掷出飞刀，刺破气球，还能吞下公海海盗惯用的细长军刀。他们也会让各式兵刃以惊人的精度在周身翻飞，展现出令人叹服的技艺和控制力。"
         },
 		{
             "Key": "AC_WoljifArchetype", 
@@ -5667,7 +5653,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeDesc", 
-            "zhCN": "通过抱团取暖来自保的蒙蒂维贼裔是一群被俗世放逐之人。贼裔已经学会使用深渊遗赠的一部分，来在世界之伤影响范围内的人们所施加的残酷现实中生存。"
+            "zhCN": "蒙蒂维的贼裔是一群为自保而团结起来的魔裔弃民。他们学会了借助深渊血脉的部分力量，在世界之伤影响范围内的严酷环境中生存。"
         },
 		{
             "Key": "AC_WoljifArchetypeProficiency", 
@@ -5675,7 +5661,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeProficiencyDesc", 
-            "zhCN": "贼裔擅长使用所有简单武器，以及细剑、短剑和短弓。贼裔不擅长使用任何盾牌，但擅长使用轻甲，并且可以在穿戴轻甲时施放法术。"
+            "zhCN": "贼裔擅长使用所有简易武器，以及细剑、短剑和短弓。贼裔不擅长使用任何盾牌，但擅长使用轻甲，并且可以在穿戴轻甲时施放法术。"
         },
 		{
             "Key": "AC_WoljifArchetypeTalentSelection", 
@@ -5691,11 +5677,11 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeArcanePoolDesc", 
-            "zhCN": "2级时，贼裔获得一个类似魔战士的奥法池来使用贼裔奥秘。奥法点数等于奥法池的奥法点数等于1/2贼裔等级（最低为1）+{g|Encyclopedia:Intelligence}智力{/g}调整值。当贼裔准备{g|Encyclopedia:Spell}法术{/g}时，奥法池会刷新，每天1次。"
+            "zhCN": "2级时，贼裔获得一个类似魔战士的奥法池，用于施展贼裔奥秘。奥法池的点数等于贼裔等级的1/2（最低为1）+{g|Encyclopedia:Charisma}魅力{/g}调整值。贼裔恢复{g|Encyclopedia:Spell}法术{/g}时，奥法池也会随之刷新，每日1次。"
         },
 		{
             "Key": "AC_WoljifArchetypeArcaneAccuracyDesc", 
-            "zhCN": "贼裔能够以{g|Encyclopedia:Swift_Action}迅捷动作{/g}从奥法池中付出1点奥法点数，使所有{g|Encyclopedia:Attack}攻击检定{/g}获得等于{g|Encyclopedia:Intelligence}智力{/g}{g|Encyclopedia:Bonus}加值{/g}的洞察加值，效果持续至本回合结束。"
+            "zhCN": "贼裔能够以{g|Encyclopedia:Swift_Action}迅捷动作{/g}从奥法池中付出1点奥法点数，使所有{g|Encyclopedia:Attack}攻击检定{/g}获得等于{g|Encyclopedia:Charisma}魅力{/g}{g|Encyclopedia:Bonus}加值{/g}的洞察加值，效果持续至本回合结束。"
         },
 		{
             "Key": "AC_WoljifArchetypeDimensionStrike", 
@@ -5711,7 +5697,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeHastedAssaultDesc", 
-            "zhCN": "贼裔能够以{g|Encyclopedia:Swift_Action}迅捷动作{/g}从奥法池中付出1点奥法点数，从而提高行动速度。此效果类似{g|SpellsHaste}加速术{/g}，但只对贼裔生效，持续{g|Encyclopedia:Combat_Round}轮数{/g}等于贼裔的{g|Encyclopedia:Intelligence}智力{/g}{g|Encyclopedia:Bonus}加值{/g}。"
+            "zhCN": "贼裔能够以{g|Encyclopedia:Swift_Action}迅捷动作{/g}从奥法池中付出1点奥法点数，从而提高行动速度。此效果类似{g|SpellsHaste}加速术{/g}，但只对贼裔生效，持续{g|Encyclopedia:Combat_Round}轮数{/g}等于贼裔的{g|Encyclopedia:Charisma}魅力{/g}{g|Encyclopedia:Bonus}加值{/g}。"
         },
 		{
             "Key": "AC_WoljifArchetypePrescientAttack", 
@@ -5775,7 +5761,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeBladeEnergyEnhancementArcanaDesc", 
-            "zhCN": "贼裔能够以{g|Encyclopedia:Free_Action }自由动作{/g}从奥法池中付出1点奥法点数，将其所有近战攻击造成的{g|Encyclopedia:Damage }伤害{/g}类型转变为下列选项之一：寒冷、电击或火焰。付出2点奥法点数，则可将{g|Encyclopedia:Damage_Type }伤害类型{/g}转变为音波或力场。此效果持续至贼裔下个回合开始。"
+            "zhCN": "贼裔能够以{g|Encyclopedia:Free_Action}自由动作{/g}从奥法池中付出1点奥法点数，将其所有近战攻击造成的{g|Encyclopedia:Damage}伤害{/g}类型转变为下列选项之一：寒冷、电击或火焰。付出2点奥法点数，则可将{g|Encyclopedia:Damage_Type}伤害类型{/g}转变为音波或力场。此效果持续至贼裔下个回合开始。"
         },
 		{
             "Key": "AC_WoljifArchetypeBladeEnergyEnhancementArcanaCold", 
@@ -5795,7 +5781,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeBladeEnergyEnhancementArcanaForce", 
-            "zhCN": "立场"
+            "zhCN": "力场"
         },
 		{
             "Key": "AC_WoljifArchetypeCapstone", 
@@ -5803,7 +5789,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_WoljifArchetypeCapstoneDesc", 
-            "zhCN": "20级起，每当贼裔使用腐蚀之触、力场拳、极寒之触、电爪或吸血鬼之触命中目标，其下一次攻击将分别额外造成5d6点强酸、力场、寒冷、电击或污邪伤害伤害。\n可变精髓的持续时间增加到1分钟。"
+            "zhCN": "20级起，每当贼裔使用腐蚀之触、力场拳、极寒之触、电爪或吸血鬼之触命中目标后，下一次命中时将分别额外造成5d6点酸蚀、力场、寒冷、电击或污邪伤害。\n可变精髓的持续时间延长至1分钟。"
         },
 		{
             "Key": "AC_WoljifArchetypeCapstoneSelection", 
@@ -5835,11 +5821,11 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_GreyborArchetype", 
-            "zhCN": "合同杀手"
+            "zhCN": "契约杀手"
         },
 		{
             "Key": "AC_GreyborArchetypeDesc", 
-            "zhCN": "有的人为荣誉而战，有的人为善行奔走，亦有的人为特殊事业献身——而合同杀手只为黄金效力。受雇执行暗杀或战斗任务的合同杀手，能为雇主提供多种特殊技能服务，其中部分工作可能另行计费。"
+            "zhCN": "有的人为荣誉而战，有的人为善行奔走，亦有的人为特殊事业献身——而契约杀手只为黄金效力。受雇执行暗杀或战斗任务的契约杀手，能为雇主提供多种特殊技能服务，其中部分工作可能另行计费。"
         },
 		{
             "Key": "AC_GreyborArchetypeArmorBuffMain", 
@@ -5847,7 +5833,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_GreyborArchetypeArmorBuffMainDesc", 
-            "zhCN": "合同杀手将自己掩蔽于幽影迷雾，每日可用次数等于其体质调整值。此迷雾赋予其相当于体质调整值的闪避防御加值和快速回复，持续每职业等级1轮。"
+            "zhCN": "契约杀手可以将自己笼罩在幽影迷雾中，每日可用次数等于其体质调整值。迷雾使其防御等级获得闪避加值，并赋予其快速回复，两者的数值均等于其体质调整值。持续轮数等于其职业等级。"
         },
 		{
             "Key": "AC_GreyborArchetypeFadeBuff", 
@@ -5855,7 +5841,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_GreyborArchetypeFadeDesc", 
-            "zhCN": "合同杀手可以通过把自己灵体化，获得50%概率无视攻击或者法术，这项能力持续轮数等于其职业等级的一半，每日可用3次。"
+            "zhCN": "契约杀手可以使自己灵体化，从而有50%的概率使针对自己的攻击或法术无效。此能力每日可用3次，每次持续的轮数等于其职业等级的1/2。"
         },
 		{
             "Key": "AC_GreyborArchetypeWeaponFocus", 
@@ -5863,7 +5849,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_GreyborArchetypeWeaponFocusDesc", 
-            "zhCN": "6级起，合同杀手获得武器专精作为奖励专长。10级起获得高等武器专攻作为奖励专长。12级起获得高等武器专精作为奖励专长。合同杀手不需要满足这些专长的的前提条件，比如战士等级或者武器专攻。"
+            "zhCN": "契约杀手在6级、10级和12级时分别获得武器专精、高等武器专攻和高等武器专精作为奖励专长。获得这些专长时，无需满足战士等级或武器专攻的先决条件。"
         },
 		{
             "Key": "AC_GreyborArchetypePreparations", 
@@ -5871,55 +5857,55 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsDesc", 
-            "zhCN": "契约杀手除了能选择常规杀手绝技外，还可使用特殊准备（需满足其佣金要求）。该能力可在2级、6级、10级、14级、18级时获得。"
+            "zhCN": "契约杀手在2级、6级、10级、14级和18级时，除了可以选择常规的杀手绝技，还可以选择特殊准备。只有满足其佣金要求，契约杀手才能使用这些特殊准备。"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsResource", 
-            "zhCN": "准备库存"
+            "zhCN": "准备储备"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsResourceDesc", 
-            "zhCN": "合同杀手准备了帮助自己终结目标的方法，每日可用次数等于其职业等级。"
+            "zhCN": "契约杀手可以事先做好准备，帮助自己消灭目标。每日可用次数等于其职业等级。"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsAssassinateFeature", 
-            "zhCN": "迷魂杀法"
+            "zhCN": "分心刺杀"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsAssassinateFeatureDesc", 
-            "zhCN": "合同杀手使用整轮动作扰乱目标的心神3d2轮。目标必须通过DC = 10 + 合同杀手职业等级+魅力调整值的意志豁免，否则会被迷魂。当被迷魂时，受到任何伤害都会导致目标清醒。当目标被迷魂时合同杀手可以如同目标无助时尝试进行致命一击。该次尝试不会引发借机攻击。"
+            "zhCN": "契约杀手可以用整轮动作使目标分心3d2轮。目标必须通过意志豁免（DC=10+契约杀手的职业等级+魅力调整值），否则就会陷入迷魂状态。迷魂中的目标一旦受到任何伤害，就会立即清醒。当目标因“分心”而陷入迷魂状态时，契约杀手可以将其视为处于无助状态，尝试对其发动致命一击。此次尝试不会引发借机攻击。"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsAssassinateFascinate", 
-            "zhCN": "迷魂"
+            "zhCN": "分心"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsAssassinateFascinateDesc", 
-            "zhCN": "合同杀手使用整轮动作扰乱目标的心神3d2轮。目标必须通过DC = 10 + 合同杀手职业等级+魅力调整值的意志豁免，否则会被迷魂。当被迷魂时，受到任何伤害都会导致目标清醒。"
+            "zhCN": "契约杀手可以用整轮动作使目标分心3d2轮。目标必须通过意志豁免（DC=10+契约杀手的职业等级+魅力调整值），否则就会陷入迷魂状态。迷魂中的目标一旦受到任何伤害，就会立即清醒。"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsAssassinateAbility", 
-            "zhCN": "杀法"
+            "zhCN": "刺杀"
         },
 		{
             "Key": "AC_GreyborArchetypePreparationsAssassinateAbilityDesc", 
-            "zhCN": "当目标被迷魂时合同杀手可以如同目标无助时尝试进行致命一击。该次尝试不会引发借机攻击。"
+            "zhCN": "当目标因“分心”而陷入迷魂状态时，契约杀手可以将其视为处于无助状态，尝试对其发动致命一击。此次尝试不会引发借机攻击。"
         },
 		{
             "Key": "AC_GreyborArchetypeGolemShift", 
-            "zhCN": "傀儡战形"
+            "zhCN": "魔像之形"
         },
 		{
             "Key": "AC_GreyborArchetypeGolemShiftDesc", 
-            "zhCN": "14级起，合同杀手可以每天一次临时变成钢铁魔像，临时增加防御，持续时间等于每职业等级1分钟。"
+            "zhCN": "14级起，契约杀手可以变身为铁魔像，暂时增强防御。此能力每日可用1次，每职业等级持续1分钟。"
         },
 		{
             "Key": "AC_GreyborArchetypeGolemSummon", 
-            "zhCN": "口袋魔像"
+            "zhCN": "袖珍魔像"
         },
 		{
             "Key": "AC_GreyborArchetypeGolemSummonDesc", 
-            "zhCN": "合同杀手总是会准备好备用计划。每天3次，合同杀手可以召唤精金魔像来帮助自己战斗，持续时间等于每职业等级1轮。"
+            "zhCN": "契约杀手总会留上一手。他每日可召唤精金魔像助战3次，每次持续的轮数等于其职业等级。"
         },
 		{
             "Key": "AC_GreyborArchetypeSpellbook", 
@@ -5927,19 +5913,19 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_GreyborArchetypeProficiencies", 
-            "zhCN": "合同杀手擅长"
+            "zhCN": "契约杀手擅长"
         },
 		{
             "Key": "AC_GreyborArchetypeProficienciesDesc", 
-            "zhCN": "合同杀手擅长所有简易和{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}，以及轻甲、中甲和盾牌（塔盾除外）。合同杀手可以在穿着轻甲和中甲时施放杀手{g|Encyclopedia:Spell}法术{/g}，且不会承受{g|Encyclopedia:Spell_Fail_Chance}奥术失败率{/g}。与其他奥术施法者一样，合同杀手在穿戴重甲或盾牌时会承受正常的奥术失败率。"
+            "zhCN": "契约杀手擅长使用所有简易武器和{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}，以及轻甲、中甲和盾牌（塔盾除外）。契约杀手穿着轻甲或中甲施放本职业的{g|Encyclopedia:Spell}法术{/g}时，不会承受通常的{g|Encyclopedia:Spell_Fail_Chance}奥术失败率{/g}。与其他奥术施法者一样，契约杀手穿着重甲或使用盾牌时仍会承受奥术失败率。"
         },
 		{
             "Key": "AC_ArueshalaeArchetype", 
-            "zhCN": "密探专家"
+            "zhCN": "谍报专家"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeDesc", 
-            "zhCN": "密探专家乃是欺敌之术的登峰造极者，以计谋制胜，而非依赖蛮力或法术。他们精于魔法与非魔法的双重潜行手段，机敏过人，尤擅临机应变。"
+            "zhCN": "谍报专家乃是欺敌之术的登峰造极者，以计谋制胜，而非依赖蛮力或法术。他们精于魔法与非魔法的双重潜行手段，机敏过人，尤擅临机应变。"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeArtofDeception", 
@@ -5947,19 +5933,19 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_ArueshalaeArchetypeArtofDeceptionDesc", 
-            "zhCN": "密探专家在{g|Encyclopedia:Perception}察觉{/g}和{g|Encyclopedia:Persuasion}沟通{/g}检定上获得等于其职业等级一半的加值。"
+            "zhCN": "谍报专家在{g|Encyclopedia:Perception}察觉{/g}和{g|Encyclopedia:Persuasion}沟通{/g}检定上获得等于其职业等级一半的加值。"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeHiddenMind", 
-            "zhCN": "隐藏心机"
+            "zhCN": "隐藏心灵"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeHiddenMindDesc", 
-            "zhCN": "密探专家可以通过一个标准动作获得心灵屏障法术的效果。每次使用持续时间为 1 分钟，使用时间不必连续。 谍报专家每4级可以额外使用该能力1次。"
+            "zhCN": "谍报专家可以用标准动作获得心灵屏障法术的效果，每次使用持续1分钟，无需连续使用。每拥有4个谍报专家等级，每日可使用此能力1次。"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeHiddenMindCooldown", 
-            "zhCN": "精神疲惫"
+            "zhCN": "精神疲劳"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeDeathAttack", 
@@ -5967,7 +5953,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_ArueshalaeArchetypeDeathAttackDesc", 
-            "zhCN": "8级起，密探专家学会通过谨慎的攻击杀死或者麻痹对手的艺术。该能力效果如同刺客的夺命攻击。如果密探专家通过其他职业获得了夺命攻击能力，将其等级加入密探专家的职业等级来计算夺命攻击的DC，即使密探专家的职业等级还达到8也是如此。"
+            "zhCN": "8级时，谍报专家学会以精准的一击杀死或麻痹敌人。此能力的效果如同刺客的夺命攻击。如果谍报专家还拥有其他能赋予夺命攻击能力的职业等级，则在计算夺命攻击的DC时，这些职业等级与谍报专家等级叠加，即使其谍报专家等级尚未达到8级也是如此。"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeCharmMonster", 
@@ -5975,7 +5961,7 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_ArueshalaeArchetypeCharmMonsterDesc", 
-            "zhCN": "这种魅力让一个生物当你认为是其可信任的朋友或者盟友（将目标的态度视为友好）。晋升魅魔每日可使用此能力3次，持续轮数为角色等级半数，豁免DC=10+魅力调整值+变体等级。"
+            "zhCN": "此魅惑效果使一个生物将你视为值得信赖的朋友和盟友（目标的态度视为友好）。晋升魅魔每日可使用此能力3次，持续轮数等于其角色等级的1/2，豁免DC=10+魅力调整值+变体等级。"
         },
 		{
             "Key": "AC_ArueshalaeArchetypeBootsofSpeed", 
@@ -5983,199 +5969,199 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "AC_ArueshalaeArchetypeBootsofSpeedDesc", 
-            "zhCN": "以一个自由动作，速度之靴的穿着着可以As a free action, the wearer of boots of speed can click her heels together, letting her act as though affected by a haste spell for up to 10 rounds each day. The haste effect's duration need not be consecutive rounds."
+            "zhCN": "速度之靴的穿戴者可以用自由动作将双脚后跟相碰，获得加速术的效果，每日最多10轮。这些轮次无需连续。"
         },
 		{
             "Key": "AC_NenioClass", 
-            "zhCN": "Scholar"
+            "zhCN": "学者"
         },
 		{
             "Key": "AC_NenioClassDesc", 
-            "zhCN": "Scholar"
+            "zhCN": "学者"
         },
 		{
             "Key": "AC_NenioClassShortDesc", 
-            "zhCN": "Scholar"
+            "zhCN": "学者"
         },
 		{
             "Key": "AC_NenioClassSpellbookname", 
-            "zhCN": "Scholar"
+            "zhCN": "学者"
         },
 		{
             "Key": "AC_NenioClassProficiencies", 
-            "zhCN": "Scholar Proficiencies"
+            "zhCN": "学者擅长"
         },
 		{
             "Key": "AC_NenioClassProficienciesDesc", 
-            "zhCN": "Scholar"
+            "zhCN": "学者"
         },
 		{
             "Key": "AC_NenioClassSecrets", 
-            "zhCN": "Secrets of the World"
+            "zhCN": "世界奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsDesc", 
-            "zhCN": "At 2nd level and every other level after, the scholar chooses one secret from the following list. He can't choose the same secret twice."
+            "zhCN": "从2级起，学者每隔一级可以从下列奥秘中选择一项。每项奥秘只能选择一次。"
         },
 		{
             "Key": "AC_NenioClassSecretsCleric", 
-            "zhCN": "Secret of the Cleric"
+            "zhCN": "牧师奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsClericDesc", 
-            "zhCN": "Secret of the Cleric"
+            "zhCN": "牧师奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsDruid", 
-            "zhCN": "Secret of the Druid"
+            "zhCN": "德鲁伊奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsDruidDesc", 
-            "zhCN": "Secret of the Druid"
+            "zhCN": "德鲁伊奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsWizard", 
-            "zhCN": "Secret of the Wizard"
+            "zhCN": "法师奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsWizardDesc", 
-            "zhCN": "Secret of the Druid"
+            "zhCN": "德鲁伊奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsCombatFeat", 
-            "zhCN": "Secret of Combat"
+            "zhCN": "战斗奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsCombatFeatDesc", 
-            "zhCN": "Secret of Combat"
+            "zhCN": "战斗奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsRogueTalent", 
-            "zhCN": "Secret of the Rogue"
+            "zhCN": "游荡者奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsRogueTalentDesc", 
-            "zhCN": "Secret of the Rogue"
+            "zhCN": "游荡者奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsCasterFeat", 
-            "zhCN": "Secret of the Spellcaster"
+            "zhCN": "施法者奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsCasterFeatDesc", 
-            "zhCN": "Secret of the Spellcaster"
+            "zhCN": "施法者奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsWill", 
-            "zhCN": "Secret of Will"
+            "zhCN": "意志奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsWillDesc", 
-            "zhCN": "Secret of Will"
+            "zhCN": "意志奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsFort", 
-            "zhCN": "Secret of Fortitude"
+            "zhCN": "强韧奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsFortDesc", 
-            "zhCN": "Secret of Fortitude"
+            "zhCN": "强韧奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsReflex", 
-            "zhCN": "Secret of Reflex"
+            "zhCN": "反射奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsReflexDesc", 
-            "zhCN": "Secret of Reflex"
+            "zhCN": "反射奥秘"
         },
 		{
             "Key": "AC_NenioClassSmartDefense", 
-            "zhCN": "Smart Defense"
+            "zhCN": "机智防御"
         },
 		{
             "Key": "AC_NenioClassSmartDefenseDesc", 
-            "zhCN": "A scholar adds her Intelligence bonus to her armor class. Any time she would lose her Dexterity bonus to AC, she loses her Int bonus, as well."
+            "zhCN": "学者将智力加值加到防御等级上。每当她失去防御等级上的敏捷加值时，也会失去这项智力加值。"
         },
 		{
             "Key": "AC_NenioClassKnowledgeFocus", 
-            "zhCN": "Knowledge Focus"
+            "zhCN": "知识专攻"
         },
 		{
             "Key": "AC_NenioClassKnowledgeFocusDesc", 
-            "zhCN": "The scholar gains Skill Focus in any one Knowledge skill of her choice."
+            "zhCN": "学者选择一项知识技能，获得该技能的技能专攻。"
         },
 		{
             "Key": "AC_NenioClassLoremaster", 
-            "zhCN": "Lore Master"
+            "zhCN": "博学大师"
         },
 		{
             "Key": "AC_NenioClassLoremasterDesc", 
-            "zhCN": "At 5th level the scholar takes 10 in any skill checks of Knowledge(Arcana) and Knowledge(World)"
+            "zhCN": "5级起，学者进行知识（神秘）和知识（世界）检定时可以取10。"
         },
 		{
             "Key": "AC_NenioClassErudition", 
-            "zhCN": "Erudition"
+            "zhCN": "博闻强识"
         },
 		{
             "Key": "AC_NenioClassEruditionDesc", 
-            "zhCN": "At 7th level, the scholar’s logical mind becomes a powerful tool of persuasion. Add her modifier to Intelligence to Bluff, Diplomacy, and Intimidate checks, in addition to her Charisma bonus."
+            "zhCN": "7级起，学者的逻辑思维成为说服他人的利器。除魅力加值外，她还将智力调整值加到唬骗、交涉和威吓检定上。"
         },
 		{
             "Key": "AC_NenioClassSagacity", 
-            "zhCN": "Sagacity"
+            "zhCN": "大彻大悟"
         },
 		{
             "Key": "AC_NenioClassSagacityDesc", 
-            "zhCN": "At 20th level, the scholar’s powerful mind leads her to enlightenment. Her Intelligence, Wisdom, and Charisma all increase by 2 points. She becomes immune to fear and confusion."
+            "zhCN": "20级时，学者凭借强大的心智臻于开悟。她的智力、感知和魅力各提高2点，并免疫恐惧和困惑。"
         },
 		{
             "Key": "AC_NenioClassSecretsCoordinate", 
-            "zhCN": "Coordinate"
+            "zhCN": "协调"
         },
 		{
             "Key": "AC_NenioClassSecretsCoordinateDesc", 
-            "zhCN": "Coordinate"
+            "zhCN": "协调"
         },
 		{
             "Key": "AC_NenioClassSecretsCreatureFocus", 
-            "zhCN": "Creature Focus"
+            "zhCN": "生物专攻"
         },
 		{
             "Key": "AC_NenioClassSecretsCreatureFocusDesc", 
-            "zhCN": "Creature Focus"
+            "zhCN": "生物专攻"
         },
 		{
             "Key": "AC_NenioClassSecretsCreatureMythology", 
-            "zhCN": "Creature Mythology"
+            "zhCN": "生物神话学"
         },
 		{
             "Key": "AC_NenioClassSecretsCreatureMythologyDesc", 
-            "zhCN": "Creature Mythology"
+            "zhCN": "生物神话学"
         },
 		{
             "Key": "AC_NenioClassSecretsSneakAttack", 
-            "zhCN": "Secret of Sneak Attack"
+            "zhCN": "偷袭奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsSneakAttackDesc", 
-            "zhCN": "Secret of Sneak Attack"
+            "zhCN": "偷袭奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsBardSongCourage", 
-            "zhCN": "Secret of Inspire Courage"
+            "zhCN": "激发勇气奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsBardSongCourageDesc", 
-            "zhCN": "Secret of Inspire Courage"
+            "zhCN": "激发勇气奥秘"
         },
 		{
             "Key": "AC_NenioClassSecretsSmartWeapons", 
-            "zhCN": "Smart Weapons"
+            "zhCN": "智巧武器"
         },
 		{
             "Key": "AC_NenioClassSecretsSmartWeaponsDesc", 
-            "zhCN": "Smart Weapons"
+            "zhCN": "智巧武器"
         },
 		{
             "Key": "HA_ChampionClassOathofSelfPerfectionName", 
@@ -6255,29 +6241,19 @@ Duty - Be responsible for your actions and their consequences, protect those ent
         },
 		{
             "Key": "HA_ChampionClassOathofUndeathName", 
-            "zhCN": "Oath of the Lost"
+            "zhCN": "迷途之誓"
         },
 		{
             "Key": "HA_ChampionClassOathofUndeathDesc", 
-            "zhCN": "When wars are waged many soldiers lose their lives on the battlefield and many souls are trapped in the material plane becoming undead whether through happenstance or because of a grudge. No matter the case some champions seek to guide these souls to the afterlife and grant them the freedom they deserve.
-			
-Tenets of the Lost
-			
-Guide the Lost: You must seek battlefields finding those souls who are trapped on the material plane and grant them release.
-
-Erase Grudges: Just as in life undeath can have grudges against the living keeping them from eternal rest. Seek to erase these grudges so that these undead have no reason to remain. 
-
-Deny Undeath: Those that desecrate the dead are vile beings and you must stop them at all costs.
-
-Be Understanding: Necromancy by itself is not evil and you understand this. You do not persecute practitioners just because they exist, but may even join them to learn how to better guide the lost."
+            "zhCN": "战事一起，无数士兵命丧沙场。许多灵魂因机缘巧合或怨念未消而受困于物质位面，化为不死生物。无论缘由如何，总有英杰愿意引领这些灵魂前往来世，还给他们应得的自由。\n\n迷途信条\n\n指引迷途——你必须寻访战场，找到困在物质位面的灵魂，让他们得到解脱。\n\n化解怨恨——死者也会像生前一样怨恨生者，因而不得安息。设法消弭怨恨，让这些不死生物再无理由徘徊人世。\n\n拒斥不死——亵渎死者之徒卑劣至极，你必须不惜一切代价阻止他们。\n\n明辨是非——你明白死灵法术本身并不邪恶。不可仅因他人研习死灵法术就迫害他们。你甚至可以加入他们，学习如何更好地指引迷途者。"
         },
 		{
             "Key": "HA_ChampionClassOathofUndeathShepardoftheLostName", 
-            "zhCN": "Shepherd of Lost Souls"
+            "zhCN": "迷魂引渡者"
         },
 		{
             "Key": "HA_ChampionClassOathofUndeathShepardoftheLostDesc", 
-            "zhCN": "At 5th level, a champion of the lost gains an undead companion who follows them."
+            "zhCN": "5级时，立下迷途之誓的英杰获得一名追随自己的不死伙伴。"
         },
        {
             "Key": "HomebrewArchtypes_BardArchetypeDarkbloomName", 
@@ -6305,19 +6281,19 @@ Be Understanding: Necromancy by itself is not evil and you understand this. You 
         },
 		{
             "Key": "HomebrewArchtypes_BardArchetypeDarkbloomSilenceoftheDreamRealmName", 
-            "zhCN": "Silence of the Dream Realm"
+            "zhCN": "梦境静默"
         },
 		{
             "Key": "HomebrewArchtypes_BardArchetypeDarkbloomSilenceoftheDreamRealmDesc", 
-            "zhCN": "Silence of the Dream Realm"
+            "zhCN": "梦境静默"
         },
 		{
             "Key": "HomebrewArchtypes_BardArchetypeDarkbloomMilleniaofDeathlySilenceName", 
-            "zhCN": "Millenia of Deathly Silence"
+            "zhCN": "千年死寂"
         },
 		{
             "Key": "HomebrewArchtypes_BardArchetypeDarkbloomMilleniaofDeathlySilenceDesc", 
-            "zhCN": "Millenia of Deathly Silence"
+            "zhCN": "千年死寂"
         },
 		{
             "Key": "HomebrewArchtypes_WizardArchetypeEldritchKnightName", 
@@ -6481,55 +6457,55 @@ Be Understanding: Necromancy by itself is not evil and you understand this. You 
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserName", 
-            "zhCN": "Bruiser"
+            "zhCN": "斗狠者"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserDesc", 
-            "zhCN": "Bruiser"
+            "zhCN": "斗狠者"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserProvokeName", 
-            "zhCN": "Provoke"
+            "zhCN": "挑衅"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserProvokeDesc", 
-            "zhCN": "Taunt the target causing them to go berserk and uncontrollably attack the nearest creature for 3 rounds unless they make a save of 10 + bruiser level + charisma modifier will save against the effect. While provoked the target gets a penalty of -4 AC, -4 AB, and a bonus of 4 additional damage dealt. Provoke will not work on animals, undead, plants, aberrations, constructs, vermin or magical beasts."
+            "zhCN": "嘲弄目标，使其陷入狂暴，不受控制地攻击最近的生物，持续3轮。目标可以通过意志豁免（DC＝10＋斗狠者等级＋魅力调整值）抵抗此效果。受挑衅期间，目标的防御等级和攻击检定各承受−4减值，造成的伤害提高4点。此能力对动物、不死生物、植物、异怪、构装生物、虫类和魔法兽无效。"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserFerociousBiteName", 
-            "zhCN": "Ferocious Bite"
+            "zhCN": "凶猛啮咬"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserFerociousBiteDesc", 
-            "zhCN": "Ferocious Bite"
+            "zhCN": "凶猛啮咬"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserInspireFerocityName", 
-            "zhCN": "Inspire Ferocity"
+            "zhCN": "激发凶性"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserInspireFerocityDesc", 
-            "zhCN": "Inspire Ferocity"
+            "zhCN": "激发凶性"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserInspirePackTacticsName", 
-            "zhCN": "Pack Tactics"
+            "zhCN": "群袭战术"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserInspirePackTacticsDesc", 
-            "zhCN": "Pack Tactics"
+            "zhCN": "群袭战术"
         },
         {
             "Key": "HomebrewArchtypes_FighterArchetypeBruiserInspirePackTacticsACName", 
-            "zhCN": "Pack Tactics - Armor Class"
+            "zhCN": "群袭战术－防御等级"
         },
         {
             "Key": "HomebrewArchtypes_ClericArchetypeUndeadLordExtraChannelFeatSelectionName", 
-            "zhCN": "Bonus Channel Feat"
+            "zhCN": "奖励引导专长"
         },
         {
             "Key": "HomebrewArchtypes_ClericArchetypeUndeadLordExtraChannelFeatSelectionDesc", 
-            "zhCN": "At 10th level undead lords get a small selection of channel feats to choose from."
+            "zhCN": "10级时，不死领主可以从几项引导专长中选择一项。"
         },
         {
             "Key": "HomebrewArchtypes_MythicAbilityRelentlessSneaksName", 
@@ -6889,5 +6865,325 @@ Be Understanding: Necromancy by itself is not evil and you understand this. You 
     {
         "Key": "HomebrewArchtypes_FighterArchetypeBlackguardVileChampionDesc",
         "zhCN": "20级时，黑暗卫士的邪恶本质使其造成伤害类法术效果大幅增强。其造成伤害类法术将获得强化、增效、瞬发及极效效果，如同同时使用了{g|FeatureBolsteredSpell}强效法术{/g}、{g|FeatureEmpoweredSpell}增效法术{/g}、{g|FeatureQuickenSpell}瞬发法术{/g}和{g|FeatureMaximizeSpell}极效法术{/g}{g|Encyclopedia:Feat}专长{/g}。此外，每日可额外使用5次破邪斩，且黑暗卫士的{g|Encyclopedia:Dexterity}敏捷{/g}、{g|Encyclopedia:Charisma}魅力{/g}与{g|Encyclopedia:Strength}力量{/g}获得+6固有{g|Encyclopedia:Bonus}加值{/g}。"
-    }
+    },
+  {
+    "Key": "HomebrewArchtypes_SwordDevilSlashingFurySawToothSaber",
+    "enGB": "Slashing Fury (Sawtooth Saber)",
+    "zhCN": "狂怒斩击（锯齿军刀）"
+  },
+  {
+    "Key": "HomebrewArchtypes_NecromancerClassSpellbook",
+    "enGB": "Necromancer",
+    "zhCN": "死灵法师"
+  },
+  {
+    "Key": "HomebrewArchtypes_BardArchetypeDancerLesserMagicName",
+    "enGB": "Adrenaline Rush",
+    "zhCN": "肾上腺素激增"
+  },
+  {
+    "Key": "HomebrewArchtypes_BardArchetypeDancerSpeedName",
+    "enGB": "Adrenaline Rush",
+    "zhCN": "肾上腺素激增"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeProficienciesName",
+    "enGB": "Crusader Proficiencies",
+    "zhCN": "圣战士擅长"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeProficienciesDesc",
+    "enGB": "Crusaders are proficient with all simple and {g|Encyclopedia:Weapon_Proficiency}martial weapons{/g}, with all types of armor (heavy, medium, and light), and with shields (except tower shields).",
+    "zhCN": "圣战士擅长所有简易武器和{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、所有类型的盔甲（重甲、中甲和轻甲），以及除塔盾外的所有盾牌。"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeDeificStrikeName",
+    "enGB": "Deific Strike",
+    "zhCN": "神力打击"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeDeificStrikeMeleeName",
+    "enGB": "Deific Strike - Melee",
+    "zhCN": "神力打击－近战"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeDeificStrikeRangedName",
+    "enGB": "Deific Strike - Ranged",
+    "zhCN": "神力打击－远程"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeDeificStrikeDesc",
+    "enGB": "Instead of channeling a crusader can use the powerful deific strike. This ability allows them to as a swift action make a single attack against a target. They can use this ability a number of times per day equal to 3+ their charisma modifier.",
+    "zhCN": "圣战士放弃引导能量，转而施展强大的神力打击。他可以用迅捷动作对一个目标发动一次攻击。此能力每日可使用的次数等于3＋魅力调整值。"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeInvokeCourageName",
+    "enGB": "Invoke Courage",
+    "zhCN": "唤起勇气"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeInvokeCourageDesc",
+    "enGB": "Asa move action the crusader can call upon the courage of their fellows granting them +1 sacred bonus to their attack, and a +1 sacred bonus to all saving throws(These bonuses increase to +2 at level 5 and every 6 levels after to a maximum of +4.) as well as granting them immunity to fear effects for 1 round. This ability can be used once per day per cleric level.(Domain Zealoth changes the action type to swift.)",
+    "zhCN": "圣战士可以用移动动作激发同伴的勇气，使其攻击检定和所有豁免检定获得+1神圣加值，并免疫恐惧效果，持续1轮。5级时加值提高至+2，此后每6级再提高1点，最高为+4。每日可使用的次数等于牧师等级。拥有领域痴迷时，使用此能力只需迅捷动作。"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeEasyMarchName",
+    "enGB": "Easy March",
+    "zhCN": "轻装行军"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeEasyMarchDesc",
+    "enGB": "As a free action the crusader can remove armor penalties and remove the maximum dexterity limit from armor for 1 minute per day for every cleric level.",
+    "zhCN": "圣战士可以用自由动作消除盔甲减值，并解除盔甲的最大敏捷加值限制。每日可用时长为每牧师等级1分钟。"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeSoundTheHornsofWarName",
+    "enGB": "Sound The Horns of War",
+    "zhCN": "吹响战争号角"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeSoundTheHornsofWarDesc",
+    "enGB": "While being effected by easy march the crusader and their allies gain the ability to pounce and add +4 strength while charging.",
+    "zhCN": "轻装行军生效期间，圣战士及其盟友获得猛扑能力，且冲锋时力量提高4点。"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeZealousCourageName",
+    "enGB": "Zealous Courage",
+    "zhCN": "狂热勇气"
+  },
+  {
+    "Key": "HomebrewArchtypes_ClericArchetypeZealousCourageDesc",
+    "enGB": "Invoke courage bonuses are increased by 1 + 1 per 3 mythic levels and now provides an extra attack per round(Stacks with haste).",
+    "zhCN": "唤起勇气提供的加值提高1点，每3个神话等级再提高1点。此能力还使受影响者每轮额外攻击一次，可与加速术叠加。"
+  },
+  {
+    "Key": "HomebrewArchtypes_ArcanistArchetypeLurkingScholarName",
+    "enGB": "Lurking Scholar",
+    "zhCN": "潜影学者"
+  },
+  {
+    "Key": "HomebrewArchtypes_ArcanistArchetypeLurkingScholarDesc",
+    "enGB": "These scholars enamoured with the mysteries surrounding the hungry night seek the dark corners of forbidden texts. In darkness these scholars chase the night.",
+    "zhCN": "这些学者痴迷于笼罩饥饿之夜的谜团，在禁书最隐晦的篇章里搜寻线索。他们于黑暗之中追逐夜色。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedName",
+    "enGB": "Vow of the Unchained",
+    "zhCN": "破限之誓"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedDesc",
+    "enGB": "Taking a vow of unchaining these monk seek to break their limits in a way different from their bretheren.",
+    "zhCN": "立下破限之誓的武僧选择了一条与同门不同的道路，力求突破自身极限。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedFeatureName",
+    "enGB": "Vow of the Unchained",
+    "zhCN": "破限之誓"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedFeatureDesc",
+    "enGB": "When unarmored and unencumbered, the monk gains a +2 dodge {g|Encyclopedia:Bonus}bonus{/g} to AC and CMD at 4th level. This bonus increases by 2 for every four monk levels thereafter, up to a maximum of +12 at 20th level. \r\nHe loses these bonuses when he wears any armor, when he carries a shield, or when he carries a medium or heavy load.",
+    "zhCN": "4级起，武僧在未穿甲且无负重时，防御等级和战技防御获得+2闪避{g|Encyclopedia:Bonus}加值{/g}。此后每4个武僧等级加值提高2点，20级时最高为+12。\n穿戴任何盔甲、使用盾牌或处于中载、重载时，武僧失去这些加值。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedPerfectSelfName",
+    "enGB": "Perfect Self",
+    "zhCN": "超凡入圣"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedPerfectSelfDesc",
+    "enGB": "At 20th level, a monk becomes a magical creature. When unarmored and unencumbered, the monk adds his {g|Encyclopedia:Wisdom}Wisdom{/g} bonus (if any) as dodge to his {g|Encyclopedia:Armor_Class}AC{/g}. The monk also treats monk weapons including unarmed strikes and natural weapons as one size larger and unarmed strikes have their critical threat range increased by 2.\nHe loses these bonuses when he wears any armor, when he carries a shield, or when he carries a medium or heavy load.",
+    "zhCN": "20级时，武僧成为魔法生物。在未穿甲且无负重时，他将{g|Encyclopedia:Wisdom}感知{/g}加值（若有）作为闪避加值加到{g|Encyclopedia:Armor_Class}防御等级{/g}上。他使用的武僧武器（包括徒手打击和天生武器）视为比实际大一个体型类别，且徒手打击的重击威胁范围扩大2点。\n穿戴任何盔甲、使用盾牌或处于中载、重载时，武僧失去这些加值。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedKiEmptyBodyName",
+    "enGB": "Empty Body",
+    "zhCN": "空灵体"
+  },
+  {
+    "Key": "HomebrewArchtypes_MonkArchetypeVowoftheUnchainedKiEmptyBodyDesc",
+    "enGB": "For 1 ki point the monk can gain 50% concealment for 1 round per monk level.",
+    "zhCN": "武僧可以消耗1点气获得50%隐蔽，持续每武僧等级1轮。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistName",
+    "enGB": "Sacred Fist",
+    "zhCN": "圣拳使"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistDesc",
+    "enGB": "These ascetic members are usually independently formed groups with many temples. Turning divine magic inward, bringing body and will into harmony.",
+    "zhCN": "这些苦行者通常自行结社，在各地设有许多神殿。他们将神术的力量引入体内，使身心合一。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistACName",
+    "enGB": "Light as a Feather",
+    "zhCN": "身轻如羽"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistACDesc",
+    "enGB": "A sacred fist is highly trained at dodging blows, and they have a sixth sense that lets him avoid even unanticipated attacks. When unencumbered and wearing light or no armor, a sacred fist gains a +1 dodge bonus to their AC. This bonus increases to +2 at 5th level and to +3 at 10th. They lose the bonus when they wear any armor heavier than light armor, when they wieldy a shield, or when they carry a medium or heavy load.",
+    "zhCN": "圣拳使精于闪避，凭借第六感，连猝不及防的攻击也能躲过。无负重且仅穿轻甲或未穿甲时，圣拳使的防御等级获得+1闪避加值。5级时加值提高至+2，10级时提高至+3。穿着比轻甲更重的盔甲、使用盾牌或处于中载、重载时，圣拳使失去此加值。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistSpellbookName",
+    "enGB": "Sacred Fist spellcasting",
+    "zhCN": "圣拳使施法"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistSpellbookDesc",
+    "enGB": "At 1st level, and at every level thereafter, with an exception for 4th and 8th levels, a Sacred Fist gains new {g|Encyclopedia:Spell}spells{/g} per day as if they had also gained a level in an divine spellcasting class they belonged to before adding the prestige class. They do not, however, gain any other benefit a character of that class would have gained, except for additional spells per day, spells known, and an increased effective level of spellcasting. If a character had more than one divine spellcasting class before becoming a Sacred Fist, they must decide to which class they add the new level for purposes of determining spells per day.",
+    "zhCN": "从1级起，除4级和8级外，圣拳使每升一级，其每日{g|Encyclopedia:Spell}法术{/g}数量都会增加，如同他在进阶前已有的某一神术施法职业提升了一级。除每日法术数量、已知法术和有效施法等级外，他不会获得该职业升级带来的其他好处。若角色进阶前拥有多个神术施法职业，必须选择其中一个来计算每日法术数量。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistSpeedName",
+    "enGB": "Fleet of Foot",
+    "zhCN": "健步如飞"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistSpeedDesc",
+    "enGB": "At 3rd level, a sacred fist gains an enhancement bonus to their speed. A sacred fist in medium or heavy armor or carrying a medium or heavy load loses this extra speed.",
+    "zhCN": "3级时，圣拳使的速度获得增强加值。穿着中甲、重甲或处于中载、重载时，他失去这部分额外速度。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistBlindSenseName",
+    "enGB": "Blindsense",
+    "zhCN": "盲感"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistBlindSenseDesc",
+    "enGB": "At 6th level, the sacred fist gains {g|Encyclopedia:Blindsense}blindsense{/g} with a range of 25 feet. Using non-visual senses the sacred fist notices things they cannot see. They usually do not need to make {g|Encyclopedia:Perception}Perception{/g} {g|Encyclopedia:Check}checks{/g} to notice and pinpoint the location of creatures within range of their blindsense ability, provided that they have line of effect to that creature.\nAny opponent the sacred fist cannot see still has total {g|Encyclopedia:Concealment}concealment{/g} against them, and the sacred fist still has the normal miss chance when attacking foes that have concealment. A creature with blindsense is still denied its {g|Encyclopedia:Dexterity}Dexterity{/g} {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Armor_Class}Armor Class{/g} against {g|Encyclopedia:Attack}attacks{/g} from creatures it cannot see.",
+    "zhCN": "6级时，圣拳使获得范围为25尺的{g|Encyclopedia:Blindsense}盲感{/g}，能凭借视觉以外的感官察觉看不见的事物。只要与盲感范围内的生物之间存在效果线，圣拳使通常无需进行{g|Encyclopedia:Perception}察觉{/g}{g|Encyclopedia:Check}检定{/g}就能发现该生物并确定其位置。\n圣拳使看不见的敌人对他仍具有全{g|Encyclopedia:Concealment}隐蔽{/g}，攻击具有隐蔽的敌人时他仍有正常的失手几率。面对不可见生物的{g|Encyclopedia:Attack}攻击{/g}时，拥有盲感的生物仍会失去{g|Encyclopedia:Armor_Class}防御等级{/g}上的{g|Encyclopedia:Dexterity}敏捷{/g}{g|Encyclopedia:Bonus}加值{/g}。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistSacredFlameName",
+    "enGB": "Sacred Flame",
+    "zhCN": "圣焰"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistSacredFlameDesc",
+    "enGB": "At 4th level, a sacred fist may use a standard action to invoke sacred flames around his hands and feet. These flames add to the sacred fist's unarmed damage. The additional damage is equal to the sacred fist's class level plus his Wisdom modifier (if any). Half the damage is fire damage (round up), and the rest is sacred energy and thus not subject to effects that reduce fire damage. The sacred flames last 1 minute and can be invoked once per day. At 8th level, a sacred fist can invoke sacred flames twice per day.",
+    "zhCN": "4级时，圣拳使可以用标准动作召唤圣焰，环绕自己的双手和双脚。圣焰使徒手打击造成额外伤害，数值等于圣拳使职业等级＋感知调整值（若有）。其中一半为火焰伤害（向上取整），其余为神圣能量伤害，不受降低火焰伤害的效果影响。圣焰持续1分钟，每日可使用1次。8级起每日可使用2次。"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistInnerArmorName",
+    "enGB": "Inner Armor",
+    "zhCN": "心灵护甲"
+  },
+  {
+    "Key": "HomebrewArchtypes_PrestigeClassSacredFistInnerArmorDesc",
+    "enGB": "At 10th level, a sacred fist's inner tranquility protects him from external threats. He may invoke a +4 sacred bonus to AC, a +4 sacred bonus on all saves, and spell resistance 25 for a number of rounds equal to his Wisdom modifier. He may use inner armor once per day.",
+    "zhCN": "10级时，圣拳使能以内心的宁静抵御外界威胁。他可以使防御等级和所有豁免检定获得+4神圣加值，并获得25点法术抗力，持续轮数等于其感知调整值。此能力每日可使用1次。"
+  },
+  {
+    "Key": "HomebrewArchtypes_FeatIntuitiveAttackName",
+    "enGB": "Intuitive Attack",
+    "zhCN": "直觉攻击"
+  },
+  {
+    "Key": "HomebrewArchtypes_FeatIntuitiveAttackDesc",
+    "enGB": "With a simple weapon of your size or a natural weapon, you may use your Wisdom modifier instead of your Strength modifier on attack rolls.",
+    "zhCN": "使用适合自身体型的简易武器或天生武器时，你可以用感知调整值代替力量调整值进行攻击检定。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarName",
+    "enGB": "Scholar",
+    "zhCN": "学者"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarDesc",
+    "enGB": "A seeker of knowledge and world wonders. Armed with their trusty encyclopedia they are ready to explore the world wound and record any data they come across.",
+    "zhCN": "学者寻求知识，探索世间奇观。他们带着可靠的百科全书，准备深入世界之伤，记录沿途收集的一切资料。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarEncyclopediaName",
+    "enGB": "Encyclopedia",
+    "zhCN": "百科全书"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarEncyclopediaDesc",
+    "enGB": "At 1st level, a scholar forms a supernatural bond with a large ironbound tome containing their accumulated knowledge and learns to use it as a weapon.\nAs a {g|Encyclopedia:Swift_Action}swift action{/g}, the scholar can manifest an encyclopedia in their hand. When wielding the encyclopedia as a weapon, they deal base {g|Encyclopedia:Damage}damage{/g} as if it were a cold iron light mace, is considered proficient with the book, and gains a +1 {g|Encyclopedia:Bonus}bonus{/g} on {g|Encyclopedia:Attack}attack rolls{/g} with the book. The book can be enchanted as a magic weapon.",
+    "zhCN": "1级时，学者与一本汇集其毕生所学的铁箍巨著建立超自然联结，并学会将它用作武器。\n学者可以用{g|Encyclopedia:Swift_Action}迅捷动作{/g}在手中具现一本百科全书。学者视为擅长以此书为武器，其基础{g|Encyclopedia:Damage}伤害{/g}等同于寒铁轻型硬头锤，且使用此书的{g|Encyclopedia:Attack}攻击检定{/g}获得+1{g|Encyclopedia:Bonus}加值{/g}。此书可以像魔法武器一样附魔。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarEncyclopediaManifestName",
+    "enGB": "Manifest the Encyclopedia",
+    "zhCN": "具现百科全书"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarEncyclopediaManifestSecondaryName",
+    "enGB": "Manifest the Encyclopedia (Off-Hand)",
+    "zhCN": "具现百科全书（副手）"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarEncyclopediaManifestPrimaryName",
+    "enGB": "Manifest the Encyclopedia (Main Hand)",
+    "zhCN": "具现百科全书（主手）"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryName",
+    "enGB": "Theory",
+    "zhCN": "理论"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryDesc",
+    "enGB": "At 1st level, a scholar can efficiently alternate between {g|Encyclopedia:Attack}attacks{/g} with their encyclopedia and casting {g|Encyclopedia:Spell}spells{/g}.\nWhenever they hit an enemy with their encyclopedia, the scholar and their allies gain a +2 morale {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Intelligence}Intelligence{/g} and {g|Encyclopedia:Wisdom}Wisdom{/g} for 2 {g|Encyclopedia:Combat_Round}rounds{/g}. At 8th and 16th levels, the bonuses to Intelligence and Wisdom increase by 2.(This gains the benefits from the Mythic Inspiration mythic ability.)\nWhenever the scholar casts a spell, their encyclopedia can use their intelligence modifier for their weapon damage instead of their strength modifier for 2 {g|Encyclopedia:Combat_Round}rounds{/g}. At 10th level, whenever they cast a spell, their encyclopedia's {g|Encyclopedia:Critical}critical{/g} multiplier also becomes ×3 for 2 rounds. At 16th level, whenever they cast a spell, each successful hit with their encyclopedia within the next 2 rounds also applies the effects of the {g|SpellsSlow}slow{/g} spell to the target for 1 minute.",
+    "zhCN": "1级时，学者能够灵活交替使用百科全书发动{g|Encyclopedia:Attack}攻击{/g}和施放{g|Encyclopedia:Spell}法术{/g}。\n每当学者用百科全书命中敌人时，她与盟友的{g|Encyclopedia:Intelligence}智力{/g}和{g|Encyclopedia:Wisdom}感知{/g}获得+2士气{g|Encyclopedia:Bonus}加值{/g}，持续2{g|Encyclopedia:Combat_Round}轮{/g}。8级和16级时，此加值各提高2点。此效果受神话激励神话能力影响。\n每当学者施放法术时，接下来2{g|Encyclopedia:Combat_Round}轮{/g}内，她可以用智力调整值代替力量调整值计算百科全书的武器伤害。10级起，施法还会使百科全书的{g|Encyclopedia:Critical}重击{/g}倍率变为×3，持续2轮。16级起，施法后2轮内，每次以百科全书命中目标时，还会对目标施加持续1分钟的{g|SpellsSlow}缓慢术{/g}效果。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryStatName",
+    "enGB": "Theory - Peer Enlightenment",
+    "zhCN": "理论－同伴启迪"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryStatDesc",
+    "enGB": "At 1st level, affected allies gain a +2 morale {g|Encyclopedia:Bonus}bonus{/g} to {g|Encyclopedia:Intelligence}Intelligence{/g} and {g|Encyclopedia:Wisdom}Wisdom{/g}. At 8th and 16th levels, the enlightenment's bonuses to Intelligence and Wisdom increase by 2.(This gains the benefits from the Mythic Inspiration mythic ability.)",
+    "zhCN": "1级时，受影响盟友的{g|Encyclopedia:Intelligence}智力{/g}和{g|Encyclopedia:Wisdom}感知{/g}获得+2士气{g|Encyclopedia:Bonus}加值{/g}。8级和16级时，此加值各提高2点。此效果受神话激励神话能力影响。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarExperimentalTheoryName",
+    "enGB": "Experimental Theory",
+    "zhCN": "实验理论"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarExperimentalTheoryDesc",
+    "enGB": "At 4th level, whenever a scholar casts a {g|Encyclopedia:Spell}spell{/g} that deals {g|Encyclopedia:HP}hit point{/g} {g|Encyclopedia:Damage}damage{/g}, they add +1 to the spell damage. For every four levels beyond 4th, they add another +1 to spell damage bonus, to a maximum of +5 at 20th level. Additionally, the scholar grants this spell damage {g|Encyclopedia:Bonus}bonus{/g} to all allies affected by their Theory ability.",
+    "zhCN": "4级时，每当学者施放会造成{g|Encyclopedia:HP}生命值{/g}{g|Encyclopedia:Damage}伤害{/g}的{g|Encyclopedia:Spell}法术{/g}时，法术伤害提高1点。4级后每升4级，这一加值再提高1点，20级时最高为+5。所有受学者的理论能力影响的盟友也会获得此法术伤害{g|Encyclopedia:Bonus}加值{/g}。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryIntDamageBuffName",
+    "enGB": "Theory - Unexpected Result",
+    "zhCN": "理论－意外结果"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarACName",
+    "enGB": "Studied Method",
+    "zhCN": "严谨治学"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarACDesc",
+    "enGB": "At 1st level when a scholar is wearing light armor they adds half their {g|Encyclopedia:Intelligence}Intelligence{/g} bonus to their {g|Encyclopedia:Armor_Class}AC{/g} as dodge. They lose this bonus when not wearing light armor, or carrying a shield.",
+    "zhCN": "1级起，学者穿着轻甲时，将一半{g|Encyclopedia:Intelligence}智力{/g}加值作为闪避加值加到{g|Encyclopedia:Armor_Class}防御等级{/g}上。未穿轻甲或使用盾牌时，她失去此加值。"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryIntDamageEnchantmentSuffix",
+    "enGB": "Unexpected Result",
+    "zhCN": "意外结果"
+  },
+  {
+    "Key": "HomebrewArchtypes_MagusArchetypeScholarTheoryIntDamageEnchantmentDesc",
+    "enGB": "May use intelligence modifier instead of strength for damage dealt.",
+    "zhCN": "可以用智力调整值代替力量调整值计算伤害。"
+  },
+  {
+    "Key": "HomebrewArchtypes_FeatEruditeAttackName",
+    "enGB": "Attack of Erudition",
+    "zhCN": "博学之击"
+  },
+  {
+    "Key": "HomebrewArchtypes_FeatEruditeAttackDesc",
+    "enGB": "With a simple weapon of your size or a natural weapon, you may use your Intelligence modifier instead of your Strength modifier on attack rolls.",
+    "zhCN": "使用适合自身体型的简易武器或天生武器时，你可以用智力调整值代替力量调整值进行攻击检定。"
+  }
 ]	

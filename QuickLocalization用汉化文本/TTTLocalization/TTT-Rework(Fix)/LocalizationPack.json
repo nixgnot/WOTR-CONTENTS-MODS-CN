@@ -9,7 +9,7 @@
       "ruRU": null,
       "deDE": null,
       "frFR": null,
-      "zhCN": "你已经学会了一种增加每天施法次数的方法。\n你每天可以多施放4个1、2、3级法术。这个能力不会影响神话法术书。",
+      "zhCN": "你已经学会了增加每日施法次数的方法。\n效果：你每天可以额外施放1、2、3环法术各2次。此能力不影响神话法术书。",
       "esES": null
     },
     {
@@ -20,18 +20,18 @@
       "ruRU": "Вы научились увеличивать количество заклинаний, которое вы можете подготовить на день.\nПреимущество: вы можете сотворить по 4 дополнительных заклинания 7-го, 8-го и 9-го уровней. Эта способность не влияет на мифические книги заклинаний.",
       "deDE": null,
       "frFR": null,
-      "zhCN": "你已经掌握了一种增加每天施法次数的方法。\n你每天可以多施放2个等级分别为7、8、9的法术。这个能力不会影响神话法术书。",
+      "zhCN": "你已经掌握了增加每日施法次数的方法。\n效果：你每天可以额外施放7、8、9环法术各2次。此能力不影响神话法术书。",
       "esES": null
     },
     {
       "Key": "290ae44253fb47ceb850482d22e13eb4",
       "SimpleName": "AbundantCastingImproved.Description",
       "ProcessTemplates": true,
-      "enGB": "You have studied a way to increase the number of spells you can cast per day.\nBenefit: You can cast three more spells per day of 4th, 5th, and 6th levels each. This ability does not affect mythic spellbooks.",
+      "enGB": "You have studied a way to increase the number of spells you can cast per day.\nBenefit: You can cast two more spells per day of 4th, 5th, and 6th levels each. This ability does not affect mythic spellbooks.",
       "ruRU": null,
       "deDE": null,
       "frFR": null,
-      "zhCN": "你已经研究了一种增加你每天可以施放的法术数量的方法。\n你每天可以多施放3个等级分别是4、5、6级的法术。这个能力不会影响神话法术书。",
+      "zhCN": "你已经研习了增加每日施法次数的方法。\n效果：你每天可以额外施放4、5、6环法术各2次。此能力不影响神话法术书。",
       "esES": null
     },
     {
@@ -269,11 +269,11 @@
       "Key": "67a4d5cd988d4d64966a21fcefe4a90c",
       "SimpleName": "DragonAzataBreathWeapon.Description",
       "ProcessTemplates": true,
-      "enGB": "Once every 1d4 rounds, havoc dragon deals 6d10 points of sonic damage to everyone in a in 30-foot cone. This damage increases by 2d10 for every Azata mythic rank.",
+      "enGB": "Once every 1d4 rounds, havoc dragon deals 6d10 points of sonic damage to everyone in a in 40-foot cone. This damage increases by 2d10 for every Azata mythic rank.",
       "ruRU": null,
       "deDE": null,
       "frFR": null,
-      "zhCN": "每1d4轮，狂欢龙可以对30英尺锥形范围内的所有人造成6d10点音波伤害。灵使神话等级每次提升此伤害都会增加2d10。",
+      "zhCN": "每1d4轮，狂欢龙可以对40英尺锥形范围内的所有人造成6d10点音波伤害。灵使神话等级每次提升此伤害都会增加2d10。",
       "esES": null
     },
     {
@@ -936,6 +936,69 @@
       "zhCN": "你用选定武器造成的{g|Encyclopedia:Critical}重击{/g}无比致命。\n效果：你用选定武器造成的重击造成额外3d10伤害。对于超过×2的重击倍率，每一倍增加该额外伤害3d10\n例如，对于×2重击的武器，造成额外3d10伤害，对于×4重击的武器，造成额外9d10伤害。",
       "esES": null
     },
+    {
+      "Key": "d3016ad8cca6419caaade749dede2770",
+      "SimpleName": "DragonAzataBreathWeapon.SavingThrow",
+      "ProcessTemplates": false,
+      "enGB": "Reflex half",
+      "zhCN": "反射，通过则伤害减半"
+    },
+    {
+      "Key": "779e5f8909234f558182be2dcaa00fa9",
+      "SimpleName": "DragonAzataWeaponOverrides.Name",
+      "ProcessTemplates": false,
+      "enGB": "Dragon Weapon Overrides",
+      "zhCN": "龙类武器替换"
+    },
+    {
+      "Key": "3c038854e3cf47b7b9ac7f14c0cf18d4",
+      "SimpleName": "MantisZealotDeadlyFascinationFeature.Description",
+      "ProcessTemplates": true,
+      "enGB": "At 3rd level, a mantis zealot's deadly motions become dazzling. Whenever he kills an enemy with a sawtooth saber, other enemies in a 30-foot radius are dazzled for 2 rounds unless they succeed at a Will save (DC 10 + half the mantis zealot's class level + his Dexterity modifier; if he is wielding two sawtooth sabers, the DC increases by 2; if the red shroud is activated, the DC is increased by an additional 2).",
+      "zhCN": "3级起，螳螂狂信徒的致命刀法令人目眩。每当他用锯齿刀击杀敌人时，半径30英尺内的其他敌人必须通过意志豁免，否则目眩2轮。豁免DC为10＋螳螂狂信徒职业等级的一半＋敏捷调整值。若他双持锯齿刀，DC提高2。若已开启红幕，DC额外提高2。"
+    },
+    {
+      "Key": "8d27583dd991483cbd0b1f7b4dd4c5c4",
+      "SimpleName": "MantisZealotDeadlyFascinationFeature.Name",
+      "ProcessTemplates": false,
+      "enGB": "Dazzling Bladework",
+      "zhCN": "炫目刀法"
+    },
+    {
+      "Key": "2e0dda173fb14476bbf93f041c7c5841",
+      "SimpleName": "AbundantCastingImproved.Description",
+      "ProcessTemplates": true,
+      "enGB": "You have studied a way to increase the number of spells you can cast per day.\nBenefit: You can cast three more spells per day of 4th, 5th, and 6th levels each. This ability does not affect mythic spellbooks.",
+      "zhCN": "你已经研习了增加每日施法次数的方法。\n效果：你每天可以额外施放4、5、6环法术各3次。此能力不影响神话法术书。"
+    },
+    {
+      "Key": "7421ed46839c4c65876b37faac36b705",
+      "SimpleName": "DragonAzataBreathWeapon.Description",
+      "ProcessTemplates": true,
+      "enGB": "Once every 1d4 rounds, this breath weapon deals 6d10 points of sonic damage to everyone in a in 40-foot cone. This damage increases for every mythic rank beyond 3.\nMythic Rank 4:  8d10\nMythic Rank 5:  12d10\nMythic Rank 6:  14d10\nMythic Rank 7:  16d10\nMythic Rank 8:  18d10\nMythic Rank 9:  22d10\nMythic Rank 10: 24d10\nAt Mythic Rank 5 and beyond allies cannot be hit by this breath weapon.\nAt Mythic Rank 7 and beyond targets are confused for 1 round on a failed saving throw.",
+      "zhCN": "每1d4轮可使用一次吐息，对40英尺锥形范围内的所有生物造成6d10点音波伤害。神话阶层超过3阶后，每提升一阶，伤害都会增加。\n神话阶层4：8d10\n神话阶层5：12d10\n神话阶层6：14d10\n神话阶层7：16d10\n神话阶层8：18d10\n神话阶层9：22d10\n神话阶层10：24d10\n神话阶层达到5阶后，吐息不再命中盟友。\n神话阶层达到7阶后，豁免检定失败的目标会陷入困惑状态，持续1轮。"
+    },
+    {
+      "Key": "3e4a33df3f0d4788ad188777303b1899",
+      "SimpleName": "IncredibleMightFeature.Description",
+      "ProcessTemplates": true,
+      "enGB": "The Azata gains a <b><color=#703565><link=\"Encyclopedia:Bonus\">bonus</link></color></b> equal to their mythic rank on <b><color=#703565><link=\"Encyclopedia:Attack\">attack</link></color></b> and <b><color=#703565><link=\"Encyclopedia:Damage\">damage rolls</link></color></b>. Whenever the Azata hits with a charge attack or confirms a <b><color=#703565><link=\"Encyclopedia:Critical\">critical hit</link></color></b>, the target must succeed at a <b><color=#703565><link=\"Encyclopedia:Saving_Throw\">Fortitude saving throw</link></color></b>, with a <b><color=#703565><link=\"Encyclopedia:DC\">DC</link></color></b> equal to 10 + the Azata's mythic rank + <b><color=#703565><link=\"Encyclopedia:Strength\">Strength</link></color></b> modifier. If the target fails the saving throw, one of the following happens at random:\nEnemy is <b><color=#703565><link=\"ConditionStunned\">stunned</link></color></b> for <b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b> <b><color=#703565><link=\"Encyclopedia:Combat_Round\">rounds</link></color></b> (30%)\nEnemy is knocked <b><color=#703565><link=\"ConditionProne\">prone</link></color></b> for 1d4 rounds (20%)\nEnemy is pushed away 15 feet and is stunned for 1d4 rounds (20%)\nEnemy is crippled until the end of the fight: they can no longer move and suffer a –3 <b><color=#703565><link=\"Encyclopedia:Penalty\">penalty</link></color></b> on attack rolls and to <b><color=#703565><link=\"Encyclopedia:Armor_Class\">AC</link></color></b> (15%)\nEnemy becomes <b><color=#703565><link=\"ConditionExhausted\">exhausted</link></color></b> (10%)\nEnemy is killed (5%)\nAdditionally, the Azata can decide to lose these advantages to instead bolster the physical abilities of companions, granting them a bonus on all attack and damage rolls equal to half the Azata's mythic rank.",
+      "zhCN": "灵使在<b><color=#703565><link=\"Encyclopedia:Attack\">攻击</link></color></b>和<b><color=#703565><link=\"Encyclopedia:Damage\">伤害掷骰</link></color></b>上获得等于其神话阶层的<b><color=#703565><link=\"Encyclopedia:Bonus\">加值</link></color></b>。每当她的冲锋攻击命中，或者确认一次<b><color=#703565><link=\"Encyclopedia:Critical\">重击</link></color></b>时，目标都必须进行<b><color=#703565><link=\"Encyclopedia:Saving_Throw\">强韧豁免检定</link></color></b>，<b><color=#703565><link=\"Encyclopedia:DC\">难度等级（DC）</link></color></b>为10+灵使道途角色的神话阶层+<b><color=#703565><link=\"Encyclopedia:Strength\">力量</link></color></b>调整值。如果目标豁免失败，随机发生以下一种情况：\n敌人<b><color=#703565><link=\"ConditionStunned\">震慑</link></color></b><b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b><b><color=#703565><link=\"Encyclopedia:Combat_Round\">轮</link></color></b>（30%）\n敌人<b><color=#703565><link=\"ConditionProne\">倒地</link></color></b>1d4轮（20%）\n敌人被推离15英尺，并震慑1d4轮（20%）\n敌人在战斗结束前陷入伤残：无法移动，攻击检定和<b><color=#703565><link=\"Encyclopedia:Armor_Class\">防御等级（AC）</link></color></b>承受–3<b><color=#703565><link=\"Encyclopedia:Penalty\">减值</link></color></b>（15%）\n敌人<b><color=#703565><link=\"ConditionExhausted\">力竭</link></color></b>（10%）\n敌人被杀死（5%）\n此外，灵使可以放弃上述好处，改为强化同伴的身体能力。同伴的所有攻击检定和伤害掷骰获得等于灵使神话阶层一半的加值。"
+    },
+    {
+      "Key": "06a1fdf2f24d4423bbf78cccf0b9b519",
+      "SimpleName": "IncredibleMightFeature.Description",
+      "ProcessTemplates": true,
+      "enGB": "The Azata gains a <b><color=#703565><link=\"Encyclopedia:Bonus\">bonus</link></color></b> equal to their mythic rank on <b><color=#703565><link=\"Encyclopedia:Attack\">attack</link></color></b> and <b><color=#703565><link=\"Encyclopedia:Damage\">damage rolls</link></color></b>. Whenever the Azata hits with a charge attack or confirms a <b><color=#703565><link=\"Encyclopedia:Critical\">critical hit</link></color></b>, the target must succeed at a <b><color=#703565><link=\"Encyclopedia:Saving_Throw\">Fortitude saving throw</link></color></b>, with a <b><color=#703565><link=\"Encyclopedia:DC\">DC</link></color></b> equal to 10 + the Azata's mythic rank + <b><color=#703565><link=\"Encyclopedia:Strength\">Strength</link></color></b> modifier. If the target fails the saving throw, one of the following happens at random:\nEnemy is <b><color=#703565><link=\"ConditionStunned\">stunned</link></color></b> for <b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b> <b><color=#703565><link=\"Encyclopedia:Combat_Round\">rounds</link></color></b> (30%)\nEnemy is knocked <b><color=#703565><link=\"ConditionProne\">prone</link></color></b> for 1d4 rounds (20%)\nEnemy is pushed away 15 feet and is stunned for 1d4 rounds (20%)\nEnemy is crippled until the end of the fight: they can no longer move and suffer a -3 <b><color=#703565><link=\"Encyclopedia:Penalty\">penalty</link></color></b> on attack rolls and to <b><color=#703565><link=\"Encyclopedia:Armor_Class\">AC</link></color></b> (15%)\nEnemy becomes <b><color=#703565><link=\"ConditionExhausted\">exhausted</link></color></b> (10%)\nEnemy is killed (5%)\nAdditionally, the Azata can decide to lose these advantages to instead bolster the physical abilities of companions, granting them a bonus on all attack and damage rolls equal to half the Azata's mythic rank.",
+      "zhCN": "灵使在<b><color=#703565><link=\"Encyclopedia:Attack\">攻击</link></color></b>和<b><color=#703565><link=\"Encyclopedia:Damage\">伤害掷骰</link></color></b>上获得等于其神话阶层的<b><color=#703565><link=\"Encyclopedia:Bonus\">加值</link></color></b>。每当她的冲锋攻击命中，或者确认一次<b><color=#703565><link=\"Encyclopedia:Critical\">重击</link></color></b>时，目标都必须进行<b><color=#703565><link=\"Encyclopedia:Saving_Throw\">强韧豁免检定</link></color></b>，<b><color=#703565><link=\"Encyclopedia:DC\">难度等级（DC）</link></color></b>为10+灵使道途角色的神话阶层+<b><color=#703565><link=\"Encyclopedia:Strength\">力量</link></color></b>调整值。如果目标豁免失败，随机发生以下一种情况：\n敌人<b><color=#703565><link=\"ConditionStunned\">震慑</link></color></b><b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b><b><color=#703565><link=\"Encyclopedia:Combat_Round\">轮</link></color></b>（30%）\n敌人<b><color=#703565><link=\"ConditionProne\">倒地</link></color></b>1d4轮（20%）\n敌人被推离15英尺，并震慑1d4轮（20%）\n敌人在战斗结束前陷入伤残：无法移动，攻击检定和<b><color=#703565><link=\"Encyclopedia:Armor_Class\">防御等级（AC）</link></color></b>承受-3<b><color=#703565><link=\"Encyclopedia:Penalty\">减值</link></color></b>（15%）\n敌人<b><color=#703565><link=\"ConditionExhausted\">力竭</link></color></b>（10%）\n敌人被杀死（5%）\n此外，灵使可以放弃上述好处，改为强化同伴的身体能力。同伴的所有攻击检定和伤害掷骰获得等于灵使神话阶层一半的加值。"
+    },
+    {
+      "Key": "daaaa87f66e14692b1f1d010df0c4ab5",
+      "SimpleName": "IncredibleMightFeature.Description",
+      "ProcessTemplates": true,
+      "enGB": "Azata gains a <b><color=#703565><link=\"Encyclopedia:Bonus\">bonus</link></color></b> equal to her mythic rank on <b><color=#703565><link=\"Encyclopedia:Attack\">attack</link></color></b> and <b><color=#703565><link=\"Encyclopedia:Damage\">damage rolls</link></color></b>. Whenever she hits with a charge attack or confirms a <b><color=#703565><link=\"Encyclopedia:Critical\">critical hit</link></color></b>, the target has to pass a <b><color=#703565><link=\"Encyclopedia:Saving_Throw\">Fortitude saving throw</link></color></b>, with <b><color=#703565><link=\"Encyclopedia:DC\">DC</link></color></b> equal to 10 + your mythic rank + <b><color=#703565><link=\"Encyclopedia:Strength\">Strength</link></color></b> modifier. If the target fails a saving throw one of the following action happens at random:\nEnemy is <b><color=#703565><link=\"ConditionStunned\">stunned</link></color></b> for <b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b> <b><color=#703565><link=\"Encyclopedia:Combat_Round\">rounds</link></color></b> (30%)\nEnemy is <b><color=#703565><link=\"ConditionProne\">prone</link></color></b> for 1d4 rounds (20%)\nEnemy is pushed away 15 feet and is stunned for 1d4 rounds (20%)\nEnemy is crippled till the end of the fight: they can no longer move and suffers a -3 <b><color=#703565><link=\"Encyclopedia:Penalty\">penalty</link></color></b> to attack rolls and <b><color=#703565><link=\"Encyclopedia:Armor_Class\">AC</link></color></b> (15%)\nEnemy becomes <b><color=#703565><link=\"ConditionExhausted\">exhausted</link></color></b> (10%)\nEnemy is killed (5%)\nAdditionally, Azata can decide to lose these advantages to instead bolster the physical abilities of companions. They gain a bonus on all attack and damage rolls equal to +1 per 2 Azata's mythic ranks.",
+      "zhCN": "灵使在<b><color=#703565><link=\"Encyclopedia:Attack\">攻击</link></color></b>和<b><color=#703565><link=\"Encyclopedia:Damage\">伤害掷骰</link></color></b>上获得等于其神话阶层的<b><color=#703565><link=\"Encyclopedia:Bonus\">加值</link></color></b>。每当她的冲锋攻击命中，或者确认一次<b><color=#703565><link=\"Encyclopedia:Critical\">重击</link></color></b>时，目标都必须进行<b><color=#703565><link=\"Encyclopedia:Saving_Throw\">强韧豁免检定</link></color></b>，<b><color=#703565><link=\"Encyclopedia:DC\">难度等级（DC）</link></color></b>为10+灵使道途角色的神话阶层+<b><color=#703565><link=\"Encyclopedia:Strength\">力量</link></color></b>调整值。如果目标豁免失败，随机发生以下一种情况：\n敌人<b><color=#703565><link=\"ConditionStunned\">震慑</link></color></b><b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b><b><color=#703565><link=\"Encyclopedia:Combat_Round\">轮</link></color></b>（30%）\n敌人<b><color=#703565><link=\"ConditionProne\">倒地</link></color></b>1d4轮（20%）\n敌人被推离15英尺，并震慑1d4轮（20%）\n敌人在战斗结束前陷入伤残：无法移动，攻击检定和<b><color=#703565><link=\"Encyclopedia:Armor_Class\">防御等级（AC）</link></color></b>承受-3<b><color=#703565><link=\"Encyclopedia:Penalty\">减值</link></color></b>（15%）\n敌人<b><color=#703565><link=\"ConditionExhausted\">力竭</link></color></b>（10%）\n敌人被杀死（5%）\n此外，灵使可以放弃上述好处，改为强化同伴的身体能力。灵使每拥有2个神话阶层，同伴的所有攻击检定和伤害掷骰就获得+1加值。"
+    }
   ]
 }
 

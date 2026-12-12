@@ -2034,5 +2034,514 @@
     "Key": "desc.Desc",
     "zhCN": " ",
     "enGB": ""
+  },
+  {
+    "Key": "DeepstoneSentinel.Name",
+    "ProcessTemplates": false,
+    "enGB": "Deepstone Sentinel",
+    "zhCN": "深岩哨卫"
+  },
+  {
+    "Key": "DeepstoneSentinel.Desc",
+    "enGB": "Ancient Dwarven Martial Masters used their understanding of earth and metal to gain a deeper insight into the Stone Dragon and Iron Heart disciplines.",
+    "zhCN": "古代矮人武术大师凭借对大地与金属的了解，进一步领悟了石龙与铁心两派的精髓。"
+  },
+  {
+    "Key": "MountainFortress.Name",
+    "ProcessTemplates": false,
+    "enGB": "Mountain Fortress Defense",
+    "zhCN": "山岳要塞防御"
+  },
+  {
+    "Key": "MountainFortress.Desc",
+    "enGB": "The secrets of the Deepstone confer extraordinary defensive capabilities as long as you defend an area and do not move more than 15 feet in a single round.\n\nAt 2nd level: +2 to AC\nAt 5th level: 10% Spell resistance against evocation and Transmutation spells\n8th level: damage resistance equal to your CON Bonus\n11th level: +4 to AC\n14th level: 50% Fortification\n17th level: +6 to AC",
+    "zhCN": "只要你固守一地，且单轮内的移动距离不超过15尺，深岩秘法便会赋予你非凡的防御能力。\n\n2级：防御等级+2\n5级：对塑能系和变化系法术获得10%法术抗力\n8级：获得等同体质加值的伤害减免\n11级：防御等级+4\n14级：获得50%护命\n17级：防御等级+6"
+  },
+  {
+    "Key": "MountainFortress.BuffDesc",
+    "enGB": "At 2nd level: +2 to AC\nAt 5th level: 10% Spell resistance against evocation and Transmutation spells\n8th level: damage resistance equal to your CON Bonus\n11th level: +4 to AC\n14th level: 50% Fortification\n17th level: +6 to AC",
+    "zhCN": "2级：防御等级+2\n5级：对塑能系和变化系法术获得10%法术抗力\n8级：获得等同体质加值的伤害减免\n11级：防御等级+4\n14级：获得50%护命\n17级：防御等级+6"
+  },
+  {
+    "Key": "DeepstoneSentinelManeuverSelection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Deepstone Sentinel Maneuver Selection",
+    "zhCN": "深岩哨卫武技选择"
+  },
+  {
+    "Key": "DeepstoneSentinelManeuverSelection.Desc",
+    "enGB": "You begin your career with knowledge of three martial maneuvers. The disciplines available to you are Iron Heart and Stone Dragon.",
+    "zhCN": "你起始习得3种武技，可选流派为铁心和石龙。"
+  },
+  {
+    "Key": "DeepstoneSentinelStanceSelection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Deepstone Sentinel Stance Selection",
+    "zhCN": "深岩哨卫战姿选择"
+  },
+  {
+    "Key": "DeepstoneSentinelStanceSelection.Desc",
+    "enGB": "You begin with knowledge of one 1st level stance from any discipline open to Deepstone Sentinels. At 4th, 10th, and 16th level, you can choose additional stances. Unlike maneuvers, stances are not expended, and you do not have to ready them. All the stances you know are available to you at all times, and you can change the stance you are currently using as a swift action. A stance is an extraordinary ability unless otherwise stated in the stance description.",
+    "zhCN": "你起始从深岩哨卫可选的任一流派习得一种1级战姿，并可在4级、10级和16级时选择额外战姿。战姿不会被消耗，也无需准备。你随时可以使用任何已知战姿，并能用迅捷动作切换当前战姿。除非另有说明，战姿均为特异能力。"
+  },
+  {
+    "Key": "DeepstoneSentinelResistance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Deepstone Sentinel Spell Resistance",
+    "zhCN": "深岩哨卫法术抗力"
+  },
+  {
+    "Key": "DeepstoneSentinelResistance.Desc",
+    "enGB": "You gain spell resistance 10 against Transmutation and Evocation spells.",
+    "zhCN": "你对变化系和塑能系法术获得10点法术抗力。"
+  },
+  {
+    "Key": "Warlord.Name",
+    "ProcessTemplates": false,
+    "enGB": "Warlord",
+    "zhCN": "战帅"
+  },
+  {
+    "Key": "Warlord.Desc",
+    "enGB": "While most commanders meticulously prepare strategies and develop tactics for their troops. The Warlord dives straight into battle and relies on his force of personality to inspire his allies to perform as a single unit in battle. Allowing all individual parts of his warband to react to the uncertainties of battle as if they spent hours preparing for each possible scenario.",
+    "zhCN": "大多数指挥官都会为麾下部队精心谋划战略战术，战帅却径直冲入战场，靠人格魅力激励盟友，让整支队伍如同一人。哪怕战局瞬息万变，战团成员仍能默契应对，仿佛早已为每一种可能苦练数时。"
+  },
+  {
+    "Key": "ForceOfPersonality.Name",
+    "ProcessTemplates": false,
+    "enGB": "Force of Personality",
+    "zhCN": "人格魅力"
+  },
+  {
+    "Key": "ForceOfPersonality.Desc",
+    "enGB": "You gain an insight bonus equal to your Charisma bonus on your Will saves.",
+    "zhCN": "你的意志豁免获得等同于魅力加值的洞察加值。"
+  },
+  {
+    "Key": "BattleOrders.Name",
+    "ProcessTemplates": false,
+    "enGB": "Battle Orders",
+    "zhCN": "战斗号令"
+  },
+  {
+    "Key": "BattleOrders.Desc",
+    "enGB": "Each ally (but not yourself) within 30 feet gains +1 to attack rolls.",
+    "zhCN": "30尺内的每名盟友（不包括你自己）的攻击检定获得+1加值。"
+  },
+  {
+    "Key": "BattleOrders.EffectDesc",
+    "enGB": "+1 to attack rolls.",
+    "zhCN": "攻击检定获得+1加值。"
+  },
+  {
+    "Key": "IntimidatingGlare.Name",
+    "ProcessTemplates": false,
+    "enGB": "Intimidating Glare",
+    "zhCN": "威吓怒视"
+  },
+  {
+    "Key": "IntimidatingGlare.Desc",
+    "enGB": "Each enemy within 30 feet gains a -1 penalty to attack rolls.",
+    "zhCN": "30尺内的每名敌人的攻击检定承受−1减值。"
+  },
+  {
+    "Key": "IntimidatingGlare.EffectDesc",
+    "enGB": "-1 Penalty to attack rolls.",
+    "zhCN": "攻击检定承受−1减值。"
+  },
+  {
+    "Key": "TacticalAssistance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Tactical Assistance",
+    "zhCN": "战术支援"
+  },
+  {
+    "Key": "TacticalAssistance.Desc",
+    "enGB": "As a move action you can apply a bonus to Armor Class and Attack Rolls equal to your Charisma bonus to a single ally within melee range for one round.",
+    "zhCN": "你可以用移动动作使近战触及范围内一名盟友的防御等级和攻击检定获得等同于你魅力加值的加值，持续1轮。"
+  },
+  {
+    "Key": "WarlordTactitian.Desc",
+    "enGB": "At 1st level, a warlord receives a teamwork {g|Encyclopedia:Feat}feat{/g} as a bonus feat. He must meet the prerequisites for this feat. As a {g|Encyclopedia:Standard_Actions}standard action{/g}, the warlord can grant his teamwork feat to all allies within 30 feet who can see and hear him. Allies retain the use of this bonus feat for 3 {g|Encyclopedia:Combat_Round}rounds{/g} plus 1 round for every two levels the cavalier possesses. Allies do not need to meet the prerequisites of these bonus feats. The warlord can use this ability once per day at 1st level, plus one additional time per day at 5th level and for every 5 levels thereafter.",
+    "zhCN": "1级时，战帅获得一项团队{g|Encyclopedia:Feat}专长{/g}作为奖励专长。他必须满足该专长的先决条件。战帅可以用{g|Encyclopedia:Standard_Actions}标准动作{/g}将这项团队专长授予30尺内所有能看见并听见他的盟友，持续3{g|Encyclopedia:Combat_Round}轮{/g}，每2个骑将等级再延长1轮。盟友无需满足这些奖励专长的先决条件。1级时此能力每日可使用1次，5级及此后每5级每日可额外使用1次。"
+  },
+  {
+    "Key": "WarlordGreaterTactitian.Desc",
+    "enGB": "At 9th level, the warlord receives an additional teamwork {g|Encyclopedia:Feat}feat{/g} as a bonus feat. He must meet the prerequisites for this feat. Using the tactician ability is a {g|Encyclopedia:Swift_Action}swift action{/g}.",
+    "zhCN": "9级时，战帅额外获得一项团队{g|Encyclopedia:Feat}专长{/g}作为奖励专长。他必须满足该专长的先决条件。使用战术家能力只需{g|Encyclopedia:Swift_Action}迅捷动作{/g}。"
+  },
+  {
+    "Key": "RimeRavager.Name",
+    "ProcessTemplates": false,
+    "enGB": "Rime Ravager",
+    "zhCN": "霜寒劫掠者"
+  },
+  {
+    "Key": "RimeRavager.Desc",
+    "enGB": "The secretive order of the Rime Ravagers has a special connection to the forces of cold and frost. Their students are expected to rigidly follow the tenets of the pale precepts, most fail their training, those that succeed are rewarded with an amazing command over the powers of ice and steel.",
+    "zhCN": "霜寒劫掠者是一个与冰霜之力有着特殊联系的秘密教团。门徒必须严守苍白戒律，多数人都无法通过试炼。成功者则能出神入化地驾驭寒冰与钢铁。"
+  },
+  {
+    "Key": "RimeRavagerProficiencies.Name",
+    "ProcessTemplates": false,
+    "enGB": "Rime Ravager Proficiencies",
+    "zhCN": "霜寒劫掠者擅长"
+  },
+  {
+    "Key": "RimeRavagerProficiencies.Desc",
+    "enGB": "You are proficient with simple, martial melee weapons (including those that can be used as thrown weapons) and light armor, but not shields. Loses access to the Desert Wind discipline.",
+    "zhCN": "你擅长简易和军用近战武器（包括可供投掷的近战武器）及轻甲，但不擅长盾牌。你无法再习得漠风流武技。"
+  },
+  {
+    "Key": "PolarisStrike.Name",
+    "ProcessTemplates": false,
+    "enGB": "Polaris Strike",
+    "zhCN": "北辰击"
+  },
+  {
+    "Key": "PolarisStrike.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 1\nWhen you initiate this maneuver you make a melee attack against a target, dealing 1d6 extra cold damage. Additionally on hit the target must make a Will save (DC 12 + your WIS modifier) or gain a -2 penalty to attack for 1 round.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 1\n对目标发动一次近战攻击，额外造成1d6点寒冷伤害。命中后，目标还须通过意志豁免（DC＝12＋你的感知调整值），否则攻击检定承受−2减值，持续1轮。"
+  },
+  {
+    "Key": "PolarisStrike.TargetBuff",
+    "enGB": "-2 penalty to attack.",
+    "zhCN": "攻击检定承受−2减值。"
+  },
+  {
+    "Key": "PiercingIcicle.Name",
+    "ProcessTemplates": false,
+    "enGB": "Piercing Icicle",
+    "zhCN": "穿刺冰锥"
+  },
+  {
+    "Key": "PiercingIcicle.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 2\nYou fling an icicle at an opponent. On a hit it deals 1d6 piercing damage and 1d6 cold damage. If your attack is successful, your target must make a successful Fortitude save (DC 13 + your Wis modifier) or start bleeding for 2d6 damage for 2 rounds.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 2\n向敌人掷出一枚冰锥。命中后造成1d6点穿刺伤害和1d6点寒冷伤害。目标须通过强韧豁免（DC＝13＋你的感知调整值），否则将流血2轮，每轮受到2d6点流血伤害。"
+  },
+  {
+    "Key": "FrigidSkin.Name",
+    "ProcessTemplates": false,
+    "enGB": "Frigid Skin",
+    "zhCN": "寒冰肌肤"
+  },
+  {
+    "Key": "FrigidSkin.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Counter\nRequired Initiator Level: Rime Ravager 4\nCost: 2 maneuver points per round when triggered\nWhen you are struck with a melee weapon while this counter is active, the attacker must make a successful Reflex save (DC 14 + your Wis modifier) or become disarmed for one round.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：应对技\n需求武术家等级：霜寒劫掠者 4\n消耗：触发时每轮消耗2点武技点\n此应对技生效期间，若你被近战武器击中，攻击者须通过反射豁免（DC＝14＋你的感知调整值），否则将被缴械1轮。"
+  },
+  {
+    "Key": "FrigidSkin.LogMsg",
+    "enGB": "Spent 2 maneuver points on Frigid Skin.",
+    "zhCN": "寒冰肌肤消耗了2点武技点。"
+  },
+  {
+    "Key": "BorealisStance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Borealis Stance",
+    "zhCN": "极光式"
+  },
+  {
+    "Key": "BorealisStance.Desc",
+    "enGB": "Discipline: Rime Ravager\nRequired Initiator Level: Rime Ravager 4\nWhile you maintain this stance, all opponents within 30ft have their speed reduced by 20. Furthermore opponents within 10ft have their attack bonus reduced by 2.",
+    "zhCN": "流派：霜寒劫掠者\n需求武术家等级：霜寒劫掠者 4\n维持此战姿时，30尺内所有敌人的速度降低20尺，10尺内敌人的攻击加值还会降低2点。"
+  },
+  {
+    "Key": "BorealisStance.Buff1Desc",
+    "enGB": "Speed reduced by 20.",
+    "zhCN": "速度降低20尺。"
+  },
+  {
+    "Key": "BorealisStance.Buff2Desc",
+    "enGB": "Attack bonus reduced by 2.",
+    "zhCN": "攻击加值降低2点。"
+  },
+  {
+    "Key": "IceJawStrike.Name",
+    "ProcessTemplates": false,
+    "enGB": "Ice Jaw Strike",
+    "zhCN": "冰颚击"
+  },
+  {
+    "Key": "IceJawStrike.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 4\nMake a melee attack. On a hit your weapon deals 2d12 additional cold damage. Additionally your target must make a successful Reflex save (DC 15 + your Wis modifier) or become stuck to the ground for a number of rounds equal to your WIS modifier, taking an additional 1d12 cold damage every round while stuck.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 4\n发动一次近战攻击。命中后，武器额外造成2d12点寒冷伤害。目标还须通过反射豁免（DC＝15＋你的感知调整值），否则将被冻结在地面上，持续轮数等于你的感知调整值。冻结期间目标每轮额外受到1d12点寒冷伤害。"
+  },
+  {
+    "Key": "IceJawStrike.TargetBuff",
+    "enGB": "Stuck to ground cannot move. Takes 1d12 cold damage every round.",
+    "zhCN": "被冻结在地面上，无法移动。每轮受到1d12点寒冷伤害。"
+  },
+  {
+    "Key": "FreezeMagic.Name",
+    "ProcessTemplates": false,
+    "enGB": "Freeze Magic",
+    "zhCN": "冻结魔法"
+  },
+  {
+    "Key": "FreezeMagic.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 8\nMake a melee attack. On a hit you dispel one ongoing spell active on your target, transforming the magic into a jagged ice shard, dealing 2d10 cold damage.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 8\n发动一次近战攻击。命中后，驱散目标身上一道持续生效的法术，将其魔力化为尖锐的冰片，造成2d10点寒冷伤害。"
+  },
+  {
+    "Key": "IceMirrorStance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Ice Mirror Stance",
+    "zhCN": "冰镜式"
+  },
+  {
+    "Key": "IceMirrorStance.Desc",
+    "enGB": "Discipline: Rime Ravager\nRequired Initiator Level: Rime Ravager 8\nWhile you maintain this stance a coat of ice forms on your skin. Attacks against you break off ice shards that are flung against attackers in melee range, dealing 2d10 cold damage, additionally attackers must make a Fortitude save (DC 16 + your WIS modifier) or suffer 1d4-1 strength damage.",
+    "zhCN": "流派：霜寒劫掠者\n需求武术家等级：霜寒劫掠者 8\n维持此战姿时，你的皮肤上会凝结一层冰甲。对你的攻击会震落冰片，飞向近战范围内的攻击者，造成2d10点寒冷伤害。攻击者还须通过强韧豁免（DC＝16＋你的感知调整值），否则受到1d4−1点力量伤害。"
+  },
+  {
+    "Key": "ShatterResistance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Shatter Resistance",
+    "zhCN": "粉碎抗性"
+  },
+  {
+    "Key": "ShatterResistance.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 10\nWhen you initiate this maneuver you make a melee attack against a target, dealing 5d8 extra cold damage. Additionally on hit the target must make a Fortitude save (DC 17 + your WIS modifier) or become vulnerable to cold damage for a number of rounds equal to your WIS modifier.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 10\n对目标发动一次近战攻击，额外造成5d8点寒冷伤害。命中后，目标还须通过强韧豁免（DC＝17＋你的感知调整值），否则将获得寒冷易伤，持续轮数等于你的感知调整值。"
+  },
+  {
+    "Key": "ShatterResistance.TargetBuff",
+    "enGB": "Vulnerable to cold damage.",
+    "zhCN": "具有寒冷易伤。"
+  },
+  {
+    "Key": "IceSpikeStrike.Name",
+    "ProcessTemplates": false,
+    "enGB": "Ice Spike Strike",
+    "zhCN": "冰刺击"
+  },
+  {
+    "Key": "IceSpikeStrike.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 12\nWhen you initiate this maneuver you attempt to drive an Ice Spike through your targets body. For each spike present in your targets body you deal extra cold damage with this strike and a stat penalty is imposed on your target. Your target can resist a spike by making a Fortitude save (DC 18 + your WIS modifier).\n\nOne spike: -4 penalty to Dexterity, 6d4 damage\nTwo spikes: -6 to Dexterity and -6 to Strength, 6d8 damage\nThree spikes: Target is paralyzed, 6d12 damage\n\nSpikes melt after 2 turns unless new spikes are driven into your target.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 12\n你试图将冰刺打入目标体内。此击造成的额外寒冷伤害和目标承受的属性减值取决于其体内的冰刺数量。目标可以通过强韧豁免（DC＝18＋你的感知调整值）抵抗冰刺。\n\n1根冰刺：敏捷承受−4减值，造成6d4点伤害。\n2根冰刺：敏捷和力量各承受−6减值，造成6d8点伤害。\n3根冰刺：目标麻痹，造成6d12点伤害。\n\n若无新冰刺打入，冰刺将在2回合后融化。"
+  },
+  {
+    "Key": "IceSpikeStrike.TargetBuff1",
+    "enGB": "Has 1 ice spike.",
+    "zhCN": "体内有1根冰刺。"
+  },
+  {
+    "Key": "IceSpikeStrike.TargetBuff2",
+    "enGB": "Has 2 ice spikes. -4 to Dexterity",
+    "zhCN": "体内有2根冰刺。敏捷−4。"
+  },
+  {
+    "Key": "IceSpikeStrike.TargetBuff3",
+    "enGB": "Has 3 ice spikes. -6 to Dexterity, -6 to Strength",
+    "zhCN": "体内有3根冰刺。敏捷−6，力量−6。"
+  },
+  {
+    "Key": "BlizzardStrike.Name",
+    "ProcessTemplates": false,
+    "enGB": "Blizzard Strike",
+    "zhCN": "暴雪击"
+  },
+  {
+    "Key": "BlizzardStrike.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 14\nWhen you initiate this maneuver you make a melee attack against a target, dealing 8d8 extra cold damage. Additionally on hit the target must make a Fortitude save (DC 19 + your WIS modifier) or become blinded and have a 25% chance for spell failure for a number of rounds equal to your WIS bonus.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 14\n对目标发动一次近战攻击，额外造成8d8点寒冷伤害。命中后，目标还须通过强韧豁免（DC＝19＋你的感知调整值），否则将目盲，且施法失败率为25%，持续轮数等于你的感知加值。"
+  },
+  {
+    "Key": "BlizzardStrike.TargetBuff",
+    "enGB": "Blind. 25% spell failure chance",
+    "zhCN": "目盲。施法失败率为25%。"
+  },
+  {
+    "Key": "BonechillingStrike.Name",
+    "ProcessTemplates": false,
+    "enGB": "Bonechilling Strike",
+    "zhCN": "彻骨寒击"
+  },
+  {
+    "Key": "BonechillingStrike.Desc",
+    "enGB": "Discipline: Rime Ravager\nManeuver Type: Strike\nRequired Initiator Level: Rime Ravager 16\nWhen you initiate this maneuver you make a melee attack against a target, dealing 8d12 extra cold damage. Additionally on hit the target must make a Will save (DC 20 + your WIS modifier) on a failure the target becomes paralyzed for a number of rounds equal to your WIS bonus, on a success the duration is shortened to 1 round.",
+    "zhCN": "流派：霜寒劫掠者\n武技类别：击技\n需求武术家等级：霜寒劫掠者 16\n对目标发动一次近战攻击，额外造成8d12点寒冷伤害。命中后，目标还须进行意志豁免（DC＝20＋你的感知调整值）。豁免失败则麻痹，持续轮数等于你的感知加值；成功则麻痹时间缩短至1轮。"
+  },
+  {
+    "Key": "EternalBlade.Name",
+    "ProcessTemplates": false,
+    "enGB": "Eternal Blade",
+    "zhCN": "永恒之刃"
+  },
+  {
+    "Key": "EternalBlade.Desc",
+    "enGB": "Eternal Blades are masters of time as well as masters of the sword. By focusing their will through their chosen weapon they can both stretch and compress time and keep their enemies off-guard by seemingly appearing in two places at once or crossing vast distances on the battlefield in the blink of an eye.\n\nEternal Blades only have access to the Diamond Mind and Riven Hourglass disciplines.",
+    "zhCN": "永恒之刃既是剑术大师，也是时间的主宰。他们将意志凝聚在选定的武器上，从而延展或压缩时间。他们仿佛能同时现身两地，或在转瞬间横越战场，令敌人防不胜防。\n\n永恒之刃只能习得钢魂和裂时两派的武技。"
+  },
+  {
+    "Key": "EternalBladeManeuverSelection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Eternal Blade Maneuver Selection",
+    "zhCN": "永恒之刃武技选择"
+  },
+  {
+    "Key": "EternalBladeManeuverSelection.Desc",
+    "enGB": "You begin your career with knowledge of six martial maneuvers. The disciplines available to you are Diamond Mind and Riven Hourglass.",
+    "zhCN": "你起始习得6种武技，可选流派为钢魂和裂时。"
+  },
+  {
+    "Key": "EternalBladeStanceSelection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Eternal Blade Stance Selection",
+    "zhCN": "永恒之刃战姿选择"
+  },
+  {
+    "Key": "EternalBladeStanceSelection.Desc",
+    "enGB": "You begin with knowledge of one 1st level stance from any discipline open to Eternal Blades. At 2nd, 5th, 9th, 14th, and 20th level, you can choose additional stances. Unlike maneuvers, stances are not expended, and you do not have to ready them. All the stances you know are available to you at all times, and you can change the stance you are currently using as a swift action. A stance is an extraordinary ability unless otherwise stated in the stance description.\n\nIn addition to normal weapon attacks available to all martial classes swordsages can perform maneuvers and counters as well as enter stances. Maneuvers are special weapon attack that rival magic in effect.\nCounters are similar but react to specific conditions or actions performed by enemies.\n\nSwordsages have access to maneuvers from the Desert Wind, Diamond Mind, Setting Sun, shadow Hand, Stone Dragon and Tiger Claw disciplines.\nAt level one 4 maneuvers can be performed per battle, this number increases as more swordsage levels are taken. During battle the number of available maneuvers can be restored using the Recover Maneuvers ability.",
+    "zhCN": "你起始从永恒之刃可选的任一流派习得一种1级战姿，并可在2级、5级、9级、14级和20级时选择额外战姿。战姿不会被消耗，也无需准备。你随时可以使用任何已知战姿，并能用迅捷动作切换当前战姿。除非另有说明，战姿均为特异能力。\n\n除了所有武术职业都能使用的普通武器攻击外，贤者之剑还能施展武技、发动应对技和进入战姿。武技是效果足以媲美魔法的特殊武器攻击。应对技与之类似，但会针对特定条件或敌人的行动触发。\n\n贤者之剑可以习得漠风、钢魂、落日、影手、石龙和虎爪流派的武技。1级时每场战斗可以施展4次武技，次数随贤者之剑等级提高而增加。战斗中可以使用“恢复武技”能力恢复可用次数。"
+  },
+  {
+    "Key": "EternalBladeDisciplineFocusSelection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Eternal Blade Discipline Focus Selection",
+    "zhCN": "永恒之刃流派专攻选择"
+  },
+  {
+    "Key": "EternalBladeDisciplineFocusSelection.Desc",
+    "enGB": "At level 1 choose a discipline available to Eternal Blades. You gain the Focus feat for that discipline.",
+    "zhCN": "1级时，选择一个永恒之刃可选的流派。你获得该流派的专攻专长。"
+  },
+  {
+    "Key": "TimelessReflexes.Name",
+    "ProcessTemplates": false,
+    "enGB": "Timeless Reflexes",
+    "zhCN": "超时反射"
+  },
+  {
+    "Key": "TimelessReflexes.Desc",
+    "enGB": "You gain a +2 bonus to Reflex saves.",
+    "zhCN": "你的反射豁免获得+2加值。"
+  },
+  {
+    "Key": "TimelessReaction.Name",
+    "ProcessTemplates": false,
+    "enGB": "Timeless Reaction",
+    "zhCN": "超时反应"
+  },
+  {
+    "Key": "TimelessReaction.Desc",
+    "enGB": "You gain a bonus equal to your wisdom modifier to attack and damage rolls made as part of attacks of opportunity.",
+    "zhCN": "你进行借机攻击时，攻击检定和伤害掷骰获得等同于感知调整值的加值。"
+  },
+  {
+    "Key": "TimelessBody.Name",
+    "ProcessTemplates": false,
+    "enGB": "Timeless Body",
+    "zhCN": "不朽之躯"
+  },
+  {
+    "Key": "TimelessBody.Desc",
+    "enGB": "You cannot be slowed or staggered.",
+    "zhCN": "你免疫缓慢和恍惚状态。"
+  },
+  {
+    "Key": "TimelessAwareness.Name",
+    "ProcessTemplates": false,
+    "enGB": "Timeless Awareness",
+    "zhCN": "超时感知"
+  },
+  {
+    "Key": "TimelessAwareness.Desc",
+    "enGB": "You can make 2 additional attacks of opportunity per round.",
+    "zhCN": "你每轮可以额外进行2次借机攻击。"
+  },
+  {
+    "Key": "IslandInTime.Name",
+    "ProcessTemplates": false,
+    "enGB": "Island in Time",
+    "zhCN": "时间孤岛"
+  },
+  {
+    "Key": "IslandInTime.Desc",
+    "enGB": "When making attacks of opportunity you can make a full attack instead of a single attack.",
+    "zhCN": "你进行借机攻击时，可以发动整轮攻击来代替单次攻击。"
+  },
+  {
+    "Key": "StoneshellStance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Stoneshell Stance",
+    "zhCN": "岩壳式"
+  },
+  {
+    "Key": "StoneshellStance.Desc",
+    "enGB": "Discipline: Stone Dragon\nRequired Initiator Level: Warblade 3, Swordsage 3\nRequired Maneuvers: 1 Stone Dragon\nWhile you are in this stance, you gain a +2 enhancement bonus to your existing natural armor bonus and a further +2 bonus to AC against attacks of opportunity.",
+    "zhCN": "流派：石龙\n需求武术家等级：军道之剑 3，贤者之剑 3\n需求武技：1种石龙流武技\n维持此战姿时，你现有的天生防御加值获得+2增强加值，且对抗借机攻击时，防御等级额外获得+2加值。"
+  },
+  {
+    "Key": "BuzzingStrike.Name",
+    "ProcessTemplates": false,
+    "enGB": "Buzzing Strike",
+    "zhCN": "嗡鸣击"
+  },
+  {
+    "Key": "BuzzingStrike.Desc",
+    "enGB": "Discipline: Diamond Mind\nManeuver Type: Strike\nRequired Initiator Level: Warblade 1, Swordsage 1\nMake a melee attack. On a hit your target must make a Will save (DC 11 + your WIS modifier) or suffer 20% additional Arcane Spell failure for 6 rounds.",
+    "zhCN": "流派：钢魂\n武技类别：击技\n需求武术家等级：军道之剑 1，贤者之剑 1\n发动一次近战攻击。命中后，目标须通过意志豁免（DC＝11＋你的感知调整值），否则奥术施法失败率额外提高20%，持续6轮。"
+  },
+  {
+    "Key": "DiamondShimmerStance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Diamond Shimmer Stance",
+    "zhCN": "钢魂微光式"
+  },
+  {
+    "Key": "DiamondShimmerStance.Desc",
+    "enGB": "Discipline: Diamond Mind\nRequired Initiator Level: Warblade 13, Swordsage 13\nRequired Maneuvers: 2 Diamond Mind\nWhile you maintain this stance, you gain 21 spell resistance.",
+    "zhCN": "流派：钢魂\n需求武术家等级：军道之剑 13，贤者之剑 13\n需求武技：2种钢魂流武技\n维持此战姿时，你获得21点法术抗力。"
+  },
+  {
+    "Key": "DiamondLockStance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Diamond Lock Stance",
+    "zhCN": "钢魂封锁式"
+  },
+  {
+    "Key": "DiamondLockStance.Desc",
+    "enGB": "Discipline: Diamond Mind\nRequired Initiator Level: Warblade 17, Swordsage 17\nRequired Maneuvers: 4 Diamond Mind\nWhile you maintain this stance, you cannot be directly targeted by spells.",
+    "zhCN": "流派：钢魂\n需求武术家等级：军道之剑 17，贤者之剑 17\n需求武技：4种钢魂流武技\n维持此战姿时，法术无法直接指定你为目标。"
+  },
+  {
+    "Key": "ElementalShell.Name",
+    "ProcessTemplates": false,
+    "enGB": "Elemental Shell",
+    "zhCN": "元素外壳"
+  },
+  {
+    "Key": "ElementalShell.Desc",
+    "enGB": "Discipline: Diamond Mind\nRequired Initiator Level: Warblade 1, Swordsage 1\nWhile you maintain this stance, you gain 5 energy resistance.",
+    "zhCN": "流派：钢魂\n需求武术家等级：军道之剑 1，贤者之剑 1\n维持此战姿时，你获得5点能量抗力。"
+  },
+  {
+    "Key": "PainEcho.Name",
+    "ProcessTemplates": false,
+    "enGB": "Pain Echo",
+    "zhCN": "痛苦回响"
+  },
+  {
+    "Key": "PainEcho.Desc",
+    "enGB": "Discipline: Riven Hourglass\nManeuver Type: Counter\nRequired Initiator Level: Swordsage 1\nRequired Maneuvers: 1 Riven Hourglass\nWhile this counter is active, once per round upon being hit, you can create a mirror image of yourself. The mirror image lasts for 2 rounds.",
+    "zhCN": "流派：裂时\n武技类别：应对技\n需求武术家等级：贤者之剑 1\n需求武技：1种裂时流武技\n此应对技生效期间，每轮一次，你被命中时可以创造一个自身的镜像，持续2轮。"
+  },
+  {
+    "Key": "PainEcho.BuffDesc",
+    "enGB": "Mirror Image created through Pain Echo.",
+    "zhCN": "痛苦回响创造了一个镜像。"
+  },
+  {
+    "Key": "DiamondFocus.Name",
+    "ProcessTemplates": false,
+    "enGB": "Diamond Focus",
+    "zhCN": "钢魂凝神"
+  },
+  {
+    "Key": "DiamondFocus.Desc",
+    "enGB": "Discipline: Diamond Mind\nManeuver Type: Boost\nRequired Initiator Level: Warblade 1, Swordsage 1\nWhen you activate this boost, you gain +1 to attacks for 1 turn.",
+    "zhCN": "流派：钢魂\n武技类别：强化技\n需求武术家等级：军道之剑 1，贤者之剑 1\n发动此强化技时，你的攻击检定获得+1加值，持续1回合。"
   }
 ]

@@ -8,7 +8,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using QuickLocalization.Core;
 using UnityModManagerNet;
 
@@ -198,9 +197,12 @@ namespace QuickLocalization
             return ordered;
         }
 
-        public async Task<(string Content, string BaseUrl)> DownloadFileWithFallbackAsync(
-            string relativePath,
-            CancellationToken cancellationToken = default)
+        public Task<(string Content, string BaseUrl)> DownloadFileWithFallbackAsync(
+            string relativePath, CancellationToken cancellationToken = default)
+            => DownloadAsync(relativePath, PackSync.Decode, cancellationToken);
+
+        private async Task<(T Content, string BaseUrl)> DownloadAsync<T>(
+            string relativePath, Func<byte[], T> validate, CancellationToken cancellationToken)
         {
             Exception lastException = null;
             var urls = GetOrderedBaseUrls();
@@ -213,7 +215,8 @@ namespace QuickLocalization
                 {
                     using var response = await _httpClient.GetAsync(fullUrl, cancellationToken).ConfigureAwait(false);
                     response.EnsureSuccessStatusCode();
-                    string content = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    var bytes = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+                    var content = validate(bytes);
                     _preferredBaseUrl = baseUrl;
                     return (content, baseUrl);
                 }
@@ -272,15 +275,9 @@ namespace QuickLocalization
                     ? "info.json"
                     : _config.RelativePaths.Info;
 
-                var (infoContent, usedBaseUrl) = await DownloadFileWithFallbackAsync(infoRelPath, cancellationToken)
-                    .ConfigureAwait(false);
-                gitHubInfo = JsonConvert.DeserializeObject<GitHubInfo>(infoContent);
-                if (gitHubInfo == null)
-                {
-                    throw new InvalidDataException("info.json 反序列化结果为 null");
-                }
-                gitHubInfo.LocalizationList ??= new List<GitHubInfoItem>();
-                gitHubInfo.TTTLocalizationList ??= new List<GitHubInfoItem>();
+                var (info, usedBaseUrl) = await DownloadAsync(infoRelPath,
+                    bytes => PackSync.ParseManifest(PackSync.Decode(bytes)), cancellationToken).ConfigureAwait(false);
+                gitHubInfo = info;
                 remoteAvailable = true;
                 activeBaseUrl = usedBaseUrl;
                 _lastRemoteInfo = gitHubInfo;
@@ -389,10 +386,6 @@ namespace QuickLocalization
                 if (string.IsNullOrEmpty(dirName)) continue;
 
                 var jsonFiles = Directory.GetFiles(dirPath, "*.json", SearchOption.TopDirectoryOnly);
-                if (jsonFiles.Length == 0)
-                {
-                    jsonFiles = Directory.GetFiles(dirPath, "*.json", SearchOption.AllDirectories);
-                }
 
                 if (jsonFiles.Length == 0) continue;
 
@@ -507,6 +500,7 @@ namespace QuickLocalization
                     ModIds = remoteItem.modIds ?? new List<string>(),
                     ChangedFiles = changedFiles
                 };
+                merged[key].CheckLocalChanges(syncRecord);
             }
         }
 
@@ -527,87 +521,39 @@ namespace QuickLocalization
 
             try
             {
-                var allRemoteFiles = directoryItem.RemoteFiles ?? new List<string>();
-                if (allRemoteFiles.Count == 0)
-                {
-                    progressCallback?.Invoke(0, 0);
-                    return true;
-                }
-
-                var targetDirectory = Path.Combine(targetBasePath, directoryItem.Name);
-                Directory.CreateDirectory(targetDirectory);
-
-                List<string> filesToDownload;
-                if (forceOverwrite ||
-                    directoryItem.Status == DirectoryStatus.NotDownloaded ||
-                    directoryItem.ChangedFiles == null ||
-                    directoryItem.ChangedFiles.Count == 0)
-                {
-                    filesToDownload = allRemoteFiles.ToList();
-                }
-                else
-                {
-                    filesToDownload = directoryItem.ChangedFiles.ToList();
-                }
-
-                int total = filesToDownload.Count;
+                if (directoryItem.HasLocalChanges && !forceOverwrite) return false;
+                PackSync.ValidateNames(directoryItem.Name, directoryItem.RemoteFiles, directoryItem.RemoteFileHashes);
+                var filesToDownload = forceOverwrite || directoryItem.Status == DirectoryStatus.NotDownloaded
+                    ? directoryItem.RemoteFiles : directoryItem.ChangedFiles;
+                var downloads = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+                var updatedHashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 string remoteBase = GetCorrectBasePath(directoryItem.Type);
-                var updatedHashes = new Dictionary<string, string>(directoryItem.LocalFileHashes ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
+                foreach (string file in directoryItem.RemoteFiles)
+                {
+                    if (directoryItem.LocalFileHashes.TryGetValue(file, out var localHash))
+                        updatedHashes[file] = localHash;
+                }
 
-                for (int i = 0; i < total; i++)
+                foreach (string file in filesToDownload)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-                    string fileName = filesToDownload[i];
-                    progressCallback?.Invoke(i + 1, total);
-
-                    string relativePath = $"{remoteBase}/{directoryItem.Name}/{fileName}";
-                    var (content, _) = await DownloadFileWithFallbackAsync(relativePath, cancellationToken).ConfigureAwait(false);
-
-                    // 校验 JSON 有效性，防止 CDN 返回 HTML 报错页破坏本地词库
-                    try
+                    progressCallback?.Invoke(downloads.Count + 1, filesToDownload.Count);
+                    string path = $"{remoteBase}/{directoryItem.Name}/{file}";
+                    directoryItem.RemoteFileHashes.TryGetValue(file, out var expected);
+                    var (content, _) = await DownloadAsync(path, bytes =>
                     {
-                        JsonConvert.DeserializeObject<JToken>(content);
-                    }
-                    catch (Exception jsonEx)
-                    {
-                        throw new InvalidDataException($"文件 {fileName} 不是有效的 JSON: {jsonEx.Message}", jsonEx);
-                    }
-
-                    string targetFilePath = Path.Combine(targetDirectory, fileName);
-                    WriteAllTextAtomic(targetFilePath, content);
-                    string fileHash = UrlBuilder.ComputeFileSha256Hex(targetFilePath);
-                    updatedHashes[fileName] = fileHash;
-
-                    var fi = new FileInfo(targetFilePath);
-                    string cacheKey = $"{directoryItem.Type}|{directoryItem.Name}/{fileName}";
-                    lock (_syncStateLock)
-                    {
-                        _syncState.FileHashCache ??= new Dictionary<string, FileHashCacheEntry>(StringComparer.OrdinalIgnoreCase);
-                        _syncState.FileHashCache[cacheKey] = new FileHashCacheEntry
-                        {
-                            Length = fi.Length,
-                            LastWriteTimeUtcTicks = fi.LastWriteTimeUtc.Ticks,
-                            Sha256 = fileHash
-                        };
-                    }
-                    Logger?.Log($"同步成功: {directoryItem.Name}/{fileName}");
+                        updatedHashes[file] = PackSync.ValidateContent(bytes, directoryItem.Type, expected);
+                        return bytes;
+                    }, cancellationToken).ConfigureAwait(false);
+                    downloads.Add(file, content);
                 }
 
-                // 清理远程已删除的旧 JSON（仅在下载全量通过后执行）
-                var remoteSet = new HashSet<string>(allRemoteFiles, StringComparer.OrdinalIgnoreCase);
-                foreach (var existingFile in Directory.GetFiles(targetDirectory, "*.json", SearchOption.TopDirectoryOnly))
-                {
-                    string existingName = Path.GetFileName(existingFile);
-                    if (!remoteSet.Contains(existingName))
-                    {
-                        File.Delete(existingFile);
-                        updatedHashes.Remove(existingName);
-                        Logger?.Log($"清理远程已移除的旧文件: {directoryItem.Name}/{existingName}");
-                    }
-                }
-
+                cancellationToken.ThrowIfCancellationRequested();
+                PackSync.Commit(targetBasePath, directoryItem, downloads);
                 lock (_syncStateLock)
                 {
+                    foreach (string file in downloads.Keys.Concat(directoryItem.ObsoleteFiles))
+                        _syncState.FileHashCache.Remove($"{directoryItem.Type}|{directoryItem.Name}/{file}");
                     _syncState.Directories[directoryItem.Key.ToStorageKey()] = new DirectorySyncRecord
                     {
                         RemoteLastUpdateUtc = directoryItem.RemoteLastModifiedUtc,
@@ -683,10 +629,14 @@ namespace QuickLocalization
                     ? "QuickLocalization/Repository.json"
                     : _config.RelativePaths.Repository;
 
-                var (json, _) = await DownloadFileWithFallbackAsync(repoPath, cancellationToken).ConfigureAwait(false);
-                var repo = JsonConvert.DeserializeObject<RemoteRepositoryInfo>(json);
-                var release = repo?.Releases?.FirstOrDefault(r =>
-                    string.Equals(r.Id, "QuickLocalization", StringComparison.OrdinalIgnoreCase));
+                var (release, _) = await DownloadAsync(repoPath, bytes =>
+                {
+                    var repo = JsonConvert.DeserializeObject<RemoteRepositoryInfo>(PackSync.Decode(bytes));
+                    return repo?.Releases?.FirstOrDefault(r =>
+                        string.Equals(r?.Id, "QuickLocalization", StringComparison.OrdinalIgnoreCase)
+                        && !string.IsNullOrWhiteSpace(r.Version))
+                        ?? throw new InvalidDataException("无效的本体版本信息");
+                }, cancellationToken).ConfigureAwait(false);
 
                 if (release != null && !string.IsNullOrWhiteSpace(release.Version))
                 {

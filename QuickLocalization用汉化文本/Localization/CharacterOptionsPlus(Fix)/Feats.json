@@ -119,7 +119,7 @@
   {
     "Key": "DFT.Erastil.Description",
     "enGB": "As a standard action, you can fire a distracting shot from your longbow or shortbow. If you hit the target, one ally adjacent to the creature gains a +2 bonus to AC against the target for 1 round.\nAdvanced Prerequisites: Dex 17, Point-Blank Shot, Precise Shot, BAB +10\nAdvanced Effect: The AC bonus increases to +4 and all allies within 30 feet of the creature gain a +2 AC bonus against the target.",
-    "zhCN": "使用标准动作，你可以用长弓或短弓发射分心设计。如果击中目标，一个临接目标的你的盟友在1轮内获得对抗这个目标的+2AC加值。\n进阶前提：敏捷 17，贴身射击，精确射击，BAB+10\n进阶效果：AC加值变为+4，所有30尺内友军对抗目标时AC获得+2加值。",
+    "zhCN": "使用标准动作，你可以用长弓或短弓发射分心射击。如果击中目标，一个临接目标的你的盟友在1轮内获得对抗这个目标的+2AC加值。\n进阶前提：敏捷 17，贴身射击，精确射击，BAB+10\n进阶效果：AC加值变为+4，所有30尺内友军对抗目标时AC获得+2加值。",
     "ruRu": "Стандартным действием, вы можете совершить отвлекающий вытсрел из своего длинного или короткого лука. Если вы попадаете по цели, один из находящихся поблизости от неё союзников получает бонус +2 к Защите от атак этого существа на 1 раунд. \nТребования для продвинутого преимущества: Ловкость 17, Стрельба вблизи, Базовый модификатор атаки +10 \nПродвинутое преимущество: бонус к Защите для выбранного союзника увеличивается до +4, а все остальные союзники в пределах 30 футов от цели также получают бонус +2 к Защите от её атак."
   },
   {
@@ -139,21 +139,21 @@
     "Key": "DFT.Erastil.Focused.Description",
     "ProcessTemplates": false,
     "enGB": "As a standard action, you can fire a distracting shot from your longbow or shortbow. If you hit the target, one ally adjacent to the creature gains a +2 bonus to AC against the target for one round.",
-    "zhCN": "使用标准动作，你可以用长弓或短弓发射分心设计。如果击中目标，一个临接目标的你的盟友在1轮内获得对抗这个目标的+2AC加值。",
+    "zhCN": "使用标准动作，你可以用长弓或短弓发射分心射击。如果击中目标，一个临接目标的你的盟友在1轮内获得对抗这个目标的+2AC加值。",
     "ruRu": "Стандартным действием, вы можете совершить отвлекающий вытсрел из своего длинного или короткого лука. Если вы попадаете по цели,из находящихся поблизости от неё союзников получает бонус +2 к Защите от атак этого существа на 1 раунд один ."
   },
   {
     "Key": "DFT.Erastil.Focused.Advanced.Name",
     "ProcessTemplates": false,
     "enGB": "Erastil's Hyperfocus",
-    "zhCN": "Erastil's Hyperfocus",
+    "zhCN": "艾若斯提的极致专注",
     "ruRu": "Гиперфокус Эрастила"
   },
   {
     "Key": "DFT.Erastil.Focused.Advanced.Description",
     "ProcessTemplates": false,
     "enGB": "As a standard action, you can fire a distracting shot from your longbow or shortbow. If you hit the target, for 1 round one ally adjacent to the creature gains a +4 bonus to AC against the target and all allies within 30 feet of the creature gain a +2 AC bonus against the target.",
-    "zhCN": "使用标准动作，你可以用长弓或短弓发射分心设计。如果击中目标，一个临接目标的你的盟友在1轮内获得对抗这个目标的+4AC加值，所有30尺内友军对抗目标时AC获得+2加值。",
+    "zhCN": "使用标准动作，你可以用长弓或短弓发射分心射击。如果击中目标，一个临接目标的你的盟友在1轮内获得对抗这个目标的+4AC加值，所有30尺内友军对抗目标时AC获得+2加值。",
     "ruRu": "Стандартным действием, вы можете совершить отвлекающий вытсрел из своего длинного или короткого лука. Если вы попадаете по цели, на 1 раунд один из находящихся поблизости от неё союзников получает бонус +4 к Защите от атак этого существа, а все остальные союзники в пределах 30 футов от цели также получают бонус +2 к Защите от его атак."
   },
 
@@ -356,7 +356,7 @@
   {
     "Key": "DFT.Urgathoa.Ability.Description",
     "enGB": "A number of times per day equal to your Wisdom bonus, you can feast upon the life essence of a creature that you hit with a scythe. Activating this ability is a swift action. When you do so, you gain a number of temporary hit points equal to the damage you dealt with the scythe attack. These temporary hit points last for 1 minute and don’t stack.",
-    "zhCN": "A number of times per day equal to your Wisdom bonus, you can feast upon the life essence of a creature that you hit with a scythe. Activating this ability is a swift action. When you do so, you gain a number of temporary hit points equal to the damage you dealt with the scythe attack. These temporary hit points last for 1 minute and don’t stack.",
+    "zhCN": "每当你用巨镰命中生物时，可以用迅捷动作吞噬它的生命精华，获得等同于此次巨镰攻击所造成伤害的临时生命值。这些临时生命值持续1分钟，不能叠加。每日使用次数等于你的感知加值。",
     "ruRu": "Вы можете выпить жизненные силы существа, по которому вы успешно совершили атаку косой. Количество раз в день, которое можно совершить это, равно вашему модификатору Мудрости. Активация этой способности требует быстрого действия. Использование этой способности даёт вам временные очки здоровья в количестве равном нанесённому косой урону. Эти временные очки здоровья остаются в силе в течение 1 минуты и не суммируются."
   },
 

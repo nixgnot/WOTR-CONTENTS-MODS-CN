@@ -302,11 +302,11 @@
       "Key": "79983ed121d1457e910df30a284e6c1b",
       "SimpleName": "PrismBladeFT",
       "ProcessTemplates": false,
-      "enGB": "很少有人见过这样的重剑。刀刃由五彩斑斓的彩色光芒构成，各种颜色争相辉映。",
+      "enGB": "Few beings have seen the like of this bastardsword. The blade is made of colored light, continuously shimmering and changing chaotically,  hues spilling and racing after each other.",
       "ruRU": null,
       "deDE": null,
       "frFR": null,
-      "zhCN": "�������˼�������ؽ������������ʮɫ�Ĺ�â��ɣ�������˸��ɫ�ʰ�쵣������ӳ��",
+      "zhCN": "很少有人见过这样的重剑。剑刃由五彩斑斓的光芒构成，流光变幻不定，各色光华交相追逐。",
       "esES": null
     },
     {
@@ -405,6 +405,125 @@
       "frFR": null,
       "zhCN": "正在翻页",
       "esES": null
+    },
+    {
+      "Key": "327ce722f805485e84384bd58eb6dce3",
+      "SimpleName": "AnathemasBiteItemBuff",
+      "ProcessTemplates": false,
+      "enGB": "Faith Severed",
+      "zhCN": "信仰断绝"
+    },
+    {
+      "Key": "e79a78abcff341e2b94c022d228209e7",
+      "SimpleName": "AnathemasBiteItemBuffDesc",
+      "ProcessTemplates": false,
+      "enGB": "Spell failure chance increased by 50%.",
+      "zhCN": "施法失败率提高50%。"
+    },
+    {
+      "Key": "cfe8f4bb264b413ea1c142779d553b6e",
+      "SimpleName": "AnathemasBiteItemDescText",
+      "ProcessTemplates": false,
+      "enGB": "This profane blade corrupts the connection between a deity and their follower. Has a chance on hit to apply a debuff that may cause a non-arcane spellcasters spells to fail.",
+      "zhCN": "这把渎神之刃能侵蚀神祇与信徒之间的联系。命中时有几率使目标受到减益效果，导致其施放的非奥术法术可能失败。"
+    },
+    {
+      "Key": "c3decd7fed7c4b639c4ed7d146ec90b7",
+      "SimpleName": "AnathemasBiteItemDispName",
+      "ProcessTemplates": false,
+      "enGB": "The Anathemas Bite",
+      "zhCN": "渎神之噬"
+    },
+    {
+      "Key": "4f9632f953f74723b93ee640f75605de",
+      "SimpleName": "AnathemasBiteItemEnch",
+      "ProcessTemplates": false,
+      "enGB": "Severed Faith",
+      "zhCN": "斩断信仰"
+    },
+    {
+      "Key": "e42302203b674d07be681ff7d3d20e34",
+      "SimpleName": "AnathemasBiteItemEnchDesc",
+      "ProcessTemplates": false,
+      "enGB": "On hit causes target to make a save or have their spell failure cahnce increase by 50%.",
+      "zhCN": "命中时，目标必须进行一次豁免检定，失败则施法失败率提高50%。"
+    },
+    {
+      "Key": "dfde7011fb8e44c7a6bb30c9b3a523a1",
+      "SimpleName": "ArmyScytheItemDescText",
+      "ProcessTemplates": false,
+      "enGB": "This powerful keen light crossbow +2 is capable of firing bolts at astonishing speeds.",
+      "zhCN": "这把强大的+2锐锋轻弩能以惊人的速度射出弩矢。"
+    },
+    {
+      "Key": "ac5fd1e4a6ad4ec893506d2cdd0b91ff",
+      "SimpleName": "ArmyScytheItemDispName",
+      "ProcessTemplates": false,
+      "enGB": "Army Scythe",
+      "zhCN": "破军之镰"
+    },
+    {
+      "Key": "94f8e9e37c8e44a4b36bc7f0220c0cc1",
+      "SimpleName": "ArmyScytheItemEnch",
+      "ProcessTemplates": false,
+      "enGB": "Storm of Bolts",
+      "zhCN": "箭如雨下"
+    },
+    {
+      "Key": "89491c39a6234f779a3fff847b34be38",
+      "SimpleName": "ArmyScytheItemEnchDesc",
+      "ProcessTemplates": false,
+      "enGB": "This crossbow makes the users hands fly in the process of reloading it, allowing them to fire again.",
+      "zhCN": "使用者装填这把轻弩时双手快如闪电，得以再次射击。"
+    },
+    {
+      "Key": "edb8b7dacc44468d9d68cff6cf941e10",
+      "SimpleName": "MagesMigraineItemBuff",
+      "ProcessTemplates": false,
+      "enGB": "Migrained Mage",
+      "zhCN": "法师偏头痛"
+    },
+    {
+      "Key": "b32d25cb271a4fe59ebf712d4448fc89",
+      "SimpleName": "MagesMigraineItemDescText",
+      "ProcessTemplates": false,
+      "enGB": "Created by a mage who was alot stronger than he was skilled in magecraft, to win a duel against his formal rival.",
+      "zhCN": "一位力气远胜法术造诣的法师打造了这件武器，只为在决斗中击败宿敌。"
+    },
+    {
+      "Key": "facd56f578be4b5a92ddbda937b6b6b3",
+      "SimpleName": "MagesMigraineItemDispName",
+      "ProcessTemplates": false,
+      "enGB": "The Mages Migraine",
+      "zhCN": "法师的噩梦"
+    },
+    {
+      "Key": "7f05951faddc4f35bcdda905d19301b9",
+      "SimpleName": "MagesMigraineItemEnch",
+      "ProcessTemplates": false,
+      "enGB": "Shattered Focus",
+      "zhCN": "专注瓦解"
+    },
+    {
+      "Key": "b5b224e4f8c2426888bb14f255f23c46",
+      "SimpleName": "MagesMigraineItemEnchDesc",
+      "ProcessTemplates": false,
+      "enGB": "On hit causes target to make a fort saving throw, on failure Spell failure chance increased by 50%.",
+      "zhCN": "命中时，目标必须进行一次强韧豁免检定，失败则施法失败率提高50%。"
+    },
+    {
+      "Key": "9d703d41a682411ab658545e1963f2a5",
+      "SimpleName": "MissleStormSpellDescText",
+      "ProcessTemplates": false,
+      "enGB": "Ten missiles of magical energy darts forth from your fingertips and strike their targets, dealing {g|Encyclopedia:Dice}1d4{/g}+1 points of force {g|Encyclopedia:Damage}damage{/g} to all enemies withing range.[LONGSTART]\r\n            The missiles strike unerringly, even if the target is in melee combat, so long as it has less than total cover or total { g | Encyclopedia:Concealment}\r\n            concealment{/ g}. Specific parts of a creature can't be singled out. Objects are not damaged by the {g|Encyclopedia:Spell}spell{/g}. \r\nDesigned by a famed kobold arcmage who improved on the base design of the basic Magic Missle spell but massively upping the channeled energy of the spell[LONGEND]\r\n            For every two { g | Encyclopedia:Caster_Level} caster levels{/ g}\r\n            beyond 1st, you gain an additional missile – two at 3rd level, three at 5th, four at 7th, and the maximum of five missiles at 9th level or higher.",
+      "zhCN": "十枚魔法飞弹从你的指尖射出，击中目标，对范围内的所有敌人造成{g|Encyclopedia:Dice}1d4{/g}+1点力场{g|Encyclopedia:Damage}伤害{/g}。[LONGSTART]\r\n只要目标没有全掩蔽或全{g|Encyclopedia:Concealment}隐蔽{/g}，飞弹就必然命中，即使目标正处于近战之中。你无法指定生物的某个部位为目标。物品不会受到此{g|Encyclopedia:Spell}法术{/g}的伤害。\r\n一位著名的狗头人大法师以基础法术魔法飞弹为蓝本，大幅提升了引导的能量，创造了这个法术。[LONGEND]\r\n从1级起，{g|Encyclopedia:Caster_Level}施法者等级{/g}每提高2级，便能额外射出一枚飞弹。3级时为两枚，5级时为三枚，7级时为四枚，9级及以上达到最多五枚。"
+    },
+    {
+      "Key": "c3f73c5568bb4e9c9a9a89c74deccc2e",
+      "SimpleName": "MissleStormSpellDispName",
+      "ProcessTemplates": false,
+      "enGB": "Missle Storm",
+      "zhCN": "飞弹风暴"
     }
   ]
 }

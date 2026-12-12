@@ -6,15 +6,19 @@
 保留 desc/target/files/lastUpdate 字段，严格向后兼容旧版 QuickLocalization。
 """
 
+import argparse
 import hashlib
 import json
-import os
 import re
 import subprocess
 import sys
+import zipfile
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+
+PACK_ROOT = Path("QuickLocalization用汉化文本")
+PACK_KINDS = ("Localization", "TTTLocalization")
 
 # 仓库目录名与实际 UMM/Owlcat ModId 存在历史命名差异时的兜底映射
 TARGET_TO_MOD_IDS = {
@@ -38,12 +42,32 @@ TARGET_TO_MOD_IDS = {
 }
 
 
+@lru_cache(maxsize=1)
+def lf_paths():
+    """只还原 Git 检出时展开的换行。仓库中也有原本就是 CRLF 的译文。"""
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "--eol", "-z", "--", str(PACK_ROOT)],
+            capture_output=True,
+        )
+    except FileNotFoundError:
+        return set()
+    if result.returncode:
+        return set()
+    return {
+        Path(row.split("\t", 1)[1])
+        for row in result.stdout.decode("utf-8").split("\0")
+        if row.startswith("i/lf ")
+    }
+
+
+def archive_bytes(path: Path) -> bytes:
+    data = path.read_bytes()
+    return data.replace(b"\r\n", b"\n") if path in lf_paths() else data
+
+
 def compute_sha256(file_path: Path) -> str:
-    h = hashlib.sha256()
-    with file_path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return hashlib.sha256(archive_bytes(file_path)).hexdigest()
 
 
 def to_utc_iso(dt: datetime) -> str:
@@ -54,29 +78,28 @@ def to_utc_iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def get_git_last_commit_time(file_path: str) -> str:
-    """获取指定路径的最后提交时间，统一返回标准 UTC ISO-8601 (yyyy-MM-ddTHH:mm:ssZ)"""
+def last_update_time(directory: Path, hashes: dict, existing: dict) -> str:
+    """保留未变译文的时间，已提交时取 Git 时间，本地修改或无 Git 时取文件时间。"""
+    previous = existing.get("fileHashes") or {}
+    timestamp = existing.get("lastUpdate") or ""
+    if hashes == previous and timestamp.endswith("Z"):
+        return timestamp
     try:
-        cmd = ["git", "log", "-1", "--format=%aI", "--", file_path]
-        result = subprocess.run(cmd, capture_output=True, text=True, cwd=os.getcwd())
+        path = directory.as_posix()
+        status = subprocess.run(["git", "status", "--porcelain", "--", path], capture_output=True, check=True)
+        if not status.stdout:
+            cmd = ["git", "log", "-1", "--format=%at", "--", path]
+            seconds = subprocess.run(cmd, capture_output=True, check=True).stdout.strip()
+            if seconds:
+                return to_utc_iso(datetime.fromtimestamp(int(seconds), timezone.utc))
+    except (OSError, subprocess.CalledProcessError):
+        pass
 
-        if result.returncode == 0 and result.stdout.strip():
-            git_time = result.stdout.strip()
-        else:
-            cmd = ["git", "log", "-1", "--format=%aI"]
-            result = subprocess.run(cmd, capture_output=True, text=True, cwd=os.getcwd())
-            if result.returncode == 0 and result.stdout.strip():
-                git_time = result.stdout.strip()
-            else:
-                return to_utc_iso(datetime.now(timezone.utc))
-
-        if git_time.endswith("Z"):
-            git_time = git_time[:-1] + "+00:00"
-        dt = datetime.fromisoformat(git_time)
-        return to_utc_iso(dt)
-    except Exception as e:
-        print(f"获取 {file_path} 提交时间失败: {e}")
-        return to_utc_iso(datetime.now(timezone.utc))
+    changed = [directory / name for name, digest in hashes.items() if previous.get(name) != digest]
+    if not changed or previous.keys() - hashes.keys():
+        changed.append(directory)
+    mtime = max(p.stat().st_mtime for p in changed)
+    return to_utc_iso(datetime.fromtimestamp(mtime, timezone.utc))
 
 
 def extract_mod_ids(dir_path: Path, dir_name: str, kind: str, json_files: list) -> list:
@@ -166,9 +189,8 @@ def scan_directory(base_path: str, target_list: list) -> list:
     kind = full_path.name
     print(f"\n扫描目录: {full_path}")
 
-    if not full_path.exists():
-        print(f"目录不存在: {full_path}")
-        return []
+    if not full_path.is_dir():
+        raise FileNotFoundError(f"目录不存在: {full_path}")
 
     existing_by_target = {item["target"]: item for item in target_list if isinstance(item, dict) and "target" in item}
     updated_list = []
@@ -186,10 +208,8 @@ def scan_directory(base_path: str, target_list: list) -> list:
 
         file_hashes = {fname: compute_sha256(dir_path / fname) for fname in json_files}
         mod_ids = extract_mod_ids(dir_path, dir_name, kind, json_files)
-        relative_dir_path = str(dir_path).replace("\\", "/")
-        last_update = get_git_last_commit_time(relative_dir_path)
-
         existing_item = existing_by_target.get(dir_name)
+        last_update = last_update_time(dir_path, file_hashes, existing_item or {})
         if existing_item:
             desc = existing_item.get("desc") or ""
             if not desc or desc == dir_name:
@@ -227,8 +247,9 @@ def main():
     else:
         info = {"LocalizationList": [], "TTTLocalizationList": []}
 
-    info["LocalizationList"] = scan_directory("QuickLocalization用汉化文本/Localization", info.get("LocalizationList", []))
-    info["TTTLocalizationList"] = scan_directory("QuickLocalization用汉化文本/TTTLocalization", info.get("TTTLocalizationList", []))
+    for kind in PACK_KINDS:
+        section = kind + "List"
+        info[section] = scan_directory(PACK_ROOT / kind, info.get(section, []))
 
     with open(info_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, ensure_ascii=False, indent=2)
@@ -247,23 +268,66 @@ def self_test():
         desc = readme_desc(target, kind)
         assert desc and desc != target, f"{target} 未从 README 解析出简介"
 
-    info_path = Path("info.json")
-    if info_path.exists():
-        info = json.loads(info_path.read_text(encoding="utf-8"))
-        for section in ("LocalizationList", "TTTLocalizationList"):
-            for item in info.get(section, []):
-                assert item.get("target"), f"{section} 存在空 target"
-                assert item.get("lastUpdate", "").endswith("Z"), f"{item['target']} 的 lastUpdate 不是标准 UTC Z 格式"
-                hashes = item.get("fileHashes") or {}
-                assert len(hashes) == len(item.get("files", [])), f"{item['target']} 缺少部分 fileHashes"
-                assert item.get("modIds"), f"{item['target']} 缺少 modIds"
-    print("✅ self-test 通过")
+    info = json.loads(Path("info.json").read_text(encoding="utf-8"))
+    payload = {}
+    for kind in PACK_KINDS:
+        section = kind + "List"
+        root = PACK_ROOT / kind
+        files = {
+            (d.name, f.name): f
+            for d in root.iterdir() if d.is_dir() and not d.is_symlink()
+            for f in d.iterdir() if f.is_file() and not f.is_symlink() and f.suffix.lower() == ".json"
+        }
+        targets = set()
+        for item in info[section]:
+            target = item["target"]
+            if not target or target in targets or not item.get("modIds"):
+                raise ValueError(f"{section} 的 target 重复、为空或缺少 modIds: {target}")
+            targets.add(target)
+            datetime.strptime(item["lastUpdate"], "%Y-%m-%dT%H:%M:%SZ")
+            hashes = item["fileHashes"]
+            if not hashes or sorted(hashes) != sorted(item["files"]):
+                raise ValueError(f"{target} 的文件列表与哈希键不一致")
+            for name, expected in hashes.items():
+                path = files.pop((target, name), None)
+                if path is None:
+                    raise ValueError(f"清单文件不存在或路径无效: {kind}/{target}/{name}")
+                data = archive_bytes(path)
+                if hashlib.sha256(data).hexdigest() != expected:
+                    raise ValueError(f"SHA256 不匹配: {path}")
+                payload[f"QuickLocalization/{kind}/{target}/{name}"] = data
+        if not targets or files:
+            raise ValueError(f"{section} 为空或有文件未列入清单: {list(files)}")
+    print(f"✅ self-test 通过，已核对 {len(payload)} 个文件")
+    return payload
+
+
+def offline_pack(output: Path):
+    """仅包含已校验的译文，固定排序、时间与文件权限以便复现。"""
+    if output.suffix.lower() != ".zip":
+        raise ValueError("离线包路径必须以 .zip 结尾")
+    payload = self_test()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(output, "w") as archive:
+        for name, data in sorted(payload.items()):
+            entry = zipfile.ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED)
+    print(f"离线汉化包: {output}")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--self-test", action="store_true", help="核对清单、文件列表与 SHA256")
+    mode.add_argument("--offline-pack", type=Path, metavar="FILE.zip", help="按现有清单校验并生成纯译文离线包")
+    args = parser.parse_args()
     try:
-        if "--self-test" in sys.argv:
+        if args.self_test:
             self_test()
+        elif args.offline_pack:
+            offline_pack(args.offline_pack)
         else:
             main()
             print("\n✅ 更新完成")

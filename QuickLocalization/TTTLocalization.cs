@@ -91,6 +91,17 @@ public class TTTMultiLocalizationPack
 
         string ITttLocaleEntry<TTTMultiLocaleString>.ZhCn => zhCN;
 
+        internal string Translation(Locale locale) => locale switch
+        {
+            Locale.enGB => enGB,
+            Locale.ruRU => ruRU,
+            Locale.deDE => deDE,
+            Locale.frFR => frFR,
+            Locale.zhCN => zhCN,
+            Locale.esES => esES,
+            _ => null
+        };
+
         public TTTMultiLocaleString CloneEntry() => Clone();
 
         private LocalizedString m_LocalizedString;
@@ -138,16 +149,7 @@ public class TTTMultiLocalizationPack
 
         public LocalizationPack.StringEntry StringEntry(Locale locale = Locale.enGB)
         {
-            string result = locale switch
-            {
-                Locale.enGB => enGB,
-                Locale.ruRU => ruRU,
-                Locale.deDE => deDE,
-                Locale.frFR => frFR,
-                Locale.zhCN => zhCN,
-                Locale.esES => esES,
-                _ => enGB
-            };
+            string result = Translation(locale) ?? enGB;
 
             if (string.IsNullOrEmpty(result))
             {

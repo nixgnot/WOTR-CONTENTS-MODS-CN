@@ -2002,5 +2002,10 @@
     {
       "Key": "MM_Cypherlord_Desc",
       "zhCN": "10级起，秘法领主从卷轴施放的法术施法者等级与豁免DC均获得+1加值，此加值可与其他类似效果叠加。"
-    }
+    },
+  {
+    "Key": "KRX_PrerequisiteSpell",
+    "enGB": "Must know the spell",
+    "zhCN": "必须已知该法术"
+  }
   ]

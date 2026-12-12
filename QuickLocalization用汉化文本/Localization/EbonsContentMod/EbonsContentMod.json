@@ -12,6 +12,7 @@
 
   {
     "Key": "DiscordantVoice.Description",
+    "zhCN": "当你使用吟游表演产生类法术或超自然效果时，你身边30尺内的盟友以武器攻击命中时额外造成1d6点音波伤害。此伤害与该武器造成的其他能量伤害叠加。发射武器会将这项额外伤害赋予弹药。",
     "enGB": "Whenever you are using bardic performance to create a spell-like or supernatural effect, allies within 30 feet of you deal an extra 1d6 points of sonic damage with successful weapon attacks. This damage stacks with other energy damage a weapon might deal. Projectile weapons bestow this extra damage on their ammunition."
   },
 

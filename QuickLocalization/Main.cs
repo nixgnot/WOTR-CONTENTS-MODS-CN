@@ -33,16 +33,24 @@ namespace QuickLocalization
         public static QuickLocalizationSettings Settings;
         public static string ModLocalizationDirectory;
         public static string TTTLocalizationDirectory;
+        public static string CustomLocalizationDirectory;
         public static string AllModDirectory;
         public static ModLogger Logger;
 
         public static List<LocalizationException> Exceptions = new List<LocalizationException>();
         public static List<LocalizationWarning> Warnings = new List<LocalizationWarning>();
 
-        // 仅保存当前语言最终文本（比保留 6 国语言对象节省 ~70% 内存，且支持二次零解析瞬间覆盖）
+        // 只保留当前语言的最终文本和生效来源，切换语言时重新解析。
         public static Dictionary<string, string> LoadedTextsByKey =
             new Dictionary<string, string>(StringComparer.Ordinal);
+        public static Dictionary<string, string> LoadedSourcesByKey =
+            new Dictionary<string, string>(StringComparer.Ordinal);
+        private static Dictionary<string, List<(string English, string Text, string File)>> _conflicts = new();
         private static Locale _cachedTextsLocale;
+        private static LocalizationPack _patchedPack;
+        private static readonly Dictionary<string, LocalizationPack.StringEntry?> Originals =
+            new Dictionary<string, LocalizationPack.StringEntry?>(StringComparer.Ordinal);
+        public static int SkippedBlankCount;
         private static bool _hasCachedTexts = false;
 
         public static int AllTextCount = 0;
@@ -58,6 +66,7 @@ namespace QuickLocalization
         public static volatile bool IsCheckingUpdates = false;
         public static volatile bool IsAuditing = false;
         public static volatile bool IsBatchSyncing = false;
+        public static bool IsSyncBusy => IsCheckingUpdates || IsBatchSyncing;
         public static string LastNoticeMessage = string.Empty;
 
         public static ConcurrentDictionary<DirectoryKey, DownloadProgress> DownloadProgressDict =
@@ -69,6 +78,8 @@ namespace QuickLocalization
         private static MethodInfo _getTextPostfixMethod;
 
         private static CancellationTokenSource _lifetimeCts;
+        private static bool _auditRequested;
+        private static bool _startupCheckPending;
         private static int _waitForInitExecuted = 0;
         private static int _blueprintsInitExecuted = 0;
 
@@ -91,6 +102,7 @@ namespace QuickLocalization
 
                 ModLocalizationDirectory = Path.Combine(modEntry.Path, "Localization");
                 TTTLocalizationDirectory = Path.Combine(modEntry.Path, "TTTLocalization");
+                CustomLocalizationDirectory = Path.Combine(modEntry.Path, "Custom");
                 AllModDirectory = Path.GetFullPath(Path.Combine(modEntry.Path, ".."));
 
                 _lifetimeCts = new CancellationTokenSource();
@@ -113,7 +125,11 @@ namespace QuickLocalization
             }
             catch (Exception e)
             {
-                Logger?.Error($"Failed to load QuickLocalization: {e}");
+                Logger?.Error($"QuickLocalization 初始化失败: {e}");
+                Enabled = false;
+                _harmony?.UnpatchAll(modEntry.Info.Id);
+                Scanner?.Dispose();
+                return false;
             }
 
             return true;
@@ -124,12 +140,22 @@ namespace QuickLocalization
             Enabled = value;
             if (!value)
             {
+                RestoreOriginals();
+                LoadedTextsByKey.Clear();
+                LoadedSourcesByKey.Clear();
+                _conflicts.Clear();
+                _startupCheckPending = false;
+                _hasCachedTexts = false;
+                LastAudit = null;
+                _auditRequested = false;
                 _lifetimeCts?.Cancel();
                 _lifetimeCts?.Dispose();
                 _lifetimeCts = null;
 
                 Scanner?.Dispose();
                 Scanner = null;
+                IsBatchSyncing = IsCheckingUpdates = IsAuditing = false;
+                LastScanResult = null;
                 DownloadProgressDict.Clear();
                 SyncGetTextPatch(false);
                 RuntimeStringTracker.FlushIfDirtyAsync(force: true);
@@ -220,14 +246,84 @@ namespace QuickLocalization
 
         public static void RebuildScanner()
         {
+            if (IsSyncBusy || !Enabled) return;
             Scanner?.Dispose();
             Scanner = new LocalizationScanner(ModEntry, Settings);
+            LastScanResult = null;
+            ScanLocalOnlyAsync();
             LastNoticeMessage = "已应用新镜像/超时配置";
             QuickLocalizationUI.InvalidateCache();
         }
 
+        private static void RestoreOriginals()
+        {
+            var pack = _patchedPack;
+            if (pack != null)
+            {
+                lock (pack.m_Lock)
+                {
+                    foreach (var pair in Originals)
+                    {
+                        if (!pack.m_Strings.TryGetValue(pair.Key, out var now) || now.Offset != 0 ||
+                            !LoadedTextsByKey.TryGetValue(pair.Key, out var ours) || now.Text != ours) continue;
+                        if (pair.Value.HasValue) pack.m_Strings[pair.Key] = pair.Value.Value;
+                        else pack.m_Strings.Remove(pair.Key);
+                    }
+                    Originals.Clear();
+                    _patchedPack = null;
+                }
+            }
+        }
+
+        // 原版词条有时只保存二进制偏移量。连同偏移量保存，并在原 Mod 延迟注入时更新底稿。
+        private static void ApplyTranslation(LocalizationPack pack, string key, string translation)
+        {
+            Originals[key] = pack.m_Strings.TryGetValue(key, out var original) ? original : null;
+            pack.m_Strings[key] = new LocalizationPack.StringEntry { Text = translation };
+        }
+
+        // 不同 Mod 有时复用同一 Key。能识别底稿时优先选对应原文，否则使用最后加载的版本。
+        private static void ResolveConflict(LocalizationPack pack, string key)
+        {
+            if (!_conflicts.TryGetValue(key, out var choices)) return;
+            pack.m_Strings.TryGetValue(key, out var original);
+            var selected = choices[choices.Count - 1];
+            if (!string.IsNullOrWhiteSpace(original.Text))
+            {
+                foreach (var choice in choices)
+                    if (choice.English == original.Text) selected = choice;
+            }
+            if (LoadedSourcesByKey[key] == selected.File) return;
+            LoadedTextsByKey[key] = selected.Text;
+            LoadedSourcesByKey[key] = selected.File;
+            QuickLocalizationUI.InvalidateCache();
+        }
+
+        private static void ReapplyLateWrite(LocalizationPack pack, string key)
+        {
+            if (!Enabled || pack == null || !ReferenceEquals(pack, _patchedPack) ||
+                pack.Locale != _cachedTextsLocale || string.IsNullOrEmpty(key)) return;
+            lock (pack.m_Lock)
+            {
+                if (!ReferenceEquals(pack, _patchedPack)) return;
+                ResolveConflict(pack, key);
+                if (LoadedTextsByKey.TryGetValue(key, out var text)) ApplyTranslation(pack, key, text);
+            }
+        }
+
+        private static void ApplyTranslations(LocalizationPack pack)
+        {
+            lock (pack.m_Lock)
+            {
+                pack.m_Strings ??= new Dictionary<string, LocalizationPack.StringEntry>();
+                _patchedPack = pack;
+                foreach (string key in _conflicts.Keys) ResolveConflict(pack, key);
+                foreach (var pair in LoadedTextsByKey) ApplyTranslation(pack, pair.Key, pair.Value);
+            }
+        }
+
         /// <summary>
-        /// 加载/重注入汉化文本。forceReparseFromDisk=false 且缓存同语种已就绪时，仅执行 1-2ms 的纯内存覆盖，免除启动期重复磁盘 IO 与 LOH GC。
+        /// 缓存同语种已就绪时可以从内存重新注入，手动重载始终读盘。
         /// </summary>
         public static void Reload(bool forceReparseFromDisk = true)
         {
@@ -245,11 +341,8 @@ namespace QuickLocalization
             {
                 if (!forceReparseFromDisk && _hasCachedTexts && _cachedTextsLocale == activeLocale)
                 {
-                    currentPack.m_Strings ??= new Dictionary<string, LocalizationPack.StringEntry>();
-                    foreach (var pair in LoadedTextsByKey)
-                    {
-                        currentPack.m_Strings[pair.Key] = new LocalizationPack.StringEntry { Text = pair.Value };
-                    }
+                    RestoreOriginals();
+                    ApplyTranslations(currentPack);
                     Logger?.Log($"内存快速重注入 {LoadedTextsByKey.Count} 条汉化文本。");
                     QuickLocalizationUI.InvalidateCache();
                     return;
@@ -260,15 +353,51 @@ namespace QuickLocalization
                 SkippedMissingModCount = 0;
                 Exceptions.Clear();
                 Warnings.Clear();
-                LoadedTextsByKey.Clear();
-
-                var combinedPack = new MultiLocalizationPack();
-
-                if (Directory.Exists(ModLocalizationDirectory))
+                SkippedBlankCount = 0;
+                var next = new Dictionary<string, string>(StringComparer.Ordinal);
+                var sources = new Dictionary<string, string>(StringComparer.Ordinal);
+                var english = new Dictionary<string, string>(StringComparer.Ordinal);
+                var conflicts = new Dictionary<string, List<(string English, string Text, string File)>>();
+                void Merge(string file, List<MultiLocaleString> entries, bool custom = false)
                 {
-                    var files = Directory.GetFiles(ModLocalizationDirectory, "*.json", SearchOption.AllDirectories);
-                    Logger.Log("读取本地化目录：" + ModLocalizationDirectory);
-                    foreach (var file in files)
+                    foreach (var entry in entries)
+                    {
+                        string text = entry.Translation(activeLocale);
+                        if (custom) conflicts.Remove(entry.Key);
+                        else if (next.TryGetValue(entry.Key, out var previous) && (text != previous || conflicts.ContainsKey(entry.Key)))
+                        {
+                            Warnings.Add(new LocalizationWarning(file, $"词条 {entry.Key} 与 {sources[entry.Key]} 存在不同译文，可在生效译文页查看来源"));
+                            if (!conflicts.TryGetValue(entry.Key, out var choices))
+                            {
+                                choices = new List<(string, string, string)> { (english[entry.Key], previous, sources[entry.Key]) };
+                                conflicts.Add(entry.Key, choices);
+                            }
+                            choices.Add((entry.enGB, text, file));
+                        }
+                        next[entry.Key] = text;
+                        sources[entry.Key] = file;
+                        english[entry.Key] = entry.enGB;
+                    }
+                }
+
+                IEnumerable<string> JsonFiles(string directory)
+                {
+                    if (!Directory.Exists(directory)) return Array.Empty<string>();
+                    try
+                    {
+                        return Directory.GetFiles(directory, "*.json", SearchOption.AllDirectories)
+                            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase);
+                    }
+                    catch (Exception ex)
+                    {
+                        Exceptions.Add(new LocalizationException($"读取目录失败 {directory}", ex));
+                        return Array.Empty<string>();
+                    }
+                }
+
+                void LoadStandard(string directory)
+                {
+                    foreach (var file in JsonFiles(directory))
                     {
                         AllTextCount++;
                         try
@@ -280,27 +409,28 @@ namespace QuickLocalization
                                 list = SharedJsonSerializer.Deserialize<List<MultiLocaleString>>(jr);
                             }
 
+                            if (list == null) throw new InvalidDataException("缺少词条数组");
+                            SkippedBlankCount += list.RemoveAll(e => e != null && string.IsNullOrWhiteSpace(e.Translation(activeLocale)));
                             var deduped = TttMergeEngine.DeduplicateStandard(list, out var warnList);
                             foreach (var w in warnList)
                             {
                                 Warnings.Add(new LocalizationWarning(file, w));
                             }
-                            combinedPack.AddStrings(deduped);
+                            Merge(file, deduped, directory == CustomLocalizationDirectory);
                             SuccessLoadCount++;
                         }
                         catch (Exception e)
                         {
-                            Logger.Error($"加载本地化文件失败 {file}\n{e}");
+                            Logger?.Error($"加载本地化文件失败 {file}\n{e}");
                             Exceptions.Add(new LocalizationException($"加载本地化文件失败 {file}", e));
                         }
                     }
                 }
 
-                if (Directory.Exists(TTTLocalizationDirectory))
+                LoadStandard(ModLocalizationDirectory);
+                void LoadTtt()
                 {
-                    var tttFiles = Directory.GetFiles(TTTLocalizationDirectory, "*.json", SearchOption.AllDirectories);
-                    Logger.Log("读取TTT本地化目录：" + TTTLocalizationDirectory);
-                    foreach (var file in tttFiles)
+                    foreach (var file in JsonFiles(TTTLocalizationDirectory))
                     {
                         AllTextCount++;
                         try
@@ -311,9 +441,10 @@ namespace QuickLocalization
                             {
                                 pack = SharedJsonSerializer.Deserialize<TTTMultiLocalizationPack>(jr);
                             }
-                            if (pack == null) continue;
-
-                            pack.Strings = TttMergeEngine.DeduplicateTtt(pack.Strings, out var warnList);
+                            if (pack?.Strings == null) throw new InvalidDataException("缺少 LocalizedStrings");
+                            SkippedBlankCount += pack.Strings.RemoveAll(e => e != null && string.IsNullOrWhiteSpace(e.Translation(activeLocale)));
+                            pack.Strings = TttMergeEngine.DeduplicateTtt(pack.Strings, out var warnList,
+                                remapByName: false, translation: e => e.Translation(activeLocale));
                             foreach (var w in warnList)
                             {
                                 Warnings.Add(new LocalizationWarning(file, w));
@@ -321,7 +452,7 @@ namespace QuickLocalization
 
                             if (!string.IsNullOrEmpty(pack.ModPath))
                             {
-                                var targetPath = Path.Combine(AllModDirectory, pack.ModPath);
+                                var targetPath = PackSync.ResolveJsonPath(AllModDirectory, pack.ModPath);
                                 if (!File.Exists(targetPath))
                                 {
                                     SkippedMissingModCount++;
@@ -338,24 +469,36 @@ namespace QuickLocalization
                                 {
                                     rawPack = SharedJsonSerializer.Deserialize<TTTMultiLocalizationPack>(rawJr);
                                 }
-                                pack.Strings = TttMergeEngine.RemapTttKeys(pack.Strings, rawPack?.Strings);
+                                pack.Strings = TttMergeEngine.RemapTttKeys(pack.Strings, rawPack?.Strings, e => e.enGB);
                             }
 
-                            combinedPack.AddStrings(pack.GetMulStringList());
+                            Merge(file, pack.GetMulStringList());
                             SuccessLoadCount++;
                         }
                         catch (Exception e)
                         {
-                            Logger.Error($"加载TTT本地化文件 {file} 失败：{e}");
+                            Logger?.Error($"加载TTT本地化文件 {file} 失败：{e}");
                             Exceptions.Add(new LocalizationException($"加载TTT本地化文件 {file} 失败", e));
                         }
                     }
                 }
 
-                combinedPack.WriteTo(currentPack, LoadedTextsByKey);
+                LoadTtt();
+                LoadStandard(CustomLocalizationDirectory);
+                RestoreOriginals();
+                LoadedTextsByKey = next;
+                LoadedSourcesByKey = sources;
+                _conflicts = conflicts;
                 _cachedTextsLocale = activeLocale;
+                ApplyTranslations(currentPack);
                 _hasCachedTexts = true;
-                Logger.Log($"汉化重载完成: {SuccessLoadCount}/{AllTextCount} 文件成功, 共注入 {LoadedTextsByKey.Count} 条文本。");
+                if (LastAudit != null || IsAuditing) RunModAuditAsync();
+                Logger?.Log($"汉化重载完成: {SuccessLoadCount}/{AllTextCount} 文件成功, 共注入 {LoadedTextsByKey.Count} 条文本。");
+            }
+            catch (Exception e)
+            {
+                Logger?.Error($"读取汉化目录失败: {e}");
+                Exceptions.Add(new LocalizationException("读取汉化目录失败", e));
             }
             finally
             {
@@ -365,263 +508,180 @@ namespace QuickLocalization
             QuickLocalizationUI.InvalidateCache();
         }
 
-        public static async void ScanLocalOnlyAsync()
-        {
-            if (Scanner == null) return;
-            try
-            {
-                var result = await Scanner.ScanLocalOnlyAsync(ModLocalizationDirectory, TTTLocalizationDirectory)
-                    .ConfigureAwait(false);
-                EnqueueMainThread(() =>
-                {
-                    LastScanResult = result;
-                    QuickLocalizationUI.InvalidateCache();
-                });
-            }
-            catch (Exception ex)
-            {
-                Logger?.Error($"本地目录扫描失败: {ex.Message}");
-            }
-        }
+        public static void ScanLocalOnlyAsync() => ScanAsync(false, false);
 
-        public static async void CheckUpdatesAsync(bool allowAutoApplyPacks = false)
+        public static void CheckUpdatesAsync(bool allowAutoApplyPacks = false) => ScanAsync(true, allowAutoApplyPacks);
+
+        private static async void ScanAsync(bool online, bool allowAutoApplyPacks)
         {
-            if (Scanner == null || IsCheckingUpdates) return;
+            var scanner = Scanner;
+            if (!Enabled || scanner == null) return;
+            if (IsSyncBusy)
+            {
+                if (online && allowAutoApplyPacks) _startupCheckPending = true;
+                return;
+            }
             IsCheckingUpdates = true;
-            var token = _lifetimeCts?.Token ?? CancellationToken.None;
-
+            var token = _lifetimeCts.Token;
             try
             {
-                var result = await Scanner.ScanAndCheckUpdatesAsync(
-                    ModLocalizationDirectory,
-                    TTTLocalizationDirectory,
-                    token).ConfigureAwait(false);
+                var result = online
+                    ? await scanner.ScanAndCheckUpdatesAsync(ModLocalizationDirectory, TTTLocalizationDirectory, token).ConfigureAwait(false)
+                    : await scanner.ScanLocalOnlyAsync(ModLocalizationDirectory, TTTLocalizationDirectory).ConfigureAwait(false);
 
                 SelfUpdateInfo selfUpdate = null;
-                if (Settings.CheckSelfUpdateOnStartup && ModEntry != null)
-                {
-                    selfUpdate = await Scanner.CheckSelfUpdateAsync(ModEntry.Info.Version, token)
-                        .ConfigureAwait(false);
-                }
-
-                var outdated = result.RemoteInfoAvailable
-                    ? result.AllDirectories.Where(d => d.Status == DirectoryStatus.HasUpdate).ToList()
-                    : new List<DirectoryItem>();
+                if (online && Settings.CheckSelfUpdateOnStartup && !token.IsCancellationRequested)
+                    selfUpdate = await scanner.CheckSelfUpdateAsync(ModEntry.Info.Version, token).ConfigureAwait(false);
 
                 EnqueueMainThread(() =>
                 {
+                    if (token.IsCancellationRequested) return;
+                    IsCheckingUpdates = false;
                     LastScanResult = result;
                     if (selfUpdate != null) LastSelfUpdate = selfUpdate;
-                    LastNoticeMessage = result.RemoteInfoAvailable
-                        ? (outdated.Count > 0 ? $"发现 {outdated.Count} 个汉化包可更新" : "全部本地汉化包均为最新")
-                        : "远程信息暂时不可用";
-                    QuickLocalizationUI.InvalidateCache();
-
-                    if (allowAutoApplyPacks && Settings.AutoUpdatePacksOnStartup && outdated.Count > 0)
+                    if (online)
                     {
-                        DownloadDirectoriesBatchAsync(outdated);
+                        int count = result.AllDirectories.Count(d => d.Status == DirectoryStatus.HasUpdate && !d.HasLocalChanges);
+                        int modified = result.AllDirectories.Count(d => d.HasLocalChanges);
+                        LastNoticeMessage = result.RemoteInfoAvailable
+                            ? $"可更新 {count} 个汉化包，保护本地修改 {modified} 个"
+                            : "无法获取远程清单，可继续使用本地汉化";
                     }
+                    QuickLocalizationUI.InvalidateCache();
+                    if (LastAudit != null || IsAuditing) RunModAuditAsync();
+                    if (allowAutoApplyPacks && Settings.AutoUpdatePacksOnStartup) UpdateAllOutdatedAsync();
+                    ResumeStartupCheck();
                 });
-            }
-            catch (OperationCanceledException)
-            {
-                // 正常取消
             }
             catch (Exception ex)
             {
-                Logger?.Error($"检查更新失败: {ex}");
                 EnqueueMainThread(() =>
                 {
-                    Exceptions.Add(new LocalizationException("检查更新失败", ex));
+                    if (token.IsCancellationRequested) return;
+                    IsCheckingUpdates = false;
+                    LastNoticeMessage = "扫描汉化目录失败，详见设置与日志";
+                    Exceptions.Add(new LocalizationException("扫描汉化目录失败", ex));
+                    Logger?.Error($"扫描汉化目录失败: {ex}");
+                    ResumeStartupCheck();
                 });
-            }
-            finally
-            {
-                IsCheckingUpdates = false;
             }
         }
 
-        public static async void PerformDirectoryActionAsync(DirectoryItem directory)
+        private static void ResumeStartupCheck()
         {
-            if (Scanner == null || directory == null || !Enabled) return;
-            var key = directory.Key;
-            var token = _lifetimeCts?.Token ?? CancellationToken.None;
+            if (!_startupCheckPending || IsSyncBusy) return;
+            _startupCheckPending = false;
+            if (Settings.AutoCheckUpdatesOnStartup) CheckUpdatesAsync(allowAutoApplyPacks: true);
+        }
 
-            try
-            {
-                DownloadProgressDict[key] = new DownloadProgress
-                {
-                    IsDownloading = true,
-                    CurrentFile = 0,
-                    TotalFiles = directory.RemoteFiles?.Count ?? 0,
-                    Status = "下载中"
-                };
-
-                string targetBasePath = directory.Type == DirectoryType.Localization
-                    ? ModLocalizationDirectory
-                    : TTTLocalizationDirectory;
-
-                bool forceOverwrite = directory.Status == DirectoryStatus.Latest ||
-                                      directory.Status == DirectoryStatus.NotRecorded;
-
-                bool success = await Scanner.SyncDirectoryAsync(
-                    directory,
-                    targetBasePath,
-                    forceOverwrite,
-                    (curr, total) =>
-                    {
-                        if (DownloadProgressDict.TryGetValue(key, out var p))
-                        {
-                            p.CurrentFile = curr;
-                            p.TotalFiles = total;
-                        }
-                    },
-                    token).ConfigureAwait(false);
-
-                if (DownloadProgressDict.TryGetValue(key, out var pEnd))
-                {
-                    pEnd.IsDownloading = false;
-                    pEnd.Status = success ? "完成" : "失败";
-                }
-
-                if (success)
-                {
-                    EnqueueMainThread(() =>
-                    {
-                        Reload(forceReparseFromDisk: true);
-                        LastNoticeMessage = $"{directory.Name} 同步成功";
-                    });
-
-                    // 直接基于内存缓存的 info.json 刷新本地状态，免重复网络请求
-                    var refreshed = await Scanner.RefreshLocalAgainstCachedRemoteAsync(
-                        ModLocalizationDirectory,
-                        TTTLocalizationDirectory,
-                        token).ConfigureAwait(false);
-
-                    EnqueueMainThread(() =>
-                    {
-                        LastScanResult = refreshed;
-                        DownloadProgressDict.TryRemove(key, out _);
-                        QuickLocalizationUI.InvalidateCache();
-                        if (LastAudit != null) RunModAuditAsync(forceRescanDisk: false);
-                    });
-                }
-                else
-                {
-                    await Task.Delay(2500, token).ConfigureAwait(false);
-                    DownloadProgressDict.TryRemove(key, out _);
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                DownloadProgressDict.TryRemove(key, out _);
-            }
-            catch (Exception ex)
-            {
-                Logger?.Error($"目录操作失败 ({directory.Name}): {ex}");
-                DownloadProgressDict.TryRemove(key, out _);
-            }
+        public static void PerformDirectoryActionAsync(DirectoryItem directory, bool confirmed = false)
+        {
+            if (directory == null || !directory.ShouldShowActionButton) return;
+            bool overwrite = directory.HasLocalChanges || directory.Status == DirectoryStatus.Latest;
+            if (overwrite && !confirmed) return;
+            SyncAsync(new List<DirectoryItem> { directory }, overwrite);
         }
 
         public static void UpdateAllOutdatedAsync()
         {
             if (LastScanResult == null) return;
-            var outdated = LastScanResult.AllDirectories
-                .Where(d => d.Status == DirectoryStatus.HasUpdate)
-                .ToList();
-            if (outdated.Count > 0)
-            {
-                DownloadDirectoriesBatchAsync(outdated);
-            }
+            DownloadDirectoriesBatchAsync(LastScanResult.AllDirectories.Where(d => d.Status == DirectoryStatus.HasUpdate).ToList());
         }
 
-        public static async void DownloadDirectoriesBatchAsync(List<DirectoryItem> directories)
+        public static void DownloadDirectoriesBatchAsync(List<DirectoryItem> directories)
         {
-            if (Scanner == null || directories == null || directories.Count == 0 || IsBatchSyncing) return;
+            if (directories == null) return;
+            var pending = directories.Where(d => !d.HasLocalChanges &&
+                (d.Status == DirectoryStatus.HasUpdate || d.Status == DirectoryStatus.NotDownloaded))
+                .GroupBy(d => d.Key).Select(g => g.First()).ToList();
+            SyncAsync(pending, false);
+        }
+
+        private static async void SyncAsync(List<DirectoryItem> directories, bool forceOverwrite)
+        {
+            var scanner = Scanner;
+            if (!Enabled || scanner == null || IsSyncBusy || directories.Count == 0) return;
             IsBatchSyncing = true;
-            var token = _lifetimeCts?.Token ?? CancellationToken.None;
+            var token = _lifetimeCts.Token;
+            var failed = new List<string>();
+            int completed = 0;
+            ScanResult refreshed = null;
 
             try
             {
                 foreach (var d in directories)
-                {
-                    DownloadProgressDict[d.Key] = new DownloadProgress
-                    {
-                        IsDownloading = true,
-                        CurrentFile = 0,
-                        TotalFiles = d.ChangedFiles?.Count > 0 ? d.ChangedFiles.Count : (d.RemoteFiles?.Count ?? 0),
-                        Status = "队列中"
-                    };
-                }
-
-                var (ok, fail) = await Scanner.SyncDirectoriesBatchAsync(
-                    directories,
-                    ModLocalizationDirectory,
-                    TTTLocalizationDirectory,
-                    (dir, curr, total) =>
-                    {
-                        if (DownloadProgressDict.TryGetValue(dir.Key, out var p))
-                        {
-                            p.IsDownloading = true;
-                            p.CurrentFile = curr;
-                            p.TotalFiles = total;
-                            p.Status = "下载中";
-                        }
-                    },
-                    token).ConfigureAwait(false);
+                    DownloadProgressDict[d.Key] = new DownloadProgress { IsDownloading = true, Status = "队列中" };
 
                 foreach (var d in directories)
                 {
-                    DownloadProgressDict.TryRemove(d.Key, out _);
+                    token.ThrowIfCancellationRequested();
+                    var progress = DownloadProgressDict[d.Key];
+                    string path = d.Type == DirectoryType.Localization ? ModLocalizationDirectory : TTTLocalizationDirectory;
+                    bool ok = await scanner.SyncDirectoryAsync(d, path, forceOverwrite, (curr, total) =>
+                    {
+                        progress.CurrentFile = curr;
+                        progress.TotalFiles = total;
+                    }, token).ConfigureAwait(false);
+                    progress.Status = ok ? "完成" : "失败";
+                    progress.IsDownloading = false;
+                    if (ok) completed++;
+                    else failed.Add(d.Name);
                 }
-
-                var refreshed = await Scanner.RefreshLocalAgainstCachedRemoteAsync(
-                    ModLocalizationDirectory,
-                    TTTLocalizationDirectory,
-                    token).ConfigureAwait(false);
-
-                EnqueueMainThread(() =>
-                {
-                    if (ok > 0) Reload(forceReparseFromDisk: true);
-                    LastScanResult = refreshed;
-                    LastNoticeMessage = $"批量同步完成: 成功 {ok} 个，失败 {fail} 个";
-                    QuickLocalizationUI.InvalidateCache();
-                    if (LastAudit != null) RunModAuditAsync(forceRescanDisk: false);
-                });
+                refreshed = await scanner.RefreshLocalAgainstCachedRemoteAsync(
+                    ModLocalizationDirectory, TTTLocalizationDirectory, token).ConfigureAwait(false);
             }
-            catch (OperationCanceledException)
+            catch (Exception ex) when (!token.IsCancellationRequested)
             {
-                foreach (var d in directories) DownloadProgressDict.TryRemove(d.Key, out _);
+                Logger?.Error($"同步出错: {ex}");
+                failed.Add(ex.Message);
             }
-            catch (Exception ex)
-            {
-                Logger?.Error($"批量同步出错: {ex}");
-            }
+            catch (Exception) when (token.IsCancellationRequested) { }
             finally
             {
-                IsBatchSyncing = false;
+                EnqueueMainThread(() =>
+                {
+                    if (token.IsCancellationRequested) return;
+                    IsBatchSyncing = false;
+                    DownloadProgressDict.Clear();
+                    if (refreshed != null) LastScanResult = refreshed;
+                    if (completed > 0) Reload();
+                    ResumeStartupCheck();
+                    LastNoticeMessage = $"已同步 {completed} 个汉化包" +
+                        (failed.Count > 0 ? $"，失败 {failed.Count} 项（{string.Join("、", failed)}）" : "");
+                    QuickLocalizationUI.InvalidateCache();
+                });
             }
         }
 
         /// <summary>
-        /// 按需三阶段审计：后台扫描/读取静态缓存 -> 主线程 <1ms 微查询涉及的 Key -> 后台算完写回 UI。
+        /// 后台读取静态文本，主线程查询当前词条，后台合并结果。
         /// </summary>
         public static async void RunModAuditAsync(bool forceRescanDisk = false)
         {
-            if (IsAuditing || !Enabled) return;
+            if (!Enabled) return;
+            if (IsAuditing)
+            {
+                _auditRequested = true;
+                return;
+            }
             IsAuditing = true;
+            var token = _lifetimeCts.Token;
             var scanSnapshot = LastScanResult;
 
             try
             {
                 RuntimeStringTracker.RefreshAssemblyMap();
-                var prepared = await Task.Run(() => ModLocalizationAuditor.PrepareAuditContext(forceRescanDisk)).ConfigureAwait(false);
+                var targets = ModLocalizationAuditor.CollectInstalledMods();
+                await RuntimeStringTracker.HistoryLoaded.ConfigureAwait(false);
+                var prepared = await Task.Run(() => ModLocalizationAuditor.PrepareAuditContext(targets, forceRescanDisk), token).ConfigureAwait(false);
 
-                var tcs = new TaskCompletionSource<Dictionary<string, string>>();
+                var tcs = new TaskCompletionSource<Dictionary<string, string>>(TaskCreationOptions.RunContinuationsAsynchronously);
+                using var cancellation = token.Register(() => tcs.TrySetCanceled());
                 EnqueueMainThread(() =>
                 {
                     try
                     {
+                        if (token.IsCancellationRequested) return;
                         tcs.TrySetResult(ModLocalizationAuditor.QueryActiveTextsOnMainThread(prepared.UniqueKeys));
                     }
                     catch (Exception ex)
@@ -635,17 +695,30 @@ namespace QuickLocalization
 
                 EnqueueMainThread(() =>
                 {
+                    if (token.IsCancellationRequested || _auditRequested) return;
                     LastAudit = audit;
                     QuickLocalizationUI.InvalidateCache();
                 });
             }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
             {
                 Logger?.Error($"Mod 汉化状态扫描失败: {ex}");
+                EnqueueMainThread(() =>
+                {
+                    if (!token.IsCancellationRequested) LastNoticeMessage = $"检测失败：{ex.Message}";
+                });
             }
             finally
             {
-                IsAuditing = false;
+                EnqueueMainThread(() =>
+                {
+                    if (token.IsCancellationRequested) return;
+                    IsAuditing = false;
+                    if (!_auditRequested) return;
+                    _auditRequested = false;
+                    RunModAuditAsync();
+                });
             }
         }
 
@@ -670,10 +743,9 @@ namespace QuickLocalization
             {
                 RuntimeStringTracker.FlushIfDirtyAsync(force: true);
                 var report = BuildCurrentFeedbackReportData();
-                string feedbackDir = Path.Combine(ModEntry.Path, "Feedback");
+                string stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+                string feedbackDir = Path.Combine(ModEntry.Path, "Feedback", stamp);
                 Directory.CreateDirectory(feedbackDir);
-
-                string stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
                 string reportPath = Path.Combine(feedbackDir, $"report_{stamp}.md");
                 File.WriteAllText(reportPath, FeedbackReportBuilder.BuildMarkdownSummary(report, maxSamplesPerMod: 15), Utf8NoBom);
 
@@ -682,15 +754,14 @@ namespace QuickLocalization
                 {
                     if (item.SampleUntranslated == null || item.SampleUntranslated.Count == 0) continue;
                     string safeName = FeedbackReportBuilder.SanitizeFileName(item.Mod.Id);
-                    string modJsonPath = Path.Combine(feedbackDir, $"{safeName}_untranslated.json");
-                    File.WriteAllText(modJsonPath, FeedbackReportBuilder.BuildMultiLocaleTemplateJson(item.SampleUntranslated), Utf8NoBom);
+                    WriteTemplate(feedbackDir, safeName, item.SampleUntranslated);
                     exportedMods++;
                 }
 
                 if (report.UnattributedEntries.Count > 0)
                 {
-                    string unkPath = Path.Combine(feedbackDir, "Unattributed_untranslated.json");
-                    File.WriteAllText(unkPath, FeedbackReportBuilder.BuildMultiLocaleTemplateJson(report.UnattributedEntries), Utf8NoBom);
+                    WriteTemplate(feedbackDir, "Unattributed", report.UnattributedEntries);
+                    exportedMods++;
                 }
 
                 LastNoticeMessage = $"已导出报告 report_{stamp}.md 与 {exportedMods} 份待翻译 JSON 模板";
@@ -703,6 +774,23 @@ namespace QuickLocalization
             }
         }
 
+        public static void ExportLatestTemplate(InstalledModDescriptor mod)
+        {
+            try
+            {
+                RefreshAuditForExport();
+                var item = LastAudit.Items.FirstOrDefault(i => i.Mod.Id == mod.Id && i.Mod.Kind == mod.Kind);
+                if (item == null || item.SampleUntranslated.Count == 0)
+                    LastNoticeMessage = "重新检测后没有待译词条";
+                else ExportSingleModTemplate(item);
+            }
+            catch (Exception ex)
+            {
+                LastNoticeMessage = $"刷新待译词条失败：{ex.Message}";
+                Logger?.Error(LastNoticeMessage);
+            }
+        }
+
         public static void ExportSingleModTemplate(ModAuditReportItem item)
         {
             if (item == null || item.SampleUntranslated == null || item.SampleUntranslated.Count == 0) return;
@@ -711,25 +799,37 @@ namespace QuickLocalization
                 string feedbackDir = Path.Combine(ModEntry.Path, "Feedback");
                 Directory.CreateDirectory(feedbackDir);
                 string safeName = FeedbackReportBuilder.SanitizeFileName(item.Mod.Id);
-                string path = Path.Combine(feedbackDir, $"{safeName}_untranslated.json");
-                File.WriteAllText(path, FeedbackReportBuilder.BuildMultiLocaleTemplateJson(item.SampleUntranslated), Utf8NoBom);
-                LastNoticeMessage = $"已导出 {safeName}_untranslated.json";
+                var name = WriteTemplate(feedbackDir, safeName, item.SampleUntranslated);
+                LastNoticeMessage = $"已导出 {name}，共 {item.SampleUntranslated.Count} 条";
             }
             catch (Exception ex)
             {
+                LastNoticeMessage = $"导出失败：{ex.Message}";
                 Logger?.Error($"导出 Mod 模板失败: {ex}");
             }
         }
 
+        private static string WriteTemplate(string directory, string name, List<CapturedUntranslatedEntry> rows)
+        {
+            string file = $"{name}_untranslated.json";
+            for (int i = 2; File.Exists(Path.Combine(directory, file)); i++)
+                file = $"{name}_untranslated_{i}.json";
+            using var stream = new FileStream(Path.Combine(directory, file), FileMode.CreateNew);
+            using var writer = new StreamWriter(stream, Utf8NoBom);
+            writer.Write(FeedbackReportBuilder.BuildMultiLocaleTemplateJson(rows));
+            return file;
+        }
+
+        private static void RefreshAuditForExport()
+        {
+            RuntimeStringTracker.RefreshAssemblyMap();
+            LastAudit = ModLocalizationAuditor.RunAuditSynchronous(LastScanResult);
+            QuickLocalizationUI.InvalidateCache();
+        }
+
         private static FeedbackReportData BuildCurrentFeedbackReportData()
         {
-            if (LastAudit == null)
-            {
-                RuntimeStringTracker.RefreshAssemblyMap();
-                LastAudit = ModLocalizationAuditor.RunAuditSynchronous(LastScanResult);
-                QuickLocalizationUI.InvalidateCache();
-            }
-
+            RefreshAuditForExport();
             string gameVer = string.Empty;
             try { gameVer = GameVersion.GetVersion(); } catch { }
 
@@ -827,50 +927,22 @@ namespace QuickLocalization
             [HarmonyPostfix]
             private static void Postfix(LocalizationPack __instance, LocalizationPack pack)
             {
+                if (!Enabled || pack?.m_Strings == null || ReferenceEquals(__instance, pack)) return;
                 RuntimeStringTracker.RecordPackAdded(pack);
-
-                // 防止其他 Mod 在后置阶段 AddStrings 覆盖 QuickLocalization 已注入的汉化
-                if (!RuntimeStringTracker.IsQuickLocalizationReloading &&
-                    Enabled &&
-                    __instance != null &&
-                    ReferenceEquals(__instance, LocalizationManager.CurrentPack) &&
-                    pack?.m_Strings != null &&
-                    LoadedTextsByKey.Count > 0)
-                {
-                    foreach (var k in pack.m_Strings.Keys)
-                    {
-                        if (LoadedTextsByKey.TryGetValue(k, out var qlText) && !string.IsNullOrEmpty(qlText))
-                        {
-                            __instance.m_Strings[k] = new LocalizationPack.StringEntry { Text = qlText };
-                        }
-                    }
-                }
+                if (!ReferenceEquals(__instance, _patchedPack)) return;
+                foreach (string key in pack.m_Strings.Keys) ReapplyLateWrite(__instance, key);
             }
         }
 
         [HarmonyPatch(typeof(LocalizationPack), nameof(LocalizationPack.PutString))]
         internal static class LocalizationPackPutStringPatch
         {
-            [HarmonyPrefix]
-            private static void Prefix(LocalizationPack __instance, string key, ref string val)
-            {
-                // 防止 RespecMod 等在运行时延迟 PutString 把已汉化好的词条覆写回英文
-                if (!RuntimeStringTracker.IsQuickLocalizationReloading &&
-                    Enabled &&
-                    __instance != null &&
-                    ReferenceEquals(__instance, LocalizationManager.CurrentPack) &&
-                    !string.IsNullOrEmpty(key) &&
-                    LoadedTextsByKey.TryGetValue(key, out var qlText) &&
-                    !string.IsNullOrEmpty(qlText))
-                {
-                    val = qlText;
-                }
-            }
-
             [HarmonyPostfix]
-            private static void Postfix(string key)
+            private static void Postfix(LocalizationPack __instance, string key)
             {
+                if (!Enabled) return;
                 RuntimeStringTracker.RecordStringPut(key);
+                ReapplyLateWrite(__instance, key);
             }
         }
 

@@ -16,10 +16,12 @@
   {
     "Key": "DreadfulCarnagePrereq.Name",
     "ProcessTemplates": false,
+    "zhCN": "惧栗屠杀的先决条件",
     "enGB": "Dreadful Carnage Prerequisites"
   },
   {
     "Key": "DreadfulCarnagePrereq.Description",
+    "zhCN": "需要重启\n\n将惧栗屠杀的先决条件从炫目武技改为沉着暴怒，与桌面规则一致。",
     "enGB": "REQUIRES RESTART\n\nRemoves Dazzling Display as a preqrequisite and replaces it with Furious Focus, consistent with the tabletop rules."
   },
 
@@ -98,10 +100,12 @@
   {
     "Key": "WinterPatronSpells.Name",
     "ProcessTemplates": false,
+    "zhCN": "寒冬庇护主法术",
     "enGB": "Winter Patron Spells"
   },
   {
     "Key": "WinterPatronSpells.Description",
+    "zhCN": "需要重启\n\n调整寒冬庇护主授予的法术列表，使其更接近桌面规则。",
     "enGB": "REQUIRES RESTART\n\nUpdates the list of spells granted by the Winter Patron to better match the tabletop version."
   }
 ]

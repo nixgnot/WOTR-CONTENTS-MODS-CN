@@ -7,8 +7,6 @@ using System.Text;
 using Kingmaker.Localization;
 using Kingmaker.Localization.Shared;
 using Kingmaker.Modding;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using QuickLocalization.Core;
 using UnityModManagerNet;
 
@@ -62,15 +60,15 @@ namespace QuickLocalization
         /// </summary>
         public static PreparedAuditContext PrepareAuditContext(bool forceRescanDisk = false)
         {
+            return PrepareAuditContext(CollectInstalledMods(), forceRescanDisk);
+        }
+
+        internal static PreparedAuditContext PrepareAuditContext(List<InstalledModScanTarget> targets, bool forceRescanDisk)
+        {
             if (forceRescanDisk)
             {
-                lock (StaticCacheLock)
-                {
-                    StaticEntriesCache.Clear();
-                }
+                lock (StaticCacheLock) StaticEntriesCache.Clear();
             }
-
-            var targets = CollectInstalledMods();
             var runtimeByMod = RuntimeStringTracker.GetTrackedKeysByModId();
             var uniqueKeys = new HashSet<string>(StringComparer.Ordinal);
 
@@ -78,12 +76,9 @@ namespace QuickLocalization
             {
                 string cacheKey = $"{target.Descriptor.Kind}|{target.Descriptor.Id}|{target.DirectoryPath}";
                 Dictionary<string, (string SourceText, bool BuiltinZhCn)> cached = null;
-                if (!forceRescanDisk)
+                lock (StaticCacheLock)
                 {
-                    lock (StaticCacheLock)
-                    {
-                        StaticEntriesCache.TryGetValue(cacheKey, out cached);
-                    }
+                    StaticEntriesCache.TryGetValue(cacheKey, out cached);
                 }
 
                 if (cached == null)
@@ -112,29 +107,33 @@ namespace QuickLocalization
                 }
             }
 
+            var captures = RuntimeStringTracker.GetCapturedSnapshot();
+            foreach (var capture in captures) uniqueKeys.Add(capture.Key);
             return new PreparedAuditContext
             {
                 Targets = targets,
                 UniqueKeys = uniqueKeys,
                 RuntimeKeysByMod = runtimeByMod,
-                CapturedList = RuntimeStringTracker.GetCapturedSnapshot()
+                CapturedList = captures
             };
         }
 
         /// <summary>
-        /// 阶段 2（主线程，< 1ms）：仅针对已安装 Mod 涉及的几千个 Key 做精准 TryGetValue 查询，绝不拷贝全游戏 130,000+ 条文本。
+        /// 阶段 2（主线程）：只查询已安装 Mod 涉及的 Key。
         /// </summary>
         public static Dictionary<string, string> QueryActiveTextsOnMainThread(IEnumerable<string> keys)
         {
             var result = new Dictionary<string, string>(StringComparer.Ordinal);
             if (keys == null) return result;
 
-            var strings = LocalizationManager.CurrentPack?.m_Strings;
+            var pack = LocalizationManager.CurrentPack;
+            if (pack?.Locale != Locale.zhCN) return result;
+            var strings = pack.m_Strings;
             foreach (var key in keys)
             {
                 if (strings != null && strings.TryGetValue(key, out var entry))
                 {
-                    result[key] = entry.Text ?? string.Empty;
+                    if (entry.Text != null) result[key] = entry.Text;
                 }
                 else if (Main.LoadedTextsByKey.TryGetValue(key, out var qlText))
                 {
@@ -154,13 +153,11 @@ namespace QuickLocalization
             ScanResult remoteScanResult)
         {
             var packInputs = BuildPackInputs(remoteScanResult);
-            var capturedByMod = context.CapturedList
-                .Where(c => !string.IsNullOrWhiteSpace(c.ModId))
-                .GroupBy(c => c.ModId, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
-
+            var modIds = new HashSet<string>(context.Targets.Select(t => t.Descriptor.Id), StringComparer.OrdinalIgnoreCase);
+            var capturedByMod = context.CapturedList.ToLookup(
+                c => modIds.Contains(c.ModId) ? c.ModId : string.Empty, StringComparer.OrdinalIgnoreCase);
+            var unmatched = capturedByMod[string.Empty].ToDictionary(c => c.Key, StringComparer.Ordinal);
             var items = new List<ModAuditReportItem>(context.Targets.Count);
-            var matchedCapturedModIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var target in context.Targets)
             {
@@ -180,118 +177,33 @@ namespace QuickLocalization
                     }
                 }
 
-                int total = allKeys.Count;
-                int translated = 0;
-                int untranslated = 0;
-                bool hasBuiltinChinese = false;
-                var sampleUntranslated = new List<CapturedUntranslatedEntry>();
-
-                foreach (var pair in allKeys)
+                var modCaptures = capturedByMod[mod.Id].ToList();
+                // 历史捕获可能早于 Mod 注册。按本次扫描找到的 Key 归属，避免重复导出。
+                if (unmatched.Count > 0)
                 {
-                    string key = pair.Key;
-                    var (srcText, builtinZh) = pair.Value;
-                    if (builtinZh) hasBuiltinChinese = true;
-
-                    bool isTranslated = false;
-                    if (queriedActiveTexts.TryGetValue(key, out var activeText))
+                    foreach (var key in allKeys.Keys)
                     {
-                        if (TextLanguageDetector.ContainsCjk(activeText) ||
-                            !TextLanguageDetector.IsLikelyUntranslatedEnglish(activeText))
-                        {
-                            isTranslated = true;
-                        }
-                    }
-                    else if (builtinZh)
-                    {
-                        isTranslated = true;
-                    }
-                    else if (!TextLanguageDetector.IsLikelyUntranslatedEnglish(srcText))
-                    {
-                        isTranslated = true;
-                    }
-
-                    if (isTranslated)
-                    {
-                        translated++;
-                    }
-                    else
-                    {
-                        untranslated++;
-                        if (sampleUntranslated.Count < 30)
-                        {
-                            sampleUntranslated.Add(new CapturedUntranslatedEntry
-                            {
-                                Key = key,
-                                SourceText = string.IsNullOrEmpty(srcText) ? (activeText ?? string.Empty) : srcText,
-                                ModId = mod.Id,
-                                ModDisplayName = mod.DisplayName,
-                                ModVersion = mod.Version
-                            });
-                        }
+                        if (!unmatched.TryGetValue(key, out var capture)) continue;
+                        modCaptures.Add(capture);
+                        unmatched.Remove(key);
                     }
                 }
-
-                capturedByMod.TryGetValue(mod.Id, out var modCaptures);
-                int runtimeCapturedCount = modCaptures?.Count ?? 0;
-                if (modCaptures != null)
-                {
-                    matchedCapturedModIds.Add(mod.Id);
-                    var sampleKeys = new HashSet<string>(sampleUntranslated.Select(s => s.Key), StringComparer.Ordinal);
-                    foreach (var cap in modCaptures)
-                    {
-                        if (sampleUntranslated.Count >= 30) break;
-                        if (sampleKeys.Add(cap.Key))
-                        {
-                            sampleUntranslated.Add(cap);
-                        }
-                    }
-                }
-
-                ModLocalizationStatus status;
-                if (total == 0 && runtimeCapturedCount == 0 && matchedPack == null)
-                {
-                    status = ModLocalizationStatus.NoGameText;
-                }
-                else if (matchedPack != null && matchedPack.Status == DirectoryStatus.NotDownloaded && translated == 0)
-                {
-                    status = ModLocalizationStatus.RepoPackAvailable;
-                }
-                else if (untranslated == 0 && runtimeCapturedCount == 0 && total > 0)
-                {
-                    status = ModLocalizationStatus.FullyLocalized;
-                }
-                else if (translated > 0)
-                {
-                    status = ModLocalizationStatus.PartiallyLocalized;
-                }
-                else if (matchedPack != null && matchedPack.Status == DirectoryStatus.NotDownloaded)
-                {
-                    status = ModLocalizationStatus.RepoPackAvailable;
-                }
-                else
-                {
-                    status = ModLocalizationStatus.Untranslated;
-                }
-
-                items.Add(new ModAuditReportItem
-                {
-                    Mod = mod,
-                    Status = status,
-                    HasBuiltinChinese = hasBuiltinChinese,
-                    TotalEntries = total,
-                    TranslatedEntries = translated,
-                    UntranslatedEntries = untranslated,
-                    RuntimeCapturedCount = runtimeCapturedCount,
-                    MatchedRepoTarget = matchedPack?.TargetName ?? string.Empty,
-                    MatchedRepoType = matchedPack?.Type,
-                    MatchedRepoStatus = matchedPack?.Status,
-                    SampleUntranslated = sampleUntranslated
-                });
+                items.Add(TranslationAudit.Evaluate(mod, allKeys, queriedActiveTexts, modCaptures, matchedPack));
             }
 
-            var unattributed = context.CapturedList
-                .Where(c => string.IsNullOrWhiteSpace(c.ModId) || !matchedCapturedModIds.Contains(c.ModId))
-                .ToList();
+            var unattributed = new List<CapturedUntranslatedEntry>();
+            foreach (var capture in unmatched.Values)
+            {
+                queriedActiveTexts.TryGetValue(capture.Key, out var current);
+                string text = string.IsNullOrWhiteSpace(current) ? capture.SourceText : current;
+                if (!TextLanguageDetector.IsLikelyUntranslatedEnglish(text)) continue;
+                unattributed.Add(new CapturedUntranslatedEntry
+                {
+                    Key = capture.Key, SourceText = text, ModId = capture.ModId,
+                    ModDisplayName = capture.ModDisplayName, ModVersion = capture.ModVersion,
+                    FirstSeenUtc = capture.FirstSeenUtc
+                });
+            }
 
             return new ModAuditSnapshot
             {
@@ -330,7 +242,7 @@ namespace QuickLocalization
             return list;
         }
 
-        private static List<InstalledModScanTarget> CollectInstalledMods()
+        internal static List<InstalledModScanTarget> CollectInstalledMods()
         {
             var result = new List<InstalledModScanTarget>();
             var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -342,7 +254,7 @@ namespace QuickLocalization
                     if (entry?.Info == null) continue;
                     string id = entry.Info.Id ?? string.Empty;
                     if (string.Equals(id, "QuickLocalization", StringComparison.OrdinalIgnoreCase)) continue;
-                    if (!entry.Enabled && !entry.Loaded) continue;
+                    if (!entry.Enabled || string.IsNullOrWhiteSpace(id)) continue;
 
                     string folderName = string.Empty;
                     if (!string.IsNullOrEmpty(entry.Path))
@@ -444,7 +356,9 @@ namespace QuickLocalization
                         if (len == 0 || len > 15 * 1024 * 1024) continue;
                         bool isZhFile = fileName.IndexOf("zhCN", StringComparison.OrdinalIgnoreCase) >= 0;
                         using var sr = new StreamReader(file, Encoding.UTF8);
-                        ParseLocalizationStream(sr, isZhFile, output);
+                        TranslationAudit.Read(sr, isZhFile, output,
+                            isZhFile || fileName.IndexOf("enGB", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            fileName.IndexOf("strings", StringComparison.OrdinalIgnoreCase) >= 0);
                     }
                     catch
                     {
@@ -480,104 +394,13 @@ namespace QuickLocalization
                     if (stream == null) continue;
                     using var sr = new StreamReader(stream, Encoding.UTF8);
                     bool isZhFile = resName.IndexOf("zhcn", StringComparison.OrdinalIgnoreCase) >= 0;
-                    ParseLocalizationStream(sr, isZhFile, output);
+                    try { TranslationAudit.Read(sr, isZhFile, output, allowFlatMap: true); }
+                    catch (Newtonsoft.Json.JsonException) { /* 非本地化资源 */ }
                 }
             }
             catch
             {
                 // 忽略动态程序集资源读取异常
-            }
-        }
-
-        private static void ParseLocalizationStream(
-            TextReader reader,
-            bool isZhFile,
-            Dictionary<string, (string SourceText, bool BuiltinZhCn)> output)
-        {
-            JToken token;
-            try
-            {
-                using var jr = new JsonTextReader(reader);
-                token = JToken.ReadFrom(jr);
-            }
-            catch
-            {
-                return;
-            }
-
-            void MergeEntry(string key, string srcText, bool builtinZh)
-            {
-                if (string.IsNullOrEmpty(key)) return;
-                if (output.TryGetValue(key, out var existing))
-                {
-                    output[key] = (
-                        string.IsNullOrEmpty(existing.SourceText) ? (srcText ?? string.Empty) : existing.SourceText,
-                        existing.BuiltinZhCn || builtinZh);
-                }
-                else
-                {
-                    output[key] = (srcText ?? string.Empty, builtinZh);
-                }
-            }
-
-            if (token is JArray arr)
-            {
-                foreach (var item in arr.OfType<JObject>())
-                {
-                    string key = item.Value<string>("Key");
-                    if (string.IsNullOrEmpty(key)) continue;
-
-                    string zh = item.Value<string>("zhCN");
-                    string en = item.Value<string>("enGB");
-                    string valueText = item.Value<string>("Value");
-
-                    if (!string.IsNullOrEmpty(zh) || !string.IsNullOrEmpty(en))
-                    {
-                        MergeEntry(key, en ?? zh ?? string.Empty, !string.IsNullOrEmpty(zh));
-                    }
-                    else if (!string.IsNullOrEmpty(valueText))
-                    {
-                        MergeEntry(key, valueText, isZhFile && TextLanguageDetector.ContainsCjk(valueText));
-                    }
-                }
-                return;
-            }
-
-            if (token is JObject obj)
-            {
-                if (obj["LocalizedStrings"] is JArray tttArr)
-                {
-                    foreach (var item in tttArr.OfType<JObject>())
-                    {
-                        string key = item.Value<string>("Key");
-                        if (string.IsNullOrEmpty(key)) continue;
-                        string zh = item.Value<string>("zhCN");
-                        string en = item.Value<string>("enGB");
-                        MergeEntry(key, en ?? zh ?? string.Empty, !string.IsNullOrEmpty(zh));
-                    }
-                    return;
-                }
-
-                if (obj["strings"] is JArray stdArr)
-                {
-                    foreach (var item in stdArr.OfType<JObject>())
-                    {
-                        string key = item.Value<string>("Key");
-                        if (string.IsNullOrEmpty(key)) continue;
-                        string val = item.Value<string>("Value") ?? string.Empty;
-                        MergeEntry(key, val, isZhFile && TextLanguageDetector.ContainsCjk(val));
-                    }
-                    return;
-                }
-
-                if (obj.Properties().All(p => p.Value.Type == JTokenType.String))
-                {
-                    foreach (var prop in obj.Properties())
-                    {
-                        string val = prop.Value.Value<string>() ?? string.Empty;
-                        MergeEntry(prop.Name, val, isZhFile && TextLanguageDetector.ContainsCjk(val));
-                    }
-                }
             }
         }
     }

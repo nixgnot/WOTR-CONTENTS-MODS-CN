@@ -55,7 +55,7 @@
   {
     "Key": "Settings.EnableFeature",
     "ProcessTemplates": false,
-    "zhCN": "REQUIRES RESTART\n\nTurning this off prevents the feature from working: characters cannot select this feature and characters with it cannot use it. You can still load save games that reference it.",
+    "zhCN": "需要重启\n\n关闭此选项会禁用该能力。角色将无法选取它，已经拥有它的角色也无法使用它。你仍然可以载入包含该能力的存档。",
     "enGB": "REQUIRES RESTART\n\nTurning this off prevents the feature from working: characters cannot select this feature and characters with it cannot use it. You can still load save games that reference it."
   }
 ]

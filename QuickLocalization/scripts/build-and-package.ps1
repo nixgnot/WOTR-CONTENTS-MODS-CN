@@ -28,12 +28,8 @@ if ([string]::IsNullOrWhiteSpace($Version)) { throw "Info.json missing Version" 
 
 $OutDir = Join-Path $QlDir "bin\$Configuration"
 $DistDir = Join-Path $QlDir "dist"
-$StageRoot = Join-Path $DistDir "stage"
-$StageModDir = Join-Path $StageRoot "QuickLocalization"
 $ZipPath = Join-Path $DistDir "QuickLocalization-$Version.zip"
-
-if (Test-Path $StageRoot) { Remove-Item $StageRoot -Recurse -Force }
-New-Item -ItemType Directory -Force -Path $StageModDir | Out-Null
+New-Item -ItemType Directory -Force -Path $DistDir | Out-Null
 
 # 仅打包运行时必需文件，绝对不包含 Localization/、TTTLocalization/、Settings.xml、Feedback/ 或源码
 $PayloadFiles = @(
@@ -44,13 +40,23 @@ $PayloadFiles = @(
 
 foreach ($item in $PayloadFiles) {
     if (-not (Test-Path $item.Src)) { throw "Missing artifact: $($item.Src)" }
-    Copy-Item $item.Src (Join-Path $StageModDir $item.Name) -Force
 }
 
-if (Test-Path $ZipPath) { Remove-Item $ZipPath -Force }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($StageRoot, $ZipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
-Remove-Item $StageRoot -Recurse -Force
+$TempZip = Join-Path $DistDir ([IO.Path]::GetRandomFileName())
+try {
+    $archive = [IO.Compression.ZipFile]::Open($TempZip, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($item in $PayloadFiles) {
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $item.Src, "QuickLocalization/$($item.Name)")
+        }
+    } finally {
+        $archive.Dispose()
+    }
+    Move-Item -LiteralPath $TempZip -Destination $ZipPath -Force
+} finally {
+    if (Test-Path -LiteralPath $TempZip) { Remove-Item -LiteralPath $TempZip }
+}
 
 $ZipHash = (Get-FileHash $ZipPath -Algorithm SHA256).Hash
 $DllHash = (Get-FileHash (Join-Path $OutDir "QuickLocalization.dll") -Algorithm SHA256).Hash

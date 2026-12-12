@@ -2,6 +2,7 @@
   {
     "Key": "ABP.Settings.Title",
     "ProcessTemplates": false,
+    "zhCN": "自动增长加值",
     "enGB": "Automatic Bonus Progression"
   },
 
@@ -23,11 +24,13 @@
   {
     "Key": "ABP.Settings.SellValue",
     "ProcessTemplates": false,
+    "zhCN": "物品售价倍率",
     "enGB": "Sell value modifier"
   },
   {
     "Key": "ABP.Settings.SellValue.Description",
     "ProcessTemplates": false,
+    "zhCN": "调整出售物品时的价格倍率。由于购买物品的需求降低，默认值为30%。",
     "enGB": "Adjusts the multiplier to item sell value. Defaults to 30% to reflect the reduced need to buy items."
   }
 ]

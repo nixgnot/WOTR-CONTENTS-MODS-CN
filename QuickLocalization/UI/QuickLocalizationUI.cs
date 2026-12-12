@@ -13,7 +13,8 @@ namespace QuickLocalization.UI
     {
         Packs = 0,
         UntranslatedAudit = 1,
-        SettingsAndLogs = 2
+        SettingsAndLogs = 2,
+        Translations = 3
     }
 
     internal enum PackFilterMode
@@ -23,7 +24,8 @@ namespace QuickLocalization.UI
         HasUpdate = 2,
         NotDownloaded = 3,
         Latest = 4,
-        NotRecorded = 5
+        NotRecorded = 5,
+        Modified = 6
     }
 
     internal enum AuditFilterMode
@@ -66,6 +68,11 @@ namespace QuickLocalization.UI
 
         private static string _packSearch = string.Empty;
         private static string _auditSearch = string.Empty;
+        private static string _textSearch = string.Empty;
+        private static readonly List<string> _matches = new List<string>();
+        private static int _textCacheVersion = -1;
+        private static int _page;
+        private static Vector2 _textScroll;
         private static string _customMirrorsText = null;
         private static bool _customMirrorsDirty = false;
 
@@ -78,7 +85,9 @@ namespace QuickLocalization.UI
         private static int _packCacheVersion = -1;
         private static List<PackRowModel> _cachedPackRows = new List<PackRowModel>();
         private static Dictionary<DirectoryKey, DirectoryItem> _packByKey = new Dictionary<DirectoryKey, DirectoryItem>();
-        private static int _countLatest, _countUpdate, _countNotDownloaded, _countNotRecorded;
+        private static int _countLatest, _countUpdate, _countNotDownloaded, _countNotRecorded, _countModified;
+        private static DirectoryItem _pendingOverwrite;
+        private static bool _confirmClear;
         private static List<DirectoryItem> _installedMissingPacks = new List<DirectoryItem>();
         private static HashSet<DirectoryKey> _installedRelatedKeys = new HashSet<DirectoryKey>();
 
@@ -125,6 +134,7 @@ namespace QuickLocalization.UI
         {
             EnsureStyles();
             var settings = Main.Settings;
+            if (!Main.Enabled || settings == null) return;
 
             // 先确保缓存就绪，保证顶部按钮与分页标题徽标（如检测数量）即时同步不滞后
             EnsurePackCache();
@@ -170,12 +180,14 @@ namespace QuickLocalization.UI
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
+            GUI.enabled = !Main.IsSyncBusy;
             if (GUILayout.Button("重载汉化文本", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
             {
                 Main.Reload(forceReparseFromDisk: true);
+                Main.LastNoticeMessage = $"已重载 {Main.LoadedTextsByKey.Count} 条，跳过空白 {Main.SkippedBlankCount} 条，错误 {Main.Exceptions.Count} 个";
             }
 
-            GUI.enabled = !Main.IsCheckingUpdates && !Main.IsBatchSyncing;
+            GUI.enabled = !Main.IsSyncBusy;
             if (GUILayout.Button(Main.IsCheckingUpdates ? "检查中..." : "检查更新", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
             {
                 Main.CheckUpdatesAsync();
@@ -186,7 +198,7 @@ namespace QuickLocalization.UI
             {
                 var oldColor = GUI.backgroundColor;
                 GUI.backgroundColor = Color.yellow;
-                GUI.enabled = !Main.IsBatchSyncing;
+                GUI.enabled = !Main.IsSyncBusy;
                 if (GUILayout.Button(Main.IsBatchSyncing ? "批量更新中..." : $"一键更新全部 ({_countUpdate})", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
                 {
                     Main.UpdateAllOutdatedAsync();
@@ -208,7 +220,7 @@ namespace QuickLocalization.UI
             {
                 var oldColor = GUI.backgroundColor;
                 GUI.backgroundColor = Color.green;
-                GUI.enabled = !Main.IsBatchSyncing;
+                GUI.enabled = !Main.IsSyncBusy;
                 if (GUILayout.Button($"一键补全已装Mod汉化 ({_installedMissingPacks.Count})", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
                 {
                     Main.DownloadDirectoriesBatchAsync(_installedMissingPacks);
@@ -217,18 +229,35 @@ namespace QuickLocalization.UI
                 GUI.backgroundColor = oldColor;
             }
 
-            if (!string.IsNullOrEmpty(Main.LastNoticeMessage))
-            {
-                GUILayout.Space(8f);
-                GUILayout.Label($"<color=#CCCCCC>{Main.LastNoticeMessage}</color>", _singleLineLabelStyle, GUILayout.ExpandWidth(false));
-            }
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
+
+            if (!string.IsNullOrEmpty(Main.LastNoticeMessage))
+                GUILayout.Label($"<color=#CCCCCC>{Main.LastNoticeMessage}</color>");
+
+            if (_pendingOverwrite != null)
+            {
+                if (Main.IsSyncBusy || !_packByKey.TryGetValue(_pendingOverwrite.Key, out var item) || item != _pendingOverwrite)
+                    _pendingOverwrite = null;
+                else
+                {
+                    GUILayout.BeginHorizontal("Box");
+                    GUILayout.Label($"<color=#FFCC66>将覆盖 {item.Name} 的同名仓库文件。清单外自制文件会保留。</color>");
+                    if (GUILayout.Button("确认覆盖", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
+                    {
+                        _pendingOverwrite = null;
+                        Main.PerformDirectoryActionAsync(item, confirmed: true);
+                    }
+                    if (GUILayout.Button("取消", _noWrapButtonStyle, GUILayout.ExpandWidth(false))) _pendingOverwrite = null;
+                    GUILayout.EndHorizontal();
+                }
+            }
 
             GUILayout.Space(4f);
 
             GUILayout.BeginHorizontal();
             DrawTabButton(MainTab.Packs, "汉化包管理");
+            DrawTabButton(MainTab.Translations, "生效译文");
             string auditTabTitle;
             if (Main.LastAudit != null)
             {
@@ -256,6 +285,9 @@ namespace QuickLocalization.UI
                 case MainTab.Packs:
                     DrawPacksTab();
                     break;
+                case MainTab.Translations:
+                    DrawTranslations();
+                    break;
                 case MainTab.UntranslatedAudit:
                     DrawAuditTab(modEntry);
                     break;
@@ -271,7 +303,7 @@ namespace QuickLocalization.UI
             RuntimeStringTracker.SetRecordingEnabled(enabled);
             Main.SyncGetTextPatch(Main.Enabled && enabled);
             Main.Settings.SaveSafe(modEntry);
-            Main.LastNoticeMessage = enabled ? "已开启未汉化文本实时记录" : "已关闭实时记录（0性能损耗）";
+            Main.LastNoticeMessage = enabled ? "已开启未汉化文本实时记录" : "已关闭实时记录";
             InvalidateCache();
         }
 
@@ -286,12 +318,84 @@ namespace QuickLocalization.UI
             if (GUILayout.Button(selected ? $"<b>{title}</b>" : title, _noWrapButtonStyle, GUILayout.Height(24f)))
             {
                 _activeTab = tab;
+                _pendingOverwrite = null;
+                _confirmClear = false;
                 if (tab == MainTab.UntranslatedAudit && Main.LastAudit == null && !Main.IsAuditing)
                 {
                     Main.RunModAuditAsync(forceRescanDisk: false);
                 }
             }
             GUI.backgroundColor = prev;
+        }
+
+        private static void OpenFolder(string directory)
+        {
+            try
+            {
+                Directory.CreateDirectory(directory);
+                Process.Start(new ProcessStartInfo { FileName = directory, UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Main.LastNoticeMessage = $"打开目录失败：{ex.Message}";
+            }
+        }
+
+        private static void DrawTranslations()
+        {
+            const int pageSize = 20;
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("搜索键、译文或来源文件", GUILayout.ExpandWidth(false));
+            string search = GUILayout.TextField(_textSearch);
+            if (GUILayout.Button("打开自制译文目录", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
+                OpenFolder(Main.CustomLocalizationDirectory);
+            GUILayout.EndHorizontal();
+            GUILayout.Label("将填好 zhCN 的标准数组模板放入 Custom 后重载。自制译文最后生效，空白项保留已有文本。");
+
+            if (search != _textSearch || _textCacheVersion != _viewStateVersion)
+            {
+                _textSearch = search;
+                _textCacheVersion = _viewStateVersion;
+                _matches.Clear();
+                foreach (var pair in Main.LoadedTextsByKey)
+                {
+                    if (pair.Key.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        pair.Value.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        Main.LoadedSourcesByKey[pair.Key].IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
+                        _matches.Add(pair.Key);
+                }
+                _page = 0;
+                _textScroll = Vector2.zero;
+            }
+
+            int pages = Math.Max(1, (_matches.Count + pageSize - 1) / pageSize);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"共 {_matches.Count} 条  ·  第 {_page + 1}/{pages} 页");
+            int oldPage = _page;
+            GUI.enabled = _page > 0;
+            if (GUILayout.Button("上一页", GUILayout.ExpandWidth(false))) _page--;
+            GUI.enabled = _page + 1 < pages;
+            if (GUILayout.Button("下一页", GUILayout.ExpandWidth(false))) _page++;
+            GUI.enabled = true;
+            if (oldPage != _page) _textScroll = Vector2.zero;
+            GUILayout.EndHorizontal();
+
+            _textScroll = GUILayout.BeginScrollView(_textScroll, GUILayout.Height(360f));
+            for (int i = _page * pageSize; i < Math.Min(_matches.Count, (_page + 1) * pageSize); i++)
+            {
+                string key = _matches[i];
+                string text = Main.LoadedTextsByKey[key];
+                GUILayout.BeginVertical("Box");
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(key);
+                if (GUILayout.Button("复制键", GUILayout.ExpandWidth(false))) GUIUtility.systemCopyBuffer = key;
+                if (GUILayout.Button("复制译文", GUILayout.ExpandWidth(false))) GUIUtility.systemCopyBuffer = text;
+                GUILayout.EndHorizontal();
+                GUILayout.Label(text);
+                GUILayout.Label(Main.LoadedSourcesByKey[key]);
+                GUILayout.EndVertical();
+            }
+            GUILayout.EndScrollView();
         }
 
         private static void DrawPacksTab()
@@ -312,6 +416,11 @@ namespace QuickLocalization.UI
                 GUILayout.Label($"<color=#88FF88>远程镜像可用: {scan.ActiveBaseUrl}</color>");
             }
 
+            else if (!scan.RemoteInfoAvailable)
+                GUILayout.Label("本地模式。点击「检查更新」可获取可下载的汉化包。");
+            if (_countModified > 0)
+                GUILayout.Label("<color=#FFCC66>本地修改或来源未知的文件不会自动覆盖。手动确认覆盖后，原件以 .bak 备份在同目录。</color>");
+
             GUILayout.BeginHorizontal();
             GUILayout.Label("搜索:", _singleLineLabelStyle, GUILayout.ExpandWidth(false));
             string nextSearch = GUILayout.TextField(_packSearch ?? string.Empty, GUILayout.Width(190f));
@@ -325,6 +434,7 @@ namespace QuickLocalization.UI
             DrawPackFilterButton(PackFilterMode.InstalledRelated, $"已装Mod相关 ({_installedRelatedKeys.Count})");
             DrawPackFilterButton(PackFilterMode.HasUpdate, $"有更新 ({_countUpdate})");
             DrawPackFilterButton(PackFilterMode.NotDownloaded, $"未下载 ({_countNotDownloaded})");
+            if (_countModified > 0) DrawPackFilterButton(PackFilterMode.Modified, $"本地修改 ({_countModified})");
             DrawPackFilterButton(PackFilterMode.Latest, $"最新 ({_countLatest})");
             DrawPackFilterButton(PackFilterMode.NotRecorded, $"未记录 ({_countNotRecorded})");
             GUILayout.EndHorizontal();
@@ -394,10 +504,13 @@ namespace QuickLocalization.UI
                 DirectoryStatus.NotDownloaded => Color.green,
                 _ => Color.white
             };
+            GUI.enabled = !Main.IsSyncBusy;
             if (GUILayout.Button(dir.GetActionText(), _noWrapButtonStyle, GUILayout.Width(width)))
             {
-                Main.PerformDirectoryActionAsync(dir);
+                if (dir.HasLocalChanges || dir.Status == DirectoryStatus.Latest) _pendingOverwrite = dir;
+                else Main.PerformDirectoryActionAsync(dir);
             }
+            GUI.enabled = true;
             GUI.backgroundColor = prev;
         }
 
@@ -423,7 +536,7 @@ namespace QuickLocalization.UI
             bool prevRecord = settings.RecordUntranslatedFeedback;
             bool nextRecord = GUILayout.Toggle(
                 prevRecord,
-                "开启运行时未汉化文本记录（仅在简体中文下生效；关闭时动态卸载钩子实现 0 帧率损耗）");
+                "开启运行时未汉化文本记录（仅在简体中文下生效，关闭后停止监听文本读取）");
             if (nextRecord != prevRecord)
             {
                 ToggleFeedbackRecording(modEntry, nextRecord);
@@ -438,7 +551,7 @@ namespace QuickLocalization.UI
             {
                 Main.RunModAuditAsync(forceRescanDisk: true);
             }
-            GUI.enabled = true;
+            GUI.enabled = !Main.IsAuditing && Main.LastAudit != null;
 
             if (GUILayout.Button("复制反馈摘要(Markdown)", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
             {
@@ -448,21 +561,27 @@ namespace QuickLocalization.UI
             {
                 Main.ExportFeedbackPackage();
             }
+            GUI.enabled = true;
             if (GUILayout.Button("打开Feedback目录", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
             {
-                string fbDir = Path.Combine(modEntry.Path, "Feedback");
-                Directory.CreateDirectory(fbDir);
-                Process.Start(new ProcessStartInfo { FileName = fbDir, UseShellExecute = true });
+                OpenFolder(Path.Combine(modEntry.Path, "Feedback"));
             }
-            if (GUILayout.Button("清空捕获记录", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
+            if (GUILayout.Button(_confirmClear ? "确认清空记录" : "清空捕获记录", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
             {
-                RuntimeStringTracker.ClearCaptures();
-                Main.RunModAuditAsync(forceRescanDisk: false);
+                if (_confirmClear)
+                {
+                    RuntimeStringTracker.ClearCaptures();
+                    Main.RunModAuditAsync();
+                }
+                _confirmClear = !_confirmClear;
             }
+            if (_confirmClear && GUILayout.Button("取消", _noWrapButtonStyle, GUILayout.ExpandWidth(false))) _confirmClear = false;
             GUILayout.FlexibleSpace();
             GUILayout.EndHorizontal();
             GUILayout.EndVertical();
 
+            if (!RuntimeStringTracker.IsZhCnLocale)
+                GUILayout.Label("当前语言不是简体中文。检测仅参考语言文件，切换至简体中文后可核对实际显示。");
             if (Main.LastAudit == null)
             {
                 GUILayout.Label(Main.IsAuditing
@@ -490,7 +609,7 @@ namespace QuickLocalization.UI
             DrawAuditFilterButton(AuditFilterMode.All, $"全部 ({Main.LastAudit.Items.Count})");
 
             bool prevShowNoText = settings.ShowNoTextModsInAudit;
-            bool nextShowNoText = GUILayout.Toggle(prevShowNoText, $"显示纯功能Mod ({_auditNoText})");
+            bool nextShowNoText = GUILayout.Toggle(prevShowNoText, $"显示无文本 Mod ({_auditNoText})");
             if (nextShowNoText != prevShowNoText)
             {
                 settings.ShowNoTextModsInAudit = nextShowNoText;
@@ -565,10 +684,12 @@ namespace QuickLocalization.UI
                 {
                     GUILayout.Label(line);
                 }
-                if (GUILayout.Button("仅导出此Mod待翻JSON模板", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
+                GUI.enabled = !Main.IsAuditing;
+                if (GUILayout.Button("导出此 Mod 的全部待译词条", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
                 {
-                    Main.ExportSingleModTemplate(item);
+                    Main.ExportLatestTemplate(mod);
                 }
+                GUI.enabled = true;
                 GUILayout.EndVertical();
                 GUILayout.EndHorizontal();
             }
@@ -612,14 +733,16 @@ namespace QuickLocalization.UI
             GUILayout.BeginHorizontal();
             GUILayout.Label($"HTTP 单次请求超时: <b>{settings.HttpTimeoutSeconds} 秒</b>", _singleLineLabelStyle, GUILayout.ExpandWidth(false));
             GUILayout.Space(8f);
-            if (GUILayout.Button(" -2s ", _noWrapButtonStyle, GUILayout.ExpandWidth(false)) && settings.HttpTimeoutSeconds > 6)
+            if (GUILayout.Button(" -2s ", _noWrapButtonStyle, GUILayout.ExpandWidth(false)) && settings.HttpTimeoutSeconds > 5)
             {
-                settings.HttpTimeoutSeconds -= 2;
+                settings.HttpTimeoutSeconds = Math.Max(5, settings.HttpTimeoutSeconds - 2);
+                _customMirrorsDirty = true;
                 changed = true;
             }
             if (GUILayout.Button(" +2s ", _noWrapButtonStyle, GUILayout.ExpandWidth(false)) && settings.HttpTimeoutSeconds < 60)
             {
-                settings.HttpTimeoutSeconds += 2;
+                settings.HttpTimeoutSeconds = Math.Min(60, settings.HttpTimeoutSeconds + 2);
+                _customMirrorsDirty = true;
                 changed = true;
             }
             GUILayout.FlexibleSpace();
@@ -642,7 +765,7 @@ namespace QuickLocalization.UI
                 _customMirrorsText = nextMirrors;
                 _customMirrorsDirty = true;
             }
-            if (_customMirrorsDirty && GUILayout.Button("保存镜像设置并重建下载器", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
+            if (_customMirrorsDirty && !Main.IsSyncBusy && GUILayout.Button("应用镜像与超时设置", _noWrapButtonStyle, GUILayout.ExpandWidth(false)))
             {
                 settings.CustomBaseUrls = (_customMirrorsText ?? string.Empty)
                     .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
@@ -721,11 +844,13 @@ namespace QuickLocalization.UI
 
             _countLatest = 0;
             _countUpdate = 0;
+            _countModified = 0;
             _countNotDownloaded = 0;
             _countNotRecorded = 0;
             foreach (var d in all)
             {
                 _packByKey[d.Key] = d;
+                if (d.HasLocalChanges) { _countModified++; continue; }
                 switch (d.Status)
                 {
                     case DirectoryStatus.Latest: _countLatest++; break;
@@ -743,7 +868,7 @@ namespace QuickLocalization.UI
                 {
                     if (!m.MatchedRepoType.HasValue || string.IsNullOrEmpty(m.MatchedRepoTarget)) continue;
                     var key = new DirectoryKey(m.MatchedRepoType.Value, m.MatchedRepoTarget);
-                    _installedRelatedKeys.Add(key);
+                    if (!_installedRelatedKeys.Add(key)) continue;
                     if (_packByKey.TryGetValue(key, out var item) && item.Status == DirectoryStatus.NotDownloaded)
                     {
                         _installedMissingPacks.Add(item);
@@ -763,7 +888,8 @@ namespace QuickLocalization.UI
             query = _packFilter switch
             {
                 PackFilterMode.InstalledRelated => query.Where(d => _installedRelatedKeys.Contains(d.Key)),
-                PackFilterMode.HasUpdate => query.Where(d => d.Status == DirectoryStatus.HasUpdate),
+                PackFilterMode.HasUpdate => query.Where(d => d.Status == DirectoryStatus.HasUpdate && !d.HasLocalChanges),
+                PackFilterMode.Modified => query.Where(d => d.HasLocalChanges),
                 PackFilterMode.NotDownloaded => query.Where(d => d.Status == DirectoryStatus.NotDownloaded),
                 PackFilterMode.Latest => query.Where(d => d.Status == DirectoryStatus.Latest),
                 PackFilterMode.NotRecorded => query.Where(d => d.Status == DirectoryStatus.NotRecorded),
@@ -873,7 +999,7 @@ namespace QuickLocalization.UI
                         ModLocalizationStatus.PartiallyLocalized => "部分未汉化",
                         ModLocalizationStatus.RepoPackAvailable => "仓库有汉化未下载",
                         ModLocalizationStatus.Untranslated => "未汉化",
-                        _ => "纯功能/无文本"
+                        _ => "未检测到文本"
                     };
                     string stats = m.TotalEntries > 0
                         ? $"已译 {m.TranslatedEntries}/{m.TotalEntries} (未译 {m.UntranslatedEntries})"
@@ -900,7 +1026,7 @@ namespace QuickLocalization.UI
                         TitleRich = $"<b>{title}</b> <color=#AAAAAA>[{mod.Kind} v{mod.Version}]</color>",
                         StatusRich = $"<color={statusColor}>{statusLabel}</color>",
                         StatsLabel = stats,
-                        ExpandButtonLabel = $"样例({m.SampleUntranslated?.Count ?? 0})",
+                        ExpandButtonLabel = $"预览 {previews.Count} 条",
                         SamplePreviewLines = previews
                     };
                 })

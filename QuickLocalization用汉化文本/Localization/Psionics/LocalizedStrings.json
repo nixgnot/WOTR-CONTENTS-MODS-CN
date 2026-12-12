@@ -34,13 +34,13 @@
     // links to encycolpedia pages.
     "ProcessTemplates": false,
     "enGB_Base": "My Feat",
-    "zhCN": "My Feat"
+    "zhCN": "我的专长"
   },
 
   {
     "Key": "MyFeat.Description",
     "enGB_Base": "This is my feat, not your feat.",
-    "zhCN": "This is my feat, not your feat."
+    "zhCN": "这是我的专长，可不是你的。"
   },
   // Soulknife
   {

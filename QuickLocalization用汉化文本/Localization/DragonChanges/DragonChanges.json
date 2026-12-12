@@ -97,34 +97,34 @@
     "Key": "swordmaster.class.name",
     "ProcessTemplates": false,
     "enGB": "Swordmaster (WIP)",
-    "zhCN": "Swordmaster (WIP)"
+    "zhCN": "剑术大师（开发中）"
   },
   {
     "Key": "swordmaster.class.description",
     "enGB": "TODO Swordmaster description",
-    "zhCN": "TODO Swordmaster description"
+    "zhCN": "剑术大师（说明待补）"
   },
   {
     "Key": "swordmaster.class.shortdescription",
     "enGB": "TODO Swordmaster description",
-    "zhCN": "TODO Swordmaster description"
+    "zhCN": "剑术大师（说明待补）"
   },
   {
     "Key": "swordmaster.progression.name",
     "ProcessTemplates": false,
     "enGB": "Swordmaster Progression",
-    "zhCN": "Swordmaster Progression"
+    "zhCN": "剑术大师成长"
   },
   {
     "Key": "swordmaster.prociencies.name",
     "ProcessTemplates": false,
     "enGB": "Swordmaster Proficiencies",
-    "zhCN": "Swordmaster Proficiencies"
+    "zhCN": "剑术大师擅长"
   },
   {
     "Key": "swordmaster.prociencies.description",
     "enGB": "Swordmasters are proficient with all simpe and martial swords, plut the quarterstaff. They are proficient with light armor, but not with shields.",
-    "zhCN": "Swordmasters are proficient with all simpe and martial swords, plut the quarterstaff. They are proficient with light armor, but not with shields."
+    "zhCN": "剑术大师擅长所有简易和军用剑类武器以及木棍，擅长轻甲，但不擅长盾牌。"
   },
   {
     "Key": "PowerfulWings.name",
@@ -2203,7 +2203,7 @@
     "Key": "dlcvendor.name",
     "ProcessTemplates": false,
     "enGB": "TestLocalizationChanges",
-    "zhCN": "TestLocalizationChanges"
+    "zhCN": "本地化变更测试"
   },
   {
     "Key": "Wooloo.Name",
@@ -2402,5 +2402,191 @@
     "ProcessTemplates": false,
     "enGB": "Disabled DragonChanges Content",
     "zhCN": "禁止DragonChanges内容"
+  },
+  {
+    "Key": "mythicdisruptingspells.name",
+    "ProcessTemplates": false,
+    "enGB": "Mythic Disrupting Spells",
+    "zhCN": "神话扰法术"
+  },
+  {
+    "Key": "mythicdisruptingspells.description",
+    "ProcessTemplates": false,
+    "enGB": "The disrupting quality of your magic is increased by your mythic power. Upon hitting a target with a spell, dispel 5 buffs or debuffs from the target, based on your spell DC. Note this will affect both allies and enemies.",
+    "zhCN": "神话之力强化了你干扰魔法的能力。每当你的法术命中目标时，便会根据法术豁免难度等级驱散目标身上的5个增益或减益效果。此效果不分敌我。"
+  },
+  {
+    "Key": "mythicfeintaoe.name",
+    "ProcessTemplates": false,
+    "enGB": "Mythic Feint",
+    "zhCN": "神话虚招"
+  },
+  {
+    "Key": "mythicfeintaoe.description",
+    "ProcessTemplates": false,
+    "enGB": "Using your mythic powers, you can increase the number of people you can feint at one time!",
+    "zhCN": "借助神话之力，你能同时对更多目标施展虚招！"
+  },
+  {
+    "Key": "mythicmindcorruption.name",
+    "ProcessTemplates": false,
+    "enGB": "Mythic Mind Corruption",
+    "zhCN": "神话心智侵蚀"
+  },
+  {
+    "Key": "mythicmindcorruption.description",
+    "ProcessTemplates": false,
+    "enGB": "Your mythic power can affect even the strongest of minds, or those without minds! Your spells and abilities bypass Compulsion immunity",
+    "zhCN": "你的神话之力足以撼动最坚韧的心智，甚至能影响没有心智的生物！你的法术和能力可以无视对胁迫效果的免疫。"
+  },
+  {
+    "Key": "Backdown.name",
+    "ProcessTemplates": false,
+    "enGB": "Backdown",
+    "zhCN": "威逼退缩"
+  },
+  {
+    "Key": "Backdown.description",
+    "ProcessTemplates": false,
+    "enGB": "After a successful Power Attack against a melee target, they must make a Will Save DC 10 + 1/2 of your character level + Strength modifier + Intimidate  value. If they fail the saving throw, they are flat-footed for 1 round. Back down is a mind-affecting fear effect.",
+    "zhCN": "你以猛力攻击在近战中命中目标后，目标必须进行意志豁免，难度等级为10＋1/2人物等级＋力量调整值＋威吓技能值。豁免失败则陷入措手不及状态，持续1轮。威逼退缩是影响心灵的恐惧效果。"
+  },
+  {
+    "Key": "BattlefieldIntuition.name",
+    "ProcessTemplates": false,
+    "enGB": "Battlefield Intuition",
+    "zhCN": "战场直觉"
+  },
+  {
+    "Key": "BattlefieldIntuition.description",
+    "ProcessTemplates": false,
+    "enGB": "You add your Wisdom modifier to initiative checks. This is in addition to other modifiers to initiative checks, like the bonus provided by a high Dexterity score or the Improved Initiative feat.",
+    "zhCN": "你将感知调整值加到先攻检定上。此调整值与其他先攻调整值叠加，包括高敏捷和精通先攻专长提供的加值。"
+  },
+  {
+    "Key": "disruptingspells.name",
+    "ProcessTemplates": false,
+    "enGB": "Disrupting Spells",
+    "zhCN": "扰法术"
+  },
+  {
+    "Key": "disruptingspells.description",
+    "ProcessTemplates": false,
+    "enGB": "Your magic takes on a quality which distrupts other's magic. Upon hitting a target with a spell, dispel 1 buff or debuff from the target, based on your spell DC. Note this will affect both allies and enemies.",
+    "zhCN": "你的魔法能干扰其他魔法。每当你的法术命中目标时，便会根据法术豁免难度等级驱散目标身上的1个增益或减益效果。此效果不分敌我。"
+  },
+  {
+    "Key": "extra-discovery-mw.name",
+    "ProcessTemplates": false,
+    "enGB": "Extra Discovery (Mutation Warrior)",
+    "zhCN": "额外科研发现（突变斗士）"
+  },
+  {
+    "Key": "extra-discovery-mw.description",
+    "ProcessTemplates": false,
+    "enGB": "You have made a new alchemical discovery. You gain one additional discovery. You must meet the prerequisites for this discovery. This {g|Encyclopedia:Feat}feat{/g} can be taken up to 3 times.",
+    "zhCN": "你取得了一项新的炼金术科研发现。你额外获得一项科研发现，且必须满足其先决条件。此{g|Encyclopedia:Feat}专长{/g}最多可选取3次。"
+  },
+  {
+    "Key": "MuscleReaction.name",
+    "ProcessTemplates": false,
+    "enGB": "Muscle Reaction",
+    "zhCN": "肌肉反应"
+  },
+  {
+    "Key": "MuscleReaction.description",
+    "ProcessTemplates": false,
+    "enGB": "You add your Strength modifier to initiative checks. This is in addition to other modifiers to initiative checks, like the bonus provided by a high Dexterity or the Improved Initiative feat.",
+    "zhCN": "你将力量调整值加到先攻检定上。此调整值与其他先攻调整值叠加，包括高敏捷和精通先攻专长提供的加值。"
+  },
+  {
+    "Key": "bluntimpact.name",
+    "ProcessTemplates": false,
+    "enGB": "Blunt Impact",
+    "zhCN": "钝击强化"
+  },
+  {
+    "Key": "bluntimpact.description",
+    "ProcessTemplates": false,
+    "enGB": "This {g|Encyclopedia:Spell}spell{/g} makes a weapon magically keen, improving its ability to deal telling blows. This transmutation doubles the {g|Encyclopedia:Critical}threat range{/g} of the weapon. A threat range of 20 becomes 19–20, a threat range of 19–20 becomes 17–20, and a threat range of 18–20 becomes 15–20. The spell can be cast only on {g|Encyclopedia:Damage_Type}bludgeoning{/g} weapons. Multiple effects that increase a weapon's threat range (such as the keen special weapon property and the Improved Critical {g|Encyclopedia:Feat}feat{/g}) don't stack. You can't cast this spell on a {g|Encyclopedia:NaturalAttack}natural weapon{/g}, such as a claw.",
+    "zhCN": "此{g|Encyclopedia:Spell}法术{/g}以魔法强化武器，使其更容易造成致命一击。这道变化系法术使武器的{g|Encyclopedia:Critical}重击威胁范围{/g}翻倍。原本为20的变为19–20，19–20变为17–20，18–20变为15–20。此法术只能对{g|Encyclopedia:Damage_Type}钝击{/g}武器施放。扩大重击威胁范围的多种效果（如锐锋武器特殊能力和精通重击{g|Encyclopedia:Feat}专长{/g}）不能叠加。此法术不能对爪击等{g|Encyclopedia:NaturalAttack}天生武器{/g}施放。"
+  },
+  {
+    "Key": "elephantstrength.name",
+    "ProcessTemplates": false,
+    "enGB": "Elephant's Strength",
+    "zhCN": "巨象之力"
+  },
+  {
+    "Key": "elephantstrength.description",
+    "ProcessTemplates": false,
+    "enGB": "This spell grants the strength of a fabulous beast. The recipient receives a +6 enhancement bonus to Strength, with all the relevant bonuses that accrue.",
+    "zhCN": "此法术赋予受术者巨兽般的力量。受术者的力量获得+6增强加值，并获得由此带来的所有相关加值。"
+  },
+  {
+    "Key": "level2abring.name",
+    "ProcessTemplates": false,
+    "enGB": "The RingTM",
+    "zhCN": "至尊之戒™"
+  },
+  {
+    "Key": "level2abring.description",
+    "ProcessTemplates": false,
+    "enGB": "Wearing this ring grants the user additional attack bonus based on their character level as a morale bonus.",
+    "zhCN": "佩戴者的攻击检定获得士气加值，加值取决于其人物等级。"
+  },
+  {
+    "Key": "communalfom.name",
+    "ProcessTemplates": false,
+    "enGB": "Freedom of Movement, Communal",
+    "zhCN": "共用行动自如"
+  },
+  {
+    "Key": "communalfom.description",
+    "ProcessTemplates": false,
+    "enGB": "This {g|Encyclopedia:Spell}spell{/g} functions like Freedom of Movement, except it affects all party members and it lasts for 4 hours.",
+    "zhCN": "此{g|Encyclopedia:Spell}法术{/g}的效果如同行动自如，但会影响全体队员，持续4小时。"
+  },
+  {
+    "Key": "FlamingFireball.name",
+    "ProcessTemplates": false,
+    "enGB": "Flaming Fireball",
+    "zhCN": "烈焰火球术"
+  },
+  {
+    "Key": "FlamingFireball.description",
+    "ProcessTemplates": false,
+    "enGB": "A fireball {g|Encyclopedia:Spell}spell{/g} generates a searing explosion of flame that detonates with a low roar and deals {g|Encyclopedia:Dice}1d6{/g} points of {g|Encyclopedia:Energy_Damage}fire damage{/g} per {g|Encyclopedia:Caster_Level}caster level{/g} (no maximum) to every creature within the area. A successful {g|Encyclopedia:Saving_Throw}Reflex save{/g} halves this damage.\nApplys a debuff to enemy, dealing 1d6 Fire damage for 1 minute.",
+    "zhCN": "火球{g|Encyclopedia:Spell}术{/g}在低沉的轰鸣声中引发炽热的爆炸，对区域内所有生物造成每{g|Encyclopedia:Caster_Level}施法者等级{/g}{g|Encyclopedia:Dice}1d6{/g}点{g|Encyclopedia:Energy_Damage}火焰伤害{/g}（无上限）。成功通过{g|Encyclopedia:Saving_Throw}反射豁免{/g}可使伤害减半。\n敌人还会受到持续1分钟的减益效果，造成1d6点火焰伤害。"
+  },
+  {
+    "Key": "infinitedevastingformdescription",
+    "ProcessTemplates": false,
+    "enGB": "Ends your Devastating rage!",
+    "zhCN": "结束你的毁灭狂暴！"
+  },
+  {
+    "Key": "LimitlessAspects.name",
+    "ProcessTemplates": false,
+    "enGB": "Limitless Aspects",
+    "zhCN": "无尽化身"
+  },
+  {
+    "Key": "LimitlessAspects.description",
+    "ProcessTemplates": false,
+    "enGB": "The number of {g|Encyclopedia:Combat_Round}rounds{/g} per day for your Shifter Aspect abilities is no longer limited.",
+    "zhCN": "你的化形师化身能力每日可用{g|Encyclopedia:Combat_Round}轮数{/g}不再受限。"
+  },
+  {
+    "Key": "HexDelight.name",
+    "ProcessTemplates": false,
+    "enGB": "Hexer's Delight",
+    "zhCN": "巫术之乐"
+  },
+  {
+    "Key": "HexDelight.description",
+    "ProcessTemplates": false,
+    "enGB": "You just love hexing people. Your Hex DC increase by 5. This feat can be taken 4 times.",
+    "zhCN": "你乐于施展巫术。你的巫术豁免难度等级提高5。此专长最多可选取4次。"
   }
 ]

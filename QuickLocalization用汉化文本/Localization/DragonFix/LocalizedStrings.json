@@ -23,5 +23,29 @@
         "Key": "devitalizerbuff.description",
         "enGB": "+2 Circumstance bonus to attack and damage rolls against Exhausted enemies.",
         "zhCN": "对力竭的敌人，攻击和伤害检定会获得+2环境加值。"
-    }
+    },
+  {
+    "Key": "vekbrokethis.name",
+    "ProcessTemplates": false,
+    "enGB": "BROKEN",
+    "zhCN": "功能失效"
+  },
+  {
+    "Key": "vekbrokethis.description",
+    "ProcessTemplates": false,
+    "enGB": "TTT-Base breaks the fix for this, do not use!",
+    "zhCN": "TTT-Base 会使这项修复失效，请勿使用！"
+  },
+  {
+    "Key": "bree_typo.one",
+    "ProcessTemplates": false,
+    "enGB": "The silver dragon Terendelev fell in battle — hardly surprising, as she had to fight the demon lord Deskari himself. He willed the land to part and swallow all who dared to stand in his way. But the war was still far from over.",
+    "zhCN": "银龙特伦笛利弗战死了。她的对手是恶魔领主德斯卡瑞本尊，这个结果并不令人意外。德斯卡瑞心念一动，大地便裂开深渊，吞没了所有胆敢阻挡他的人。然而，这场战争远未结束。"
+  },
+  {
+    "Key": "InvisibilityMass.description",
+    "ProcessTemplates": false,
+    "enGB": "This {g|Encyclopedia:Spell}spell{/g} functions like Invisibility, except it applies to all party members.",
+    "zhCN": "此{g|Encyclopedia:Spell}法术{/g}的效果如同隐形术，但会影响全体队员。"
+  }
 ]

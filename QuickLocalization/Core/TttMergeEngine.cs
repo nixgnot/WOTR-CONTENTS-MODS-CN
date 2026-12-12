@@ -40,7 +40,7 @@ namespace QuickLocalization.Core
             var dic = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (var item in list)
             {
-                if (item == null || string.IsNullOrEmpty(item.Key))
+                if (item == null || string.IsNullOrWhiteSpace(item.Key))
                 {
                     warnings.Add("跳过空词条或空 Key 条目");
                     continue;
@@ -69,7 +69,8 @@ namespace QuickLocalization.Core
         ///    - 若译文互不相同（多词条共用占位 SimpleName 如 LocalizedName / &lt;null&gt;Description）：
         ///      全部克隆保留并将 SimpleName 置空，使其在后续阶段按各自精确 Key 独立生效而不被丢弃。
         /// </summary>
-        public static List<T> DeduplicateTtt<T>(IEnumerable<T> entries, out List<string> warnings, bool recordWarnings = true)
+        public static List<T> DeduplicateTtt<T>(IEnumerable<T> entries, out List<string> warnings, bool recordWarnings = true,
+            bool remapByName = true, Func<T, string> translation = null)
             where T : class, ITttLocaleEntry<T>
         {
             warnings = new List<string>();
@@ -78,12 +79,13 @@ namespace QuickLocalization.Core
                 return new List<T>();
             }
 
+            translation ??= e => e.ZhCn;
             // 第一步：按 Key 合并
             var keyToIndex = new Dictionary<string, int>(StringComparer.Ordinal);
             var uniqueByKey = new List<T>();
             foreach (var entry in entries)
             {
-                if (entry == null || string.IsNullOrEmpty(entry.Key))
+                if (entry == null || string.IsNullOrWhiteSpace(entry.Key))
                 {
                     if (recordWarnings)
                     {
@@ -96,8 +98,8 @@ namespace QuickLocalization.Core
                 {
                     if (recordWarnings)
                     {
-                        string prevZh = uniqueByKey[existingIdx].ZhCn ?? string.Empty;
-                        string nextZh = entry.ZhCn ?? string.Empty;
+                        string prevZh = translation(uniqueByKey[existingIdx]) ?? string.Empty;
+                        string nextZh = translation(entry) ?? string.Empty;
                         if (!string.IsNullOrEmpty(prevZh) && !string.IsNullOrEmpty(nextZh) &&
                             !string.Equals(prevZh, nextZh, StringComparison.Ordinal))
                         {
@@ -112,6 +114,8 @@ namespace QuickLocalization.Core
                     uniqueByKey.Add(entry);
                 }
             }
+
+            if (!remapByName) return uniqueByKey;
 
             // 第二步：统计每个非空 SimpleName 对应的组内译文是否一致
             var groupsBySimpleName = new Dictionary<string, List<T>>(StringComparer.Ordinal);
@@ -130,11 +134,11 @@ namespace QuickLocalization.Core
             foreach (var pair in groupsBySimpleName)
             {
                 if (pair.Value.Count <= 1) continue;
-                string firstZh = (pair.Value[0].ZhCn ?? string.Empty).Trim();
+                string firstZh = (translation(pair.Value[0]) ?? string.Empty).Trim();
                 bool differs = false;
                 for (int i = 1; i < pair.Value.Count; i++)
                 {
-                    string otherZh = (pair.Value[i].ZhCn ?? string.Empty).Trim();
+                    string otherZh = (translation(pair.Value[i]) ?? string.Empty).Trim();
                     if (!string.Equals(firstZh, otherZh, StringComparison.Ordinal))
                     {
                         differs = true;
@@ -174,61 +178,72 @@ namespace QuickLocalization.Core
             return finalList;
         }
 
-        /// <summary>
-        /// 预建 SimpleName -> Keys 索引，在 O(N+M) 时间内把汉化包中的 SimpleName 映射到原 Mod 语言包中的所有实际 Key。
-        /// </summary>
-        public static List<T> RemapTttKeys<T>(IEnumerable<T> packEntries, IEnumerable<T> rawEntries)
-            where T : class, ITttLocaleEntry<T>
+        // 有 ModPath 时优先保留原包的精确 Key。多个对话共用名称时，按英文原文区分。
+        public static List<T> RemapTttKeys<T>(IEnumerable<T> packEntries, IEnumerable<T> rawEntries,
+            Func<T, string> sourceText = null) where T : class, ITttLocaleEntry<T>
         {
             var result = new List<T>();
-            if (packEntries == null)
-            {
-                return result;
-            }
+            if (packEntries == null) return result;
 
-            var rawBySimpleName = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            var rawKeys = new HashSet<string>(StringComparer.Ordinal);
+            var byName = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            var bySource = new Dictionary<(string Name, string Source), List<string>>();
+            var ambiguous = new HashSet<string>(StringComparer.Ordinal);
             if (rawEntries != null)
             {
                 foreach (var raw in rawEntries)
                 {
-                    if (raw == null || string.IsNullOrEmpty(raw.SimpleName) || string.IsNullOrEmpty(raw.Key))
+                    if (raw == null || string.IsNullOrWhiteSpace(raw.Key)) continue;
+                    rawKeys.Add(raw.Key);
+                    string name = raw.SimpleName;
+                    if (string.IsNullOrWhiteSpace(name)) continue;
+                    if (!byName.TryGetValue(name, out var keys)) byName[name] = keys = new List<string>();
+                    keys.Add(raw.Key);
+                    var key = (name, sourceText?.Invoke(raw) ?? string.Empty);
+                    if (!bySource.TryGetValue(key, out var matched))
                     {
-                        continue;
+                        if (keys.Count > 1) ambiguous.Add(name);
+                        bySource[key] = matched = new List<string>();
                     }
-
-                    if (!rawBySimpleName.TryGetValue(raw.SimpleName, out var keyList))
-                    {
-                        keyList = new List<string>(1);
-                        rawBySimpleName[raw.SimpleName] = keyList;
-                    }
-                    keyList.Add(raw.Key);
+                    matched.Add(raw.Key);
                 }
             }
 
+            var pending = new List<T>();
+            var assigned = new HashSet<string>(StringComparer.Ordinal);
             foreach (var entry in packEntries)
             {
-                if (entry == null)
-                {
-                    continue;
-                }
-
-                if (!string.IsNullOrEmpty(entry.SimpleName) &&
-                    rawBySimpleName.TryGetValue(entry.SimpleName, out var matchedKeys) &&
-                    matchedKeys.Count > 0)
-                {
-                    for (int i = 0; i < matchedKeys.Count; i++)
-                    {
-                        var cloned = entry.CloneEntry();
-                        cloned.Key = matchedKeys[i];
-                        result.Add(cloned);
-                    }
-                }
-                else
-                {
+                if (entry == null || string.IsNullOrWhiteSpace(entry.Key)) continue;
+                if (rawKeys.Contains(entry.Key) && assigned.Add(entry.Key))
                     result.Add(entry);
-                }
+                pending.Add(entry);
             }
 
+            foreach (var entry in pending)
+            {
+                string name = entry.SimpleName;
+                if (string.IsNullOrWhiteSpace(name) || !byName.TryGetValue(name, out var keys))
+                {
+                    if (assigned.Add(entry.Key)) result.Add(entry);
+                    continue;
+                }
+                if (ambiguous.Contains(name))
+                {
+                    var source = sourceText?.Invoke(entry);
+                    if (string.IsNullOrEmpty(source) || !bySource.TryGetValue((name, source), out keys)) continue;
+                    bySource.Remove((name, source));
+                }
+                else if (keys.Count == 0) continue;
+
+                foreach (var key in keys)
+                {
+                    if (!assigned.Add(key)) continue;
+                    var cloned = entry.CloneEntry();
+                    cloned.Key = key;
+                    result.Add(cloned);
+                }
+                keys.Clear();
+            }
             return result;
         }
     }

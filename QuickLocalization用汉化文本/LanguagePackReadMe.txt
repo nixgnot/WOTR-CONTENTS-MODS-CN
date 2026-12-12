@@ -1,7 +1,11 @@
 ---------------------------------------------------------
 2023/4/17 补充了汉化文本说明
-汉化文件如无特别说明，均适应于最新版本MOD
-每次更新建议完全删除之前的汉化文件，再覆盖
+QuickLocalization 1.6.0 离线汉化包
+请按需将 Localization 与 TTTLocalization 下的子目录合并到游戏 Mods/QuickLocalization 的对应目录。
+保留原有文件。手动解压前先比较同名文件并备份，避免覆盖本地修改。
+自制中文补丁推荐用标准数组格式放在 Custom 目录，填好 zhCN 后重载。空白译文跳过。
+游戏内自动与批量更新跳过本地修改。手动确认覆盖会保留 .bak 备份。
+完整包列表和每个文件的 SHA256 见仓库根目录 info.json。以下历史列表仅供参考。
 
 QL详细使用说明请参阅https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/blob/main/QL%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md
 

@@ -16,6 +16,7 @@ namespace QuickLocalization.Tests
 
         private class TestTttEntry : ITttLocaleEntry<TestTttEntry>
         {
+            public string Source;
             public string Key { get; set; }
             public string SimpleName { get; set; }
             public string ZhCn { get; set; }
@@ -127,6 +128,39 @@ namespace QuickLocalization.Tests
             Assert.Equal("魔法飞弹", mapped[1].ZhCn);
             Assert.Equal("keep_direct", mapped[2].Key);
             Assert.Equal("unmatched", mapped[3].Key);
+        }
+
+        [Fact]
+        public void RemapTttKeys_DialogueWithSharedNamesMatchesSourceAndPrefersDirectKeys()
+        {
+            var pack = new[]
+            {
+                new TestTttEntry { Key = "old", SimpleName = "Banter", Source = "Hello", ZhCn = "你好" },
+                new TestTttEntry { Key = "b", SimpleName = "OldName", Source = "Goodbye", ZhCn = "再见" },
+            };
+            var raw = new[]
+            {
+                new TestTttEntry { Key = "a", SimpleName = "Banter", Source = "Hello" },
+                new TestTttEntry { Key = "b", SimpleName = "Banter", Source = "Goodbye" },
+                new TestTttEntry { Key = "c", SimpleName = "Banter", Source = "New dialogue" },
+                new TestTttEntry { Key = "d", SimpleName = "Banter", Source = "Hello" }
+            };
+            var mapped = TttMergeEngine.RemapTttKeys(pack, raw, e => e.Source).ToDictionary(r => r.Key);
+            Assert.Equal(3, mapped.Count);
+            Assert.Equal("你好", mapped["a"].ZhCn);
+            Assert.Equal("再见", mapped["b"].ZhCn);
+            Assert.Equal("你好", mapped["d"].ZhCn);
+        }
+
+        [Fact]
+        public void NoModPathPreservesEveryDirectKeyWithSameNameAndText()
+        {
+            var entries = new[]
+            {
+                new TestTttEntry { Key = "a", SimpleName = "Name", ZhCn = "召唤" },
+                new TestTttEntry { Key = "b", SimpleName = "Name", ZhCn = "召唤" }
+            };
+            Assert.Equal(2, TttMergeEngine.DeduplicateTtt(entries, out _, remapByName: false).Count);
         }
 
         [Fact]

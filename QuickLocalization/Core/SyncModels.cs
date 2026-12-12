@@ -170,14 +170,26 @@ namespace QuickLocalization.Core
         public Dictionary<string, string> RemoteFileHashes { get; set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public List<string> ModIds { get; set; } = new List<string>();
         public List<string> ChangedFiles { get; set; } = new List<string>();
+        public bool HasLocalChanges { get; private set; }
+        internal List<string> ObsoleteFiles { get; private set; } = new List<string>();
         public DateTime LocalLastModifiedUtc { get; set; }
         public DateTime RemoteLastModifiedUtc { get; set; }
 
         public DirectoryKey Key => new DirectoryKey(Type, Name);
         public bool ShouldShowActionButton => Status != DirectoryStatus.NotRecorded;
 
+        internal void CheckLocalChanges(DirectorySyncRecord previous)
+        {
+            // 旧清单只能按时间推断变更，未下载的同目录文件也会写入同步记录。
+            var unverified = RemoteFileHashes.Count == 0 && RemoteFiles.Count != 0 ? RemoteFiles : ChangedFiles;
+            HasLocalChanges = unverified.Any(file => LocalFileHashes.TryGetValue(file, out var hash)
+                && !SyncEvaluator.WasSynced(previous, file, hash));
+            ObsoleteFiles = SyncEvaluator.RemovedFiles(LocalFileHashes, RemoteFiles, previous).ToList();
+        }
+
         public string GetStatusText()
         {
+            if (HasLocalChanges) return "本地修改";
             switch (Status)
             {
                 case DirectoryStatus.Latest:
@@ -195,6 +207,7 @@ namespace QuickLocalization.Core
 
         public string GetActionText()
         {
+            if (HasLocalChanges) return "覆盖";
             switch (Status)
             {
                 case DirectoryStatus.Latest:
@@ -258,6 +271,25 @@ namespace QuickLocalization.Core
     /// </summary>
     public static class SyncEvaluator
     {
+        internal static bool WasSynced(DirectorySyncRecord previous, string file, string hash)
+        {
+            return !string.IsNullOrEmpty(hash) && previous?.FileHashes != null
+                && previous.FileHashes.TryGetValue(file, out var syncedHash)
+                && string.Equals(syncedHash, hash, StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal static IEnumerable<string> RemovedFiles(IReadOnlyDictionary<string, string> localHashes,
+            IEnumerable<string> remoteFiles, DirectorySyncRecord previous)
+        {
+            if (localHashes == null || previous?.FileHashes == null) yield break;
+            var remoteSet = new HashSet<string>(remoteFiles, StringComparer.OrdinalIgnoreCase);
+            foreach (var pair in localHashes)
+            {
+                if (!remoteSet.Contains(pair.Key) && WasSynced(previous, pair.Key, pair.Value))
+                    yield return pair.Key;
+            }
+        }
+
         public static DirectoryStatus EvaluateDirectoryStatus(
             IReadOnlyCollection<string> localFiles,
             IReadOnlyDictionary<string, string> localFileHashes,
@@ -282,74 +314,26 @@ namespace QuickLocalization.Core
             var localSet = new HashSet<string>(localFiles, StringComparer.OrdinalIgnoreCase);
             var remoteHashes = remoteItem.fileHashes;
 
-            // 1. 优先使用 SHA256 内容比对（完全免疫文件时间戳污染/解压时间变化）
-            if (remoteHashes != null && remoteHashes.Count > 0)
-            {
-                foreach (var file in remoteFiles)
-                {
-                    if (!localSet.Contains(file))
-                    {
-                        changedFiles.Add(file);
-                        continue;
-                    }
-
-                    if (remoteHashes.TryGetValue(file, out var remoteHash) && !string.IsNullOrEmpty(remoteHash))
-                    {
-                        if (localFileHashes == null ||
-                            !localFileHashes.TryGetValue(file, out var localHash) ||
-                            !string.Equals(localHash, remoteHash, StringComparison.OrdinalIgnoreCase))
-                        {
-                            changedFiles.Add(file);
-                        }
-                    }
-                }
-
-                // 若本地多出了远程已删除的文件，也视为有差异（在更新时清理）
-                var remoteSet = new HashSet<string>(remoteFiles, StringComparer.OrdinalIgnoreCase);
-                bool hasRemovedFiles = localFiles.Any(f => !remoteSet.Contains(f));
-
-                return (changedFiles.Count > 0 || hasRemovedFiles)
-                    ? DirectoryStatus.HasUpdate
-                    : DirectoryStatus.Latest;
-            }
-
-            // 2. 兼容旧版没有 fileHashes 的 info.json：比较文件缺失与规范化 UTC 时间戳
+            // 旧版无 SHA256 时按整个目录的更新时间判断，新增文件不能掩盖同次更新的其他文件。
+            var baseline = syncRecord != null && syncRecord.RemoteLastUpdateUtc != DateTime.MinValue
+                ? syncRecord.RemoteLastUpdateUtc : localLastModifiedUtc;
+            bool newer = (remoteItem.GetLastUpdateUtc() - baseline).TotalSeconds > 1;
             foreach (var file in remoteFiles)
             {
-                if (!localSet.Contains(file))
+                bool changed = newer;
+                if (remoteHashes != null && remoteHashes.TryGetValue(file, out var hash) && !string.IsNullOrEmpty(hash))
+                {
+                    changed = localFileHashes == null || !localFileHashes.TryGetValue(file, out var localHash)
+                        || !string.Equals(localHash, hash, StringComparison.OrdinalIgnoreCase);
+                }
+                if (!localSet.Contains(file) || changed)
                 {
                     changedFiles.Add(file);
                 }
             }
 
-            if (changedFiles.Count > 0)
-            {
-                return DirectoryStatus.HasUpdate;
-            }
-
-            var remoteUtc = remoteItem.GetLastUpdateUtc();
-            if (remoteUtc == DateTime.MinValue)
-            {
-                return DirectoryStatus.Latest;
-            }
-
-            if (syncRecord != null && syncRecord.RemoteLastUpdateUtc != DateTime.MinValue)
-            {
-                if (remoteUtc > syncRecord.RemoteLastUpdateUtc.AddSeconds(1))
-                {
-                    changedFiles.AddRange(remoteFiles);
-                    return DirectoryStatus.HasUpdate;
-                }
-                return DirectoryStatus.Latest;
-            }
-
-            if (remoteUtc > localLastModifiedUtc.AddSeconds(1))
-            {
-                changedFiles.AddRange(remoteFiles);
-                return DirectoryStatus.HasUpdate;
-            }
-
-            return DirectoryStatus.Latest;
+            return changedFiles.Count > 0 || RemovedFiles(localFileHashes, remoteFiles, syncRecord).Any()
+                ? DirectoryStatus.HasUpdate : DirectoryStatus.Latest;
         }
     }
 

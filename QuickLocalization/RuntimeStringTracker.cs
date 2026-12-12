@@ -72,11 +72,15 @@ namespace QuickLocalization
         public static volatile bool IsQuickLocalizationReloading = false;
 
         private static volatile bool _dirty = false;
+        private static readonly object CaptureFileLock = new object();
+        private static Task _loading = Task.CompletedTask;
+        private static int _captureGeneration;
         private static int _isFlushing = 0;
         private static int _putStringStackWalkCount = 0;
         private static DateTime _lastFlushUtc = DateTime.MinValue;
         private static string _feedbackDir = string.Empty;
         private static string _liveCapturePath = string.Empty;
+        private static bool _preserveHistory;
         private static Assembly _selfAssembly;
 
         public static void Initialize(string modPath, bool initialRecordingEnabled)
@@ -87,14 +91,12 @@ namespace QuickLocalization
             RecordingEnabled = initialRecordingEnabled;
 
             RefreshAssemblyMap();
-            if (RecordingEnabled)
-            {
-                LoadPersistedCapturesAsync();
-            }
+            LoadPersistedCapturesAsync();
         }
 
         public static void UpdateCurrentLocale(Locale locale)
         {
+            if (IsZhCnLocale != (locale == Locale.zhCN)) _checkedKeys.Clear();
             IsZhCnLocale = locale == Locale.zhCN;
         }
 
@@ -109,7 +111,6 @@ namespace QuickLocalization
             if (enabled)
             {
                 _checkedKeys.Clear();
-                LoadPersistedCapturesAsync();
             }
             else
             {
@@ -128,7 +129,8 @@ namespace QuickLocalization
                 return;
             }
 
-            UpdateCurrentLocale(LocalizationManager.CurrentLocale);
+            UpdateCurrentLocale(pack.Locale);
+            if (!IsZhCnLocale) return;
             var nonCjkSet = new HashSet<string>(StringComparer.Ordinal);
             foreach (var pair in pack.m_Strings)
             {
@@ -250,7 +252,7 @@ namespace QuickLocalization
         /// </summary>
         public static void OnGetTextPostfix(LocalizationPack pack, string key, string result)
         {
-            if (!RecordingEnabled || !IsZhCnLocale || string.IsNullOrEmpty(key) || string.IsNullOrEmpty(result))
+            if (!RecordingEnabled || !IsZhCnLocale || !ReferenceEquals(pack, LocalizationManager.CurrentPack) || string.IsNullOrEmpty(key) || string.IsNullOrEmpty(result))
             {
                 return;
             }
@@ -313,19 +315,22 @@ namespace QuickLocalization
 
         public static void FlushIfDirtyAsync(bool force = false)
         {
-            if ((!_dirty && !force) || string.IsNullOrEmpty(_liveCapturePath)) return;
+            if (!_dirty || string.IsNullOrEmpty(_liveCapturePath)) return;
             if (Interlocked.CompareExchange(ref _isFlushing, 1, 0) != 0) return;
 
-            var snapshot = GetCapturedSnapshot();
+            var generation = _captureGeneration;
             string feedbackDir = _feedbackDir;
             string livePath = _liveCapturePath;
             _dirty = false;
             _lastFlushUtc = DateTime.UtcNow;
 
-            Task.Run(() =>
+            Task.Run(async () =>
             {
                 try
                 {
+                    await _loading.ConfigureAwait(false);
+                    if (generation != _captureGeneration) return;
+                    var snapshot = GetCapturedSnapshot();
                     Directory.CreateDirectory(feedbackDir);
                     string tmpPath = livePath + ".tmp";
                     using (var sw = new StreamWriter(tmpPath, false, Utf8NoBom))
@@ -333,17 +338,21 @@ namespace QuickLocalization
                     {
                         JsonSerializer.CreateDefault().Serialize(jw, snapshot);
                     }
-                    if (File.Exists(livePath))
+                    lock (CaptureFileLock)
                     {
-                        File.Replace(tmpPath, livePath, null);
-                    }
-                    else
-                    {
-                        File.Move(tmpPath, livePath);
+                        if (generation != _captureGeneration) File.Delete(tmpPath);
+                        else if (File.Exists(livePath))
+                        {
+                            string backup = _preserveHistory ? livePath + "." + Guid.NewGuid().ToString("N") + ".bak" : null;
+                            File.Replace(tmpPath, livePath, backup);
+                            _preserveHistory = false;
+                        }
+                        else File.Move(tmpPath, livePath);
                     }
                 }
                 catch (Exception ex)
                 {
+                    if (generation == _captureGeneration) _dirty = true;
                     Main.Logger?.Error($"后台保存 live_capture.json 失败: {ex.Message}");
                 }
                 finally
@@ -361,38 +370,47 @@ namespace QuickLocalization
                 return;
             }
 
-            Task.Run(() =>
+            int generation = _captureGeneration;
+            _loading = Task.Run(() =>
             {
                 try
                 {
-                    using var sr = new StreamReader(livePath, Encoding.UTF8);
-                    using var jr = new JsonTextReader(sr);
-                    var list = JsonSerializer.CreateDefault().Deserialize<List<CapturedUntranslatedEntry>>(jr);
-                    if (list == null) return;
-
-                    foreach (var item in list)
+                    var list = JsonConvert.DeserializeObject<List<CapturedUntranslatedEntry>>(File.ReadAllText(livePath, Encoding.UTF8));
+                    if (list == null) throw new InvalidDataException("缺少记录数组");
+                    lock (CaptureFileLock)
                     {
-                        if (item == null || string.IsNullOrEmpty(item.Key)) continue;
-                        _captured.TryAdd(item.Key, item);
+                        if (generation != _captureGeneration) return;
+                        foreach (var item in list)
+                        {
+                            if (item != null && !string.IsNullOrEmpty(item.Key))
+                                _captured.TryAdd(item.Key, item);
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    Main.Logger?.Error($"读取历史未汉化捕获记录失败: {ex.Message}");
+                    lock (CaptureFileLock)
+                    {
+                        if (generation == _captureGeneration) _preserveHistory = true;
+                    }
+                    Main.Logger?.Error($"读取历史记录失败，写入新记录时将备份原文件: {ex.Message}");
                 }
             });
         }
 
         public static void ClearCaptures()
         {
-            _captured.Clear();
-            _checkedKeys.Clear();
-            _dirty = false;
             try
             {
-                if (!string.IsNullOrEmpty(_liveCapturePath) && File.Exists(_liveCapturePath))
+                lock (CaptureFileLock)
                 {
-                    File.Delete(_liveCapturePath);
+                    if (!string.IsNullOrEmpty(_liveCapturePath)) File.Delete(_liveCapturePath);
+                    _captureGeneration++;
+                    _preserveHistory = false;
+                    _loading = Task.CompletedTask;
+                    _captured.Clear();
+                    _checkedKeys.Clear();
+                    _dirty = false;
                 }
             }
             catch (Exception ex)
@@ -401,6 +419,7 @@ namespace QuickLocalization
             }
         }
 
+        internal static Task HistoryLoaded => _loading;
         public static int CapturedCount => _captured.Count;
 
         public static List<CapturedUntranslatedEntry> GetCapturedSnapshot()
