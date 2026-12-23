@@ -5281,7 +5281,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 ### [CotW-Wrath](https://github.com/sxl1216/CotW-Wrath)
 > *前置：* modmenu、TabletopTweaks-Core、Wrath Patches、ExpandedContent。或许还有Ebon's Content Mod、Character Options+、DarkCodex、Prestige Plus、Tome of the Firebird和Ha之类的，主要我测试环境是把这些mod装全了的，一些职业也会给这些mod做了的法术
-> *中文：* **暂无**<br>
+> *中文：* **已自带中文**<br>
 > *安装方式：* **非UMM**<br>
 > *新增内容：* 使用ai将拥王者的大型mod-cotw的内容移植进正义之怒中<br>
 + 姑且能算作一个能正式玩的版本了
@@ -5302,6 +5302,11 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 + -进阶职业·否决之刃：满BAB满施法进度的进阶职业，能将自身等级加在防护系法术提供的盾牌与护甲加值，能消耗法术位为自身提供攻防加值，5级时能将BAB作为施法等级，反之亦可
 + -进阶职业·虔心祈者：1级和6级各给一个额外领域
 + -进阶职业·天命述者：每级都给一个额外领域
++ -进阶职业·战争巨人（War Hulk）：0 BAB 成长，但给每级 3 力、5 级和 10 级各成长一次体型，投石，刀刀顺劈等能力。
++ -进阶职业·模仿士（Chameleon）：能模仿其他职业获得其能力，用神奥双六环全职业法表。
++ -进阶职业·红袍法师（Red Wizard）：经典 3 版进阶职业，环法做了，但是削弱了，原版 24 小时常驻的额外 40 CL 有点太不要脸了。
++ -进阶职业·哈鲁阿长老（Halruaan Elder）：给三个偏好超魔与环法。
++ -进阶职业·双源织法者（Twinweave）：没完全做完，神术、奥术与异能三修的职业，通过将三本法术书的可知同步到一本中，实现了能使用超魔法术作为素材的三法术融合。
 
 -------------------------------------------
 
