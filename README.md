@@ -100,6 +100,10 @@
 + **自带中文**，用[QL补充汉化](QuickLocalization用汉化文本/Localization/ModMenu)可补齐存档模组列表、依赖警告和启停按钮。各MOD的设置说明由各自提供，记得一起更新对应的汉化包。
 
 -------------------------------------------
+### [菜单扩展框架](https://github.com/cccccjjjjoker/wotr-service-bar)
++ 它将接入原生UI的MOD UI入口集中到第二行，保留原版菜单和关闭按钮的位置。每个 MOD 使用一个独立标签，子页面在各自的界面内切换
+
+-------------------------------------------
 ### MOD外挂汉化工具QuickLocalization
 + 本工具是一个“外挂式”汉化工具，用于在其他MOD载入后，再外挂载入语言文件，实现不需要修改原MOD就能实现外挂汉化
 + 只要原MOD更新后没有修改语言文件，汉化也不会受到更新影响
@@ -205,6 +209,8 @@
 | [Cowboys&Demons](#cowboysdemons) | 牛仔与恶魔 | QL汉化 | :heavy_check_mark:  | :+1::+1:| :file_folder:  :file_folder: |||
 | [qqyx的3r扩展](#qqyx的3r扩展) | 九剑、灵能及3R职业扩展 | 自带 | :heavy_check_mark:  | :+1::+1:| :file_folder: |||
 | [CotW-Wrath](#CotW-Wrath) | COTW的移植 | 自带 | :x:  | 未正式完成，但也能用| :file_folder::file_folder: |🛠️🛠️||
+| [英雄无敌装备扩展](#英雄无敌装备扩展) | 引入 158 件《魔法门之英雄无敌》系列经典武器、护甲、盾牌与传奇宝物等 | 自带 | :heavy_check_mark:  | :+1::+1:| :file_folder: |||
+| [机械改造飞升](#机械改造飞升) | 提供一套独立运行的机械飞升副神话道途与纽玫瑞亚科技改造扩展模块 | 自带 | :heavy_check_mark:  | :+1::+1:| :file_folder: |||
 
 备注
 + UMM一栏为是否使用UMM安装
@@ -4876,7 +4882,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 -------------------------------------------
 
 ### [CotW-Wrath](https://github.com/sxl1216/CotW-Wrath)
-> *前置：* modmenu、TabletopTweaks-Core、Wrath Patches、ExpandedContent。或许还有Ebon's Content Mod、Character Options+、DarkCodex、Prestige Plus、Tome of the Firebird和Ha之类的，主要我测试环境是把这些mod装全了的，一些职业也会给这些mod做了的法术
+> *前置：* modmenu、TabletopTweaks-Core、Wrath Patches、ExpandedContent。或许还有Ebon's Content Mod、Character Options+、DarkCodex、Prestige Plus、Tome of the Firebird和Ha之类的，主要我测试环境是把这些mod装全了的，一些职业也会给这些mod做了的法术，和其他添加接入原生UI的mod一起使用时建议搭配[菜单扩展框架](https://github.com/cccccjjjjoker/wotr-service-bar)，以及请装上[Performance Fixes]，不然加载时间会很长
 > *中文：* **已自带中文**<br>
 > *安装方式：* **非UMM**<br>
 > *新增内容：* 使用ai将拥王者的大型mod-cotw的内容移植进正义之怒中<br>
@@ -5188,6 +5194,24 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------
 
+### [英雄无敌装备扩展](https://github.com/cccccjjjjoker/wotr-heroes-equipment-mod)
+> *前置：* 无
+> *中文：* **自带中文**<br>
+> *安装方式：* **UMM**（0.32.4及以上）<br>
+> *新增内容：* 为《开拓者：正义之怒》引入 158 件《魔法门之英雄无敌》系列经典武器、护甲、盾牌与传奇宝物等<br>
++ 作者为国人，也在mod交流群内，可加群反馈
+
+-------------------------------------------
+
+### [机械改造飞升](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension)
+> *前置：* 无，但和其他添加接入原生UI的mod一起使用时建议搭配[菜单扩展框架](https://github.com/cccccjjjjoker/wotr-service-bar)
+> *中文：* **自带中文**<br>
+> *安装方式：* **UMM**（0.32.4及以上）<br>
+> *新增内容：* 为《开拓者：正义之怒》提供一套独立运行的机械飞升副神话道途与纽玫瑞亚科技改造扩展模块<br>
++ 与英雄无敌装备扩展为同一国人作者
+
+-------------------------------------------
+
 ### 功能MOD索引
 + [ToyBox](https://github.com/xADDBx/ToyBox-Wrath) :v::v::v:改人物、查蓝图、找物品、调队伍，也能查看对话选项和结果
 + [ModTag](https://github.com/YLMstring/ModTag) mod标记（建议换用ModTagEx）
@@ -5195,7 +5219,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 + [RespecMod](https://github.com/BarleyFlour/RespecMod) :v::v::v:洗点MOD，队友也能从头洗，可以保留初始属性或自定义购点数
 + [BubblesBuffs](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/195) :v::v::v:自动BUFF
 + [Performance Fixes](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/797):v::v::v:缩短游戏启动和MOD载入时间，也对即时制下的特效做了些优化
-+ [MoreResponsiveLevelUp](https://github.com/Xgatt/MoreResponsiveLevelUp) 加快升级界面的响应。装了旧版Harmony后建卡闪退的，试试1.0.1或更新版
++ [MoreResponsiveLevelUp](https://github.com/Xgatt/MoreResponsiveLevelUp) :v::v::v:加快升级界面的响应。装了旧版Harmony后建卡闪退的，试试1.0.1或更新版
 + [NWN2QuickCast](https://github.com/thehambeard/NWN2QuickCast):v::v:类似无冬之夜2的快速施法菜单
 + [BubbleTweaks](https://github.com/factubsio/BubbleTweaks) :v:选项调节（调节动画速度等）
 + [MoreBulkSell](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/163) :v:强化自动出售（一键出售支持更多物品）
