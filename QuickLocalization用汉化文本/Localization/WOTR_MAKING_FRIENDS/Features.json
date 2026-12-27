@@ -37,7 +37,7 @@
   {
     "Key": "wotr-making-friends.summonerbondedsensesfeature.description",
     "zhCN": "从2级开始，召唤师可以分享他幻灵的知觉：从听觉、视觉、嗅觉、味觉以及幻灵触碰物品的感觉。幻灵的察觉等级与召唤师的察觉等级相同，除非幻灵有着更高的察觉等级。",
-    "enGB": "At 2nd level, a summoner can share the senses of his eidolon, hearing, seeing, smelling, tasting, and touching everything the eidolon does./nThe summoner's perception ranks are equal to their eidolon's, if they eidolon has more ranks in perception."
+    "enGB": "At 2nd level, a summoner can share the senses of his eidolon, hearing, seeing, smelling, tasting, and touching everything the eidolon does.\nThe summoner's perception ranks are equal to their eidolon's, if they eidolon has more ranks in perception."
   },
   {
     "Key": "wotr-making-friends.summonermakerscallfeature.name",
@@ -1679,8 +1679,8 @@
   },
   {
     "Key": "wotr-making-friends.evolutionmagicattacksfeature.description",
-    "zhCN": "幻灵在判断能否克服伤害减免时，它的所有天生攻击均被视为魔法武器",
-    "enGB": "The eidolon's attacks are considered magical for the purpose of bypassing DR."
+    "zhCN": "在克服伤害减免时，幻灵的攻击视为魔法武器。幻灵达到10级后，在克服伤害减免时，其所有天生攻击还视为具有主人的阵营。",
+    "enGB": "The eidolon's attacks are considered magical for the purpose of bypassing DR. If the eidolon is 10th level or higher, all of the eidolon’s natural attacks are treated as the alignment of the eidolon's master for the purpose of overcoming damage reduction."
   },
   {
     "Key": "wotr-making-friends.evolutionnaturalarmorfeature.name",
@@ -1776,12 +1776,12 @@
   {
     "Key": "wotr-making-friends.evolutionskilledskillthieveryfeature.name",
     "zhCN": "技能精通 巧手",
-    "enGB": "Skilled, Thievery"
+    "enGB": "Skilled, Trickery"
   },
   {
     "Key": "wotr-making-friends.evolutionskilledskillthieveryfeature.description",
     "zhCN": "幻灵变得十分擅长某项技能，它在该项技能上获得+8种族加值。这项进化可以被选取多次。它的效果不会叠加。幻灵每次选取这项进化，都要应用至不同的技能上。",
-    "enGB": " The eidolon becomes espeskill. This evolution can be selected more than once. Its effects do not stack. Each time the eidolon selects this evolution, it applies to a different skill."
+    "enGB": "The eidolon becomes especially adept at a specific skill, gaining a +8 racial bonus on that skill. This evolution can be selected more than once. Its effects do not stack. Each time the eidolon selects this evolution, it applies to a different skill."
   },
   {
     "Key": "wotr-making-friends.evolutionskilledskillusemagicdevicefeature.name",

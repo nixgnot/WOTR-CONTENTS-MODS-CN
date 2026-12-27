@@ -26,5 +26,65 @@
     "enGB": "This thick leather belt is buckled with a bright bronze clasp in the shape of a fist.\r\n\r\nWhen worn, it grants its wearer a +2 enhancement bonus to Strength and allows him to apply his Strength modifier as a bonus on attack rolls instead of his Dexterity modifier when making ranged attacks with thrown weapons.",
     "zhCN": "这条厚皮革制腰带使用拳头状的亮铜色扣带。\r\n\r\n穿戴者的力量得到+2增强加值。并且允许穿戴者使用力量调整值代替敏捷调整值来进行远程投掷武器的攻击检定。",
     "ruRU": null
+  },
+  {
+    "Key": "9d7bc591-e2c9-53d5-9302-f409383481bf",
+    "ProcessTemplates": false,
+    "enGB": "Lesser Belt of Mighty Hurling",
+    "zhCN": "弱效猛力投掷腰带"
+  },
+  {
+    "Key": "85a0baae-c110-5c12-96d5-e82e984e5809",
+    "ProcessTemplates": false,
+    "enGB": "This thick leather belt is buckled with a bright bronze clasp in the shape of a fist.\r\n\r\nWhen worn, it grants its wearer a +2 enhancement bonus to Strength and allows him to apply his Strength modifier as a bonus on attack rolls instead of his Dexterity modifier when making ranged attacks with thrown weapons.",
+    "zhCN": "这条厚皮腰带配有一枚拳头形的亮铜搭扣。穿戴者的力量获得+2增强加值，使用投掷武器进行远程攻击时，可以用力量调整值代替敏捷调整值进行攻击检定。"
+  },
+  {
+    "Key": "36e21e7a-6ec1-54c8-b00d-0e48e5ec9d38",
+    "ProcessTemplates": false,
+    "enGB": "Boots of Levitation",
+    "zhCN": "悬浮之靴"
+  },
+  {
+    "Key": "c3536c25-0e8c-5af6-86ad-4151d69beb9e",
+    "ProcessTemplates": false,
+    "enGB": "These boots grant the wearer immunity to difficult terrain and ground effects.",
+    "zhCN": "穿戴者免疫困难地形和地面效果。"
+  },
+  {
+    "Key": "02ff217c-c2b5-530b-9f02-490077fc3ec0",
+    "ProcessTemplates": false,
+    "enGB": "Handwraps",
+    "zhCN": "裹手"
+  },
+  {
+    "Key": "502d4150-87e0-59a6-95fb-e5d89f6af803",
+    "ProcessTemplates": false,
+    "enGB": "Handwraps enchantments apply only to unarmed attacks.",
+    "zhCN": "裹手的附魔仅对徒手攻击生效。"
+  },
+  {
+    "Key": "b2102691-d397-5417-aa56-b61b636ed084",
+    "ProcessTemplates": false,
+    "enGB": "Radiance (handwraps)",
+    "zhCN": "辉光（裹手）"
+  },
+  {
+    "Key": "73cb630d-0e3e-5bf8-8180-defdb9ba2a9d",
+    "ProcessTemplates": false,
+    "enGB": "These handwraps are a special form of the longsword Radiance.",
+    "zhCN": "这副裹手是长剑“辉光”的特殊形态。"
+  },
+  {
+    "Key": "b2e8f0cb-408e-5fc8-8923-71eabd015bdf",
+    "ProcessTemplates": false,
+    "enGB": "Muleback Cords",
+    "zhCN": "驴背短衫"
+  },
+  {
+    "Key": "10eac82c-ae1c-5555-94aa-a8835b9c199a",
+    "ProcessTemplates": false,
+    "enGB": "These thick leather cords wrap around the wearer’s biceps and shoulders. When worn, they make the wearer’s muscles appear larger than normal. The wearer treats his Strength score as 8 higher than normal when determining his carrying capacity.",
+    "zhCN": "这件厚实的皮质短外套包裹着穿戴者的肩膀与上臂，使其肌肉显得格外壮实。计算负重能力时，穿戴者的力量值视为比实际值高8点。"
   }
 ]

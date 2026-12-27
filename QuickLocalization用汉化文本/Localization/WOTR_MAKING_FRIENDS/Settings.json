@@ -17,5 +17,23 @@
   {
     "Key": "wotr-making-friends.settings.reloadsetting.longdescription",
     "enGB": ""
+  },
+  {
+    "Key": "wotr-making-friends.settings.rulechangesheader",
+    "ProcessTemplates": false,
+    "enGB": "(Optional) Rule Changes",
+    "zhCN": "（可选）规则调整"
+  },
+  {
+    "Key": "wotr-making-friends.settings.sharespellspatch.description",
+    "ProcessTemplates": false,
+    "enGB": "Enable Share Spells Eidolon",
+    "zhCN": "启用与幻灵共享法术"
+  },
+  {
+    "Key": "wotr-making-friends.settings.sharespellspatch.longdescription",
+    "ProcessTemplates": false,
+    "enGB": "A summoner can cast spells from the summoner spellbook with a range of personal on their eidolon.",
+    "zhCN": "召唤师可以对自己的幻灵施放召唤师法术书中范围为“自身”的法术。"
   }
 ]

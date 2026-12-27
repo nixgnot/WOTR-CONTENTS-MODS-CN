@@ -62,8 +62,8 @@
   },
   {
     "Key": "ManifoldStare.Description",
-    "zhCN": "专长效果：你每轮可以多触发一次痛苦注视。\n特殊情况：该专长只在催眠师3级开始可选择一次，并在达到9级和15级后各可再选择一次。催眠师在获得深邃注视时可以选择该专长作为替代。",
-    "enGB": "Benefits: You can trigger your painful stare one additional time per round.\nSpecial:  This feat can be taken once by a 3rd-level mesmerist, and again when he reaches 9th and 15th levels. Its effects stack. A mesmerist can take this feat in place of a bold stare improvement."
+    "zhCN": "你每轮可以额外触发1次痛苦注视。你可以在3级、9级和15级时分别选取此专长。",
+    "enGB": "You can trigger your painful stare one additional time per round. You may select this feat at 3rd, 9th, and 15th level."
 
   },
   {

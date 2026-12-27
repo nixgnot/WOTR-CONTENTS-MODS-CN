@@ -47,5 +47,23 @@
     "ProcessTemplates": false,
     "enGB": "This {g|Encyclopedia:Spell}spell{/g} functions like Invisibility, except it applies to all party members.",
     "zhCN": "此{g|Encyclopedia:Spell}法术{/g}的效果如同隐形术，但会影响全体队员。"
-  }
+  },
+    {
+        "Key": "holyblareabilityname",
+        "ProcessTemplates": false,
+        "enGB": "Holy Blare",
+        "zhCN": "神圣号音"
+    },
+    {
+        "Key": "holyblareabilitydescription",
+        "ProcessTemplates": true,
+        "enGB": "All {g|Encyclopedia:Alignment}evil{/g} creatures in the 15-foot area must pass a {g|Encyclopedia:Saving_Throw}Will saving throw{/g} ({g|Encyclopedia:DC}DC{/g} 20) or be {g|ConditionConfusion}confused{/g} for {g|Encyclopedia:Dice}1d4{/g} {g|Encyclopedia:Combat_Round}rounds{/g} and suffer 1d4 {g|Encyclopedia:Energy_Damage}holy damage{/g} each round.",
+        "zhCN": "15尺范围内所有{g|Encyclopedia:Alignment}邪恶{/g}生物必须通过{g|Encyclopedia:Saving_Throw}意志豁免检定{/g}（{g|Encyclopedia:DC}DC{/g} 20），否则陷入{g|ConditionConfusion}困惑{/g}，持续{g|Encyclopedia:Dice}1d4{/g}{g|Encyclopedia:Combat_Round}轮{/g}，每轮受到1d4点{g|Encyclopedia:Energy_Damage}神圣伤害{/g}。"
+    },
+    {
+        "Key": "holyblarebuffdescription",
+        "ProcessTemplates": true,
+        "enGB": "This creature is {g|ConditionConfusion}confused{/g} for {g|Encyclopedia:Dice}1d4{/g} {g|Encyclopedia:Combat_Round}rounds{/g} and suffer 1d4 {g|Encyclopedia:Energy_Damage}holy damage{/g} each round.",
+        "zhCN": "该生物陷入{g|ConditionConfusion}困惑{/g}，持续{g|Encyclopedia:Dice}1d4{/g}{g|Encyclopedia:Combat_Round}轮{/g}，每轮受到1d4点{g|Encyclopedia:Energy_Damage}神圣伤害{/g}。"
+    }
 ]

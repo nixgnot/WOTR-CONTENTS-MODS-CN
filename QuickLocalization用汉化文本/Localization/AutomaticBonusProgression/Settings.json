@@ -32,5 +32,17 @@
     "ProcessTemplates": false,
     "zhCN": "调整出售物品时的价格倍率。由于购买物品的需求降低，默认值为30%。",
     "enGB": "Adjusts the multiplier to item sell value. Defaults to 30% to reflect the reduced need to buy items."
+  },
+  {
+    "Key": "ABP.Settings.LegendaryGifts",
+    "ProcessTemplates": false,
+    "enGB": "Enable Legendary Gifts",
+    "zhCN": "启用传奇赐福"
+  },
+  {
+    "Key": "ABP.Settings.LegendaryGifts.Description",
+    "ProcessTemplates": false,
+    "enGB": "Enables Legendary Gifts which grant additional bonuses for mythic levels.",
+    "zhCN": "启用传奇赐福，使角色随神话等级提升获得额外加值。"
   }
 ]

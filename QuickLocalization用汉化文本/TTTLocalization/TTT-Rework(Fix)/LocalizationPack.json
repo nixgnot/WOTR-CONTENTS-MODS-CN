@@ -5,7 +5,7 @@
       "Key": "ba6caea33b7a4beca16198d874537bf0",
       "SimpleName": "AbundantCasting.Description",
       "ProcessTemplates": true,
-      "enGB": "You've learned a way to increase the number of spells you can cast per day.\nBenefit: You can cast four more spells per day of 1st, 2nd, and 3rd ranks each. This ability does not affect mythic spellbooks.",
+      "enGB": "You've learned a way to increase the number of spells you can cast per day.\nBenefit: You can cast two more spells per day of 1st, 2nd, and 3rd ranks each. This ability does not affect mythic spellbooks.",
       "ruRU": null,
       "deDE": null,
       "frFR": null,
@@ -555,7 +555,7 @@
       "Key": "895ae5031b5a41f288e3a8adec3e6fb8",
       "SimpleName": "SupersonicSpeedFeature.Description",
       "ProcessTemplates": true,
-      "enGB": "Azata is able to make one additional attack an is always under the effect of haste spell, as long as she is engaged in combat. All melee and ranged weapon attacks against her have a 20% miss chance. All targeted spells aimed at her have a 10% miss chance. All the damage from area attacks against her is halved, even if previously reduced by saving throw.\nNote: When character have miss chance and concealment at the same time, then only best bonus applied.",
+      "enGB": "Azata is able to make one additional attack and is always under the effect of haste spell, as long as she is engaged in combat. All melee and ranged weapon attacks against her have a 20% miss chance. All targeted spells aimed at her have a 10% miss chance. All the damage from area attacks against her is halved, even if previously reduced by saving throw.\nNote: When character have miss chance and concealment at the same time, then only best bonus applied.",
       "ruRU": null,
       "deDE": null,
       "frFR": null,
@@ -998,6 +998,17 @@
       "ProcessTemplates": true,
       "enGB": "Azata gains a <b><color=#703565><link=\"Encyclopedia:Bonus\">bonus</link></color></b> equal to her mythic rank on <b><color=#703565><link=\"Encyclopedia:Attack\">attack</link></color></b> and <b><color=#703565><link=\"Encyclopedia:Damage\">damage rolls</link></color></b>. Whenever she hits with a charge attack or confirms a <b><color=#703565><link=\"Encyclopedia:Critical\">critical hit</link></color></b>, the target has to pass a <b><color=#703565><link=\"Encyclopedia:Saving_Throw\">Fortitude saving throw</link></color></b>, with <b><color=#703565><link=\"Encyclopedia:DC\">DC</link></color></b> equal to 10 + your mythic rank + <b><color=#703565><link=\"Encyclopedia:Strength\">Strength</link></color></b> modifier. If the target fails a saving throw one of the following action happens at random:\nEnemy is <b><color=#703565><link=\"ConditionStunned\">stunned</link></color></b> for <b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b> <b><color=#703565><link=\"Encyclopedia:Combat_Round\">rounds</link></color></b> (30%)\nEnemy is <b><color=#703565><link=\"ConditionProne\">prone</link></color></b> for 1d4 rounds (20%)\nEnemy is pushed away 15 feet and is stunned for 1d4 rounds (20%)\nEnemy is crippled till the end of the fight: they can no longer move and suffers a -3 <b><color=#703565><link=\"Encyclopedia:Penalty\">penalty</link></color></b> to attack rolls and <b><color=#703565><link=\"Encyclopedia:Armor_Class\">AC</link></color></b> (15%)\nEnemy becomes <b><color=#703565><link=\"ConditionExhausted\">exhausted</link></color></b> (10%)\nEnemy is killed (5%)\nAdditionally, Azata can decide to lose these advantages to instead bolster the physical abilities of companions. They gain a bonus on all attack and damage rolls equal to +1 per 2 Azata's mythic ranks.",
       "zhCN": "灵使在<b><color=#703565><link=\"Encyclopedia:Attack\">攻击</link></color></b>和<b><color=#703565><link=\"Encyclopedia:Damage\">伤害掷骰</link></color></b>上获得等于其神话阶层的<b><color=#703565><link=\"Encyclopedia:Bonus\">加值</link></color></b>。每当她的冲锋攻击命中，或者确认一次<b><color=#703565><link=\"Encyclopedia:Critical\">重击</link></color></b>时，目标都必须进行<b><color=#703565><link=\"Encyclopedia:Saving_Throw\">强韧豁免检定</link></color></b>，<b><color=#703565><link=\"Encyclopedia:DC\">难度等级（DC）</link></color></b>为10+灵使道途角色的神话阶层+<b><color=#703565><link=\"Encyclopedia:Strength\">力量</link></color></b>调整值。如果目标豁免失败，随机发生以下一种情况：\n敌人<b><color=#703565><link=\"ConditionStunned\">震慑</link></color></b><b><color=#703565><link=\"Encyclopedia:Dice\">1d4</link></color></b><b><color=#703565><link=\"Encyclopedia:Combat_Round\">轮</link></color></b>（30%）\n敌人<b><color=#703565><link=\"ConditionProne\">倒地</link></color></b>1d4轮（20%）\n敌人被推离15英尺，并震慑1d4轮（20%）\n敌人在战斗结束前陷入伤残：无法移动，攻击检定和<b><color=#703565><link=\"Encyclopedia:Armor_Class\">防御等级（AC）</link></color></b>承受-3<b><color=#703565><link=\"Encyclopedia:Penalty\">减值</link></color></b>（15%）\n敌人<b><color=#703565><link=\"ConditionExhausted\">力竭</link></color></b>（10%）\n敌人被杀死（5%）\n此外，灵使可以放弃上述好处，改为强化同伴的身体能力。灵使每拥有2个神话阶层，同伴的所有攻击检定和伤害掷骰就获得+1加值。"
+    },
+    {
+      "Key": "1b24851e41994d9ebbf5188a7e992de4",
+      "SimpleName": "AbundantCasting.Description",
+      "ProcessTemplates": true,
+      "enGB": "You've learned a way to increase the number of spells you can cast per day.\nBenefit: You can cast four more spells per day of 1st, 2nd, and 3rd ranks each. This ability does not affect mythic spellbooks.",
+      "ruRU": null,
+      "deDE": null,
+      "frFR": null,
+      "zhCN": "你已经学会了增加每日施法次数的方法。\n效果：你每天可以额外施放1、2、3环法术各4次。此能力不影响神话法术书。",
+      "esES": null
     }
   ]
 }

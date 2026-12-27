@@ -65,7 +65,7 @@
   {
     "Key": "HungryGhostMonk.LifeFunnel.Description",
     "zhCN": "6级起，般若僧可以自其他生物身上夺取精气，如果武僧的气池内至少还有1点气。当武僧对活物造成重击，或使其生命值降到0以下，他便可以汲取目标的精气，使他恢复等同般若僧等级的生命值。此效果不能让般若僧的生命值超过原本的上限。和吸星大法一样，大多数僧侣厌恶此法，认为这与亡灵对生者所行之事无异。你不能同时使用吸星大法和蚀溃众生。",
-    "enGB": "At 6th level, a hungry ghost monk can steal a creature抯 life force to replenish his own. If the monk has at least 1 ki point in his ki pool and scores a confirmed critical hit against a living enemy or reduces a living enemy to 0 or fewer hit points, he heals a number of hit points equal to his monk level. As with steal ki, some monks believe that life funnel is an unsavory act, no better than what the undead do to the living. A monk with this ability cannot steal both ki and hit points at the same time. This ability replaces the ki power normally gained at 6th level."
+    "enGB": "At 6th level, a hungry ghost monk can steal a creature’s life force to replenish his own. If the monk has at least 1 ki point in his ki pool and scores a confirmed critical hit against a living enemy or reduces a living enemy to 0 or fewer hit points, he heals a number of hit points equal to his monk level. As with steal ki, some monks believe that life funnel is an unsavory act, no better than what the undead do to the living. A monk with this ability cannot steal both ki and hit points at the same time. This ability replaces the ki power normally gained at 6th level."
   },
 
   {
@@ -135,8 +135,8 @@
 
   {
     "Key": "FlamboyantArcana.Description",
-    "zhCN": "魔战士获得游荡剑客炫技列表中的大胆特技和适时格挡反击炫技。魔战士只能使用他的奥法能量池（不能使用时髦值）来满足他从这个奥秘中所获得的炫技或“奥能炫技”获得的炫技的消耗，他不能用奥法点数来通过使用别的职业或专长获得的炫技，也不能使用游荡剑客恢复时髦点的方法恢复奥法能量池中的奥法点数。\n增加勇毅和时髦值的数量，或减少勇毅和时髦值的消耗，或其他影响勇毅和时髦值的效果不会因为魔战士选择该奥秘而影响魔战士的奥法能量池。\n大胆特技（Ex）：1级时，魔战士可以在她进行特技动作、攀爬、逃脱术、飞行、骑术和游泳检定时花费1点奥法点数来投一个D6并将结果加到检定结果上。她必须在进行检定之前使用这个能力。如果这次D6投出了自然6，她能再投掷一个D6并将结果也加入检定结果。魔战士最多能通过投出自然6继续投骰的次数等于她的敏捷调整值（至少1次）。\n适时格挡反击（Ex）：1级时，当一名敌人向魔战士发动近战攻击时，她可以花费1点奥法点数并使用一次借机攻击的次数来尝试格挡这次攻击。魔战士就如同进行一次借机攻击一般做一次攻击检定。如果她的攻击高于对方的攻击，则这次攻击自动失手。发动攻击的生物每比游荡剑客大一个体形，魔战士在这次攻击中都会承受-2的罚值。在魔战士进行了一次成功的格挡后，只要她还有至少1点时髦值，并且那个生物在她的触及范围之内，就可以对被她阻挡了攻击的敌人发动一次借机攻击。",
-    "enGB": "A magus gains the derring-do and opportune parry and riposte deeds from the swashbuckler's list of deeds. \nThe magus can spend only points from his arcane pool (not panache points) to use these deeds and any other deeds he gains from the deed arcana. He can抰 use points from his arcane pool to use deeds from other classes or those gained by feats, nor can he regain points to his arcane pool as a swashbuckler would regain panache points. \nEffects that add to, reduce the cost of, or otherwise affect panache or grit don't affect the arcane pool of a magus with this arcana. \nDerring-Do (Ex): At 1st level, a magus can spend 1 arcane pool point when she makes an Acrobatics, Climb, Escape Artist, Fly, Ride, or Swim check to roll 1d6 and add the result to the check. She can do this after she makes the check but before the result is revealed. If the result of the d6 roll is a natural 6, she rolls another 1d6 and adds it to the check. She can continue to do this as long as she rolls natural 6s, up to a number of times equal to her Dexterity modifier (minimum 1). \nOpportune Parry and Riposte (Ex): At 1st level, when an opponent makes a melee attack against the magus, she can spend 1 arcane pool point to attempt to parry that attack. The magus makes an attack roll as if she were making an attack of opportunity; for each size category the attacking creature is larger than the magus, the magus takes a ? penalty on this roll. If her result is greater than the attacking creature's result, the creature's attack automatically misses. The magus must declare the use of this ability after the creature's attack is announced, but before its attack roll is made. Upon performing a successful parry and if she has at least 1 arcane pool point, the magus can make an attack of opportunity against the creature whose attack she parried, provided that creature is within her reach."
+    "zhCN": "魔战士获得游荡剑客的大胆特技和适时格挡反击炫技。\n使用这些炫技及通过炫技奥秘获得的其他炫技时，他只能消耗奥法能量池点数，不能消耗时髦值。他无法消耗奥法点数来使用通过其他职业或专长获得的炫技，也不能以游荡剑客恢复时髦值的方式恢复奥法点数。\n增加时髦值或勇毅值、降低其消耗或以其他方式影响两者的效果，均不影响拥有此奥秘的魔战士的奥法能量池。\n大胆特技（特异能力）：1级起，魔战士在进行特技动作、攀爬、脱逃、飞行、骑术或游泳检定时，可以消耗1点奥法点数掷1d6，将结果加到检定上。她可以在检定掷骰后、结果揭晓前决定是否使用。若掷出自然6，可以再掷1d6并将结果加入检定。只要继续掷出自然6，就可以继续追加掷骰，最多追加等同于敏捷调整值的次数（至少1次）。\n适时格挡反击（特异能力）：1级起，敌人对魔战士发动近战攻击时，魔战士可以消耗1点奥法点数尝试格挡。她如同发动借机攻击一般进行攻击检定。攻击者的体型每比她大一级，该检定就承受−2减值。若结果高于攻击者的攻击检定结果，该次攻击自动失手。魔战士必须在敌人宣告攻击后、进行攻击检定前决定是否使用此能力。成功格挡后，只要她还剩至少1点奥法点数，且攻击者在她的触及范围内，就能对其发动一次借机攻击。",
+    "enGB": "A magus gains the derring-do and opportune parry and riposte deeds from the swashbuckler's list of deeds. \nThe magus can spend only points from his arcane pool (not panache points) to use these deeds and any other deeds he gains from the deed arcana. He can’t use points from his arcane pool to use deeds from other classes or those gained by feats, nor can he regain points to his arcane pool as a swashbuckler would regain panache points. \nEffects that add to, reduce the cost of, or otherwise affect panache or grit don't affect the arcane pool of a magus with this arcana. \nDerring-Do (Ex): At 1st level, a magus can spend 1 arcane pool point when she makes an Acrobatics, Climb, Escape Artist, Fly, Ride, or Swim check to roll 1d6 and add the result to the check. She can do this after she makes the check but before the result is revealed. If the result of the d6 roll is a natural 6, she rolls another 1d6 and adds it to the check. She can continue to do this as long as she rolls natural 6s, up to a number of times equal to her Dexterity modifier (minimum 1). \nOpportune Parry and Riposte (Ex): At 1st level, when an opponent makes a melee attack against the magus, she can spend 1 arcane pool point to attempt to parry that attack. The magus makes an attack roll as if she were making an attack of opportunity; for each size category the attacking creature is larger than the magus, the magus takes a –2 penalty on this roll. If her result is greater than the attacking creature's result, the creature's attack automatically misses. The magus must declare the use of this ability after the creature's attack is announced, but before its attack roll is made. Upon performing a successful parry and if she has at least 1 arcane pool point, the magus can make an attack of opportunity against the creature whose attack she parried, provided that creature is within her reach."
   },
 
   {
@@ -395,7 +395,7 @@
   {
     "Key": "Samsaran.Description",
     "zhCN": "轮回者是谜一般的类人生物，他们有着蓝色的肉身，以及如同涓涓流动的小溪般的透明血液，就算是年轻的轮回者也是古老的生物。轮回者的生命并不是简单地从生到死直线前进，而是一个从生到死然后重生的轮回。只要轮回者死去，他就会重生为一个年轻的轮回者开始一段新的生命。她过去的记忆会变得含糊不清——并且每次重生以后轮回者会变成不同的存在，拥有不同的人格，如同父母和孩子。\n轮回者看上去和人类相似，有着深色的头发和无瞳的白色眼睛。他们的肤色看上去像是阴暗的淡蓝色\n轮回者能够回忆起前世的教训和失败，他们寻求平衡和开悟的生活，以确保他们在死亡后能够重生，继续他们在历史中的跋涉。",
-    "enGB": "Mysterious humanoids with pale blue flesh and transparent blood like the waters of a trickling brook, samsarans are ancient creatures even in their youth. A samsaran's life is not a linear progression from birth to death, but rather a circle of birth to death to rebirth. Whenever a samsaran dies, it reincarnates anew as a young samsaran to live a new life. Her past memories remain vague and indistinct梐nd each new incarnation is as different a creature and personality as a child is to a parent. \nSamsarans appear similar to humans, with dark hair and solid white eyes with no pupils or irises. Skin tones are generally shades of light blue. \nCapable of recalling the lessons and failings of their previous incarnations, the samsarans seek to live lives of balance and enlightenment in order to ensure they are reborn upon death to continue their trek through history."
+    "enGB": "Mysterious humanoids with pale blue flesh and transparent blood like the waters of a trickling brook, samsarans are ancient creatures even in their youth. A samsaran's life is not a linear progression from birth to death, but rather a circle of birth to death to rebirth. Whenever a samsaran dies, it reincarnates anew as a young samsaran to live a new life. Her past memories remain vague and indistinct—and each new incarnation is as different a creature and personality as a child is to a parent. \nSamsarans appear similar to humans, with dark hair and solid white eyes with no pupils or irises. Skin tones are generally shades of light blue. \nCapable of recalling the lessons and failings of their previous incarnations, the samsarans seek to live lives of balance and enlightenment in order to ensure they are reborn upon death to continue their trek through history."
   },
 
   {
@@ -421,7 +421,7 @@
   {
     "Key": "Samsaran.ShardsOfThePast.Description",
     "zhCN": "轮回者前世的经历使她在两项特定的技能上获得加值。轮回者选择两个技能——她在这两个技能上均会获得+2种族加值，并且无论轮回者是什么职业，都视这些技能为本职技能。",
-    "enGB": " A samsaran's past lives grant her bonuses on two particular skills. A samsaran chooses two skills梥he gains a +2 racial bonus on both of these skills, and they are treated as class skills regardless of what class she actually takes."
+    "enGB": "A samsaran's past lives grant her bonuses on two particular skills. A samsaran chooses two skills—she gains a +2 racial bonus on both of these skills, and they are treated as class skills regardless of what class she actually takes."
   },
 
   {
@@ -718,7 +718,7 @@
   {
     "Key": "OrcSorcererBloodlinePowerOfGiants.Description",
     "zhCN": "15级起，你可以以个标准动作使体型增长为大型。在此形态下，你的力量获得+6体型加值，敏捷承受-2体型减值，体质获得+4加值和+4天生防御加值。你每天可以保持此形态分钟数等于角色等级。这段持续时间在使用时必须以1分钟为单位，但无需连续。",
-    "enGB": "At 15th level, you may grow to Large size as a standard action. At this size you gain a +6 size bonus to Strength, a ? penalty to Dexterity, a +4 size bonus to Constitution, and a +4 natural armor bonus. You may return to your normal size as a standard action. You may remain in this size for up to 1 minute per character level per day; this duration does not need to be consecutive, but it must be used in 1 minute increments."
+    "enGB": "At 15th level, you may grow to Large size as a standard action. At this size you gain a +6 size bonus to Strength, a –2 penalty to Dexterity, a +4 size bonus to Constitution, and a +4 natural armor bonus. You may return to your normal size as a standard action. You may remain in this size for up to 1 minute per character level per day; this duration does not need to be consecutive, but it must be used in 1 minute increments."
   },
 
   {
@@ -867,7 +867,7 @@
   {
     "Key": "Svirfneblin.SvirfneblinMagic.Description",
     "zhCN": "任何由地底侏儒所施放的幻术学派法术的豁免检定DC都会+1，且地底侏儒还获得每日可施放1次的类法术能力：目盲术、朦胧术。",
-    "enGB": "Svirfneblin add +1 to the DC of any illusion spells they cast. Svirfneblin also gain the following spell-like abilities: 1/day梑lindness, blur; caster level equals the svirfneblin's character level."
+    "enGB": "Svirfneblin add +1 to the DC of any illusion spells they cast. Svirfneblin also gain the following spell-like abilities: 1/day—blindness, blur; caster level equals the svirfneblin's character level."
   },
 
   {
@@ -1355,7 +1355,7 @@
   {
     "Key": "Suli.Description",
     "zhCN": "巨灵裔，又名苏里巨灵，是凡人和巨灵的后裔。他们或是在青春期就显现出了超凡的特质，或是在与妖灵遭遇时才觉醒。这些精力充沛的个体强壮而又富有魅力，可以呼唤四种元素的力量来增强他们的作战能力。他们既非妖灵也非人类，而是处于两个世界的夹缝之中，因此常常被认为并不归属于任何一个世界。",
-    "enGB": "Sulis, or suli-jann, are the descendents of mortals and jann. They manifest their otherworldly heritage in adolescence, or when awakened by an encounter with a genie. Strong and attractive, these dynamic individuals can call forth elemental energies to augment their prowess in combat. Neither genie nor quite human, sulis stand in two worlds and often feel as if they don抰 belong to either."
+    "enGB": "Sulis, or suli-jann, are the descendents of mortals and jann. They manifest their otherworldly heritage in adolescence, or when awakened by an encounter with a genie. Strong and attractive, these dynamic individuals can call forth elemental energies to augment their prowess in combat. Neither genie nor quite human, sulis stand in two worlds and often feel as if they don’t belong to either."
   },
 
   {
@@ -1435,7 +1435,7 @@
   {
     "Key": "Android.Description",
     "zhCN": "被称为仿生人的人造建构类人生物是科技成就上的奇迹，因为它们是多元宇宙里的纯粹意志的典范。在格拉力昂上，他们是纽梅利亚特有的，数千年来，当地的凯利德部落成员曾经说过他们是“星之纹身之子”，偶然从上古时期的太空船坠毁到当地造成的科技废墟瓦砾中冒出来的。\n仿生人的外表在许多方面与人类相同，而对于不了解的人来说，要区分两者可能很难。然而，在适当的光线下，仿生人的外星本性会被眼睛中的金属光泽和纹身般的生化电路所揭开。他们的身体完全是人造的，由模仿人肉与骨骼的柔韧性、形状和密度的材料所制成。他们的器官完美的模仿了人类，只有通过检查这些系统的材料与组成 - 使用了透明的油和聚合物合金，而不是血液和骨髓 - 可以猜测他们的生理构造是来自外星。仿生人的尺寸与人类大致相同; 平均来说，他们有6尺高，重200磅。\n凯利德的萨满说，仿生人是从金属子宫里并切断了电气脐带所“诞生”的。即使是仿生人也不能反驳或证实这样的故事，因为从纽梅瑞亚遗址出现的大多数仿生人都是这样赤裸裸的，对于他们怎么来到这陌生的世界，没有任何记忆。 他们的复杂设计与格拉力昂太阳系已知的任何种族都不同，导致许多人怀疑他们（以及他们撞在格拉利昂上的外星人飞船）来自一个遥远的恒星系统，甚至是另一个银河系。\n仿生人与魔像和其他无心智构装体的区别是，仿生人是活生生的生物，并拥有灵魂。同样，仿生人不会永远活着，但只要不遭受到暴力或悲剧，他们的身体不会恶化。相反，一个仿生人的人造(cybernetic)心灵最终在大约一个世纪后会关闭并自我重新启动，让身体空置几个星期，老旧的灵魂会去到浩瀚众界去，然后新生的灵魂会进入到身体当中。",
-    "enGB": "Androids are superficially identical to humans in many ways, and to the uninformed it can be difficult to differentiate the two. In the right light, though, androids' alien nature is revealed by the metallic sheen in their eyes and the biological, tattoo-like circuitry that riddles their skin. Their bodies are completely artificial, though made of materials that mimic the flexibility, shape, and density of human flesh and bone. Their organs mirror those of humans so well that only by examining the materials and makeup of these systems梬hich use sheeny oils and polymer alloys rather than blood and marrow梒ould one guess that their physiology is alien. Androids are roughly the same size as humans; on average, they are 6 feet tall and weigh 200 pounds. \nShamans speak of great forges where androids are \"born\" from metal wombs and are cut from electrified umbilical cords. Even androids can抰 refute or verify such stories, since most who emerge from ruins do so naked and without any memories beyond their initial egress into the wide, unfamiliar world. Their complex design is unlike that of any race known, leading many to suspect that they originated from a distant star system or even another galaxy. \nWhat separates androids from golems and other mindless constructs is that androids are living beings and as such possess souls. Similarly, androids don抰 live forever, though barring violence or tragedy their bodies never deteriorate. Rather, an android抯 cybernetic mind eventually shuts down and self-restarts after about a century, leaving its body vacant for several weeks as the old soul departs for its final reward in the Great Beyond and a fresh, new soul finds its way into the shell."
+    "enGB": "Androids are superficially identical to humans in many ways, and to the uninformed it can be difficult to differentiate the two. In the right light, though, androids' alien nature is revealed by the metallic sheen in their eyes and the biological, tattoo-like circuitry that riddles their skin. Their bodies are completely artificial, though made of materials that mimic the flexibility, shape, and density of human flesh and bone. Their organs mirror those of humans so well that only by examining the materials and makeup of these systems—which use sheeny oils and polymer alloys rather than blood and marrow—could one guess that their physiology is alien. Androids are roughly the same size as humans; on average, they are 6 feet tall and weigh 200 pounds. \nShamans speak of great forges where androids are \"born\" from metal wombs and are cut from electrified umbilical cords. Even androids can’t refute or verify such stories, since most who emerge from ruins do so naked and without any memories beyond their initial egress into the wide, unfamiliar world. Their complex design is unlike that of any race known, leading many to suspect that they originated from a distant star system or even another galaxy. \nWhat separates androids from golems and other mindless constructs is that androids are living beings and as such possess souls. Similarly, androids don’t live forever, though barring violence or tragedy their bodies never deteriorate. Rather, an android’s cybernetic mind eventually shuts down and self-restarts after about a century, leaving its body vacant for several weeks as the old soul departs for its final reward in the Great Beyond and a fresh, new soul finds its way into the shell."
   },
 
   {
@@ -1812,7 +1812,7 @@
   {
     "Key": "Skinwalker.Description",
     "zhCN": "兽态人在大多数时候看起来像人类，但他们拥有着一种奇异的能力，可以变身成野兽般的类人生物，这些生物融合了血肉和毛发的骇人之处。\n大多数人认为兽态人是兽化人的混血后裔，或者他们也沾染了那些生物诅咒的些许痕迹。兽态人萨满祭司说他们是被自然或神祇选中的，成为人类世界和动物世界之间的桥梁。 事实真相或许介于这两种观点之间。因为实际上，兽态人是那些其家族谱系中的某个分支潜藏着狼人血统的人。 这些可怕的狼人和其他夜行生物的远亲后裔拥有着有别于大多数文明种族的特殊天赋，且会随机出现在偏远的人形生物族群中，以及他们自己隐秘的宗派之中。\n一对人类夫妇可能会生育出兽态人，由于潜伏的狼人血统在后代身上显现出来，使得孩子既非野兽亦非人类——或者，一对兽态人父母也可能生育出兽态人孩子，尽管这种结合有时也会生出人类后代。",
-    "enGB": "Skinwalkers resemble humans much of the time, but they possess the uncanny ability to transform into bestial humanoids who combine the most fearsome aspects of flesh and fur. \nMost people believe skinwalkers are half-breeds of lycanthropes, or that they share some slight version of the curse of those creatures. Skinwalker shamans say they are chosen by nature or the gods to be a bridge between the world of humanity and the animal world. The truth may lie somewhere between these two ideas. For indeed, skinwalkers are those with a lycanthrope crouching somewhere in the branches of their family tree. These distant progeny of monstrous werewolves and other creatures of the night have special talents unlike those of most civilized peoples, and they arise randomly among remote humanoid populations as well as within their own secretive sects. A pair of humans may give birth to a skinwalker梩he dormant lycanthropic ancestry making itself known in a child neither beast nor human梠r a pair of skinwalker parents may produce a skinwalker child, though these couplings can sometimes produce human children as well."
+    "enGB": "Skinwalkers resemble humans much of the time, but they possess the uncanny ability to transform into bestial humanoids who combine the most fearsome aspects of flesh and fur. \nMost people believe skinwalkers are half-breeds of lycanthropes, or that they share some slight version of the curse of those creatures. Skinwalker shamans say they are chosen by nature or the gods to be a bridge between the world of humanity and the animal world. The truth may lie somewhere between these two ideas. For indeed, skinwalkers are those with a lycanthrope crouching somewhere in the branches of their family tree. These distant progeny of monstrous werewolves and other creatures of the night have special talents unlike those of most civilized peoples, and they arise randomly among remote humanoid populations as well as within their own secretive sects. A pair of humans may give birth to a skinwalker—the dormant lycanthropic ancestry making itself known in a child neither beast nor human—or a pair of skinwalker parents may produce a skinwalker child, though these couplings can sometimes produce human children as well."
   },
 
   {
@@ -1876,8 +1876,8 @@
 
   {
     "Key": "Coldborn.Description",
-    "zhCN": "熊人后裔以其作为荒野捍卫者的身份而闻名和受人尊敬。 他们倾向于在林地中开辟自己的位置，作为林地向导、游侠和隐士，人类可以在荒野中向他们寻求指引。\n他们被称为冷嗣，是因为他们通常在冬季变得迟钝和孤僻，除非有要事需要处理，并且在冬季结束时，他们会恢复典型的举止，并焕发出新的活力。\n尽管他们经常避开大型聚居地，但众所周知，冷嗣会违抗他们熊类的冲动，转而追求他们类人生物对社群的渴望，他们或自行组成小型紧密的社群（由几个家庭或由挚友组成的选定家庭构成），或安排年度或季节性聚会，以便与来自该地区各处的同伴保持联系。\n熊人后裔以其勤劳而闻名，并且经常通过交易兽皮、皮革和其他森林产品来维持生计。 这种交易使他们能够获得有用的工具，以保卫家园和度过艰难时期。 这也意味着他们经常与一些非冷嗣之人接触，尽管他们认为大多数外来者贪婪且痴迷于财富和地位。 在北部和山区，这种态度为他们赢得了僧侣的高度尊重。 与熊人类似，冷嗣往往肩膀宽阔、肌肉发达、五官棱角分明，但除非他们确实经历过艰苦的劳动生活，否则他们通常不会像熊人那样显得饱经风霜。\n冷嗣兽态人的体质属性获得+2种族加值，魅力属性获得-2种族减值，在运动和学识（自然）技能检定上获得+2种族加值。 当他们处于兽化形态时，感知属性获得+2种族加值，获得一次造成1d6伤害的主要抵刺攻击，以及两次造成1d4伤害的爪抓攻击。",
-    "enGB": "Werebear-kin are known and respected as defenders of the wilds. They tend to carve out niches as woodland guides, rangers, and recluses to whom humans can turn for guidance in the wilderness. \nThey are called coldborn because they often become torpid and withdrawn during the winter months unless they have matters to attend to, and they resume their typical demeanors with renewed energy at winter's end. \nAlthough they often avoid large settlements, coldborn are known to defy their ursine urges in favor of their humanlike desire for community, either forming small, intimate communities of their own (consisting of a few families or a chosen family of good friends) or arranging annual or seasonal gatherings to keep in touch with their fellows from all across the area. \nWerebear-kin are renowned for their industriousness, and often make a good living trading in skins, leather, and other products of the forest. This trade allows them to acquire useful tools for defending their homes and surviving lean times. It also means that they are often in contact with a few non-coldborn, though they regard most outsiders as greedy and obsessed with wealth and status. In northern and mountainous regions, this attitude has earned them a great deal of respect from monks. Like werebears, coldborn tend to be quite broad-shouldered, muscular, and strong-featured, but they generally do not share werebears' work-worn appearance unless they have actually known a life of hard labor. \nColdborn skinwalkers receive a +2 racial bonus to Constitution, a -2 penalty to Charisma, and a +2 racial bonus to Athletics and Lore (Nature) skills. When in their bestial form, they gain a +2 racial bonus to Wisdom, a primary gore attack that deals 1d6 damage, and two claw attacks which deal 1d4 damage."
+    "zhCN": "熊人后裔以其作为荒野捍卫者的身份而闻名和受人尊敬。 他们倾向于在林地中开辟自己的位置，作为林地向导、游侠和隐士，人类可以在荒野中向他们寻求指引。\n他们被称为冷嗣，是因为他们通常在冬季变得迟钝和孤僻，除非有要事需要处理，并且在冬季结束时，他们会恢复典型的举止，并焕发出新的活力。\n尽管他们经常避开大型聚居地，但众所周知，冷嗣会违抗他们熊类的冲动，转而追求他们类人生物对社群的渴望，他们或自行组成小型紧密的社群（由几个家庭或由挚友组成的选定家庭构成），或安排年度或季节性聚会，以便与来自该地区各处的同伴保持联系。\n熊人后裔以其勤劳而闻名，并且经常通过交易兽皮、皮革和其他森林产品来维持生计。 这种交易使他们能够获得有用的工具，以保卫家园和度过艰难时期。 这也意味着他们经常与一些非冷嗣之人接触，尽管他们认为大多数外来者贪婪且痴迷于财富和地位。 在北部和山区，这种态度为他们赢得了僧侣的高度尊重。 与熊人类似，冷嗣往往肩膀宽阔、肌肉发达、五官棱角分明，但除非他们确实经历过艰苦的劳动生活，否则他们通常不会像熊人那样显得饱经风霜。\n冷嗣兽态人的体质属性获得+2种族加值，魅力属性获得-2种族减值，在运动和学识（自然）技能检定上获得+2种族加值。 当他们处于兽化形态时，感知属性获得+2种族加值，获得一次造成1d6伤害的主要啮咬攻击，以及两次造成1d4伤害的爪抓攻击。",
+    "enGB": "Werebear-kin are known and respected as defenders of the wilds. They tend to carve out niches as woodland guides, rangers, and recluses to whom humans can turn for guidance in the wilderness. \nThey are called coldborn because they often become torpid and withdrawn during the winter months unless they have matters to attend to, and they resume their typical demeanors with renewed energy at winter's end. \nAlthough they often avoid large settlements, coldborn are known to defy their ursine urges in favor of their humanlike desire for community, either forming small, intimate communities of their own (consisting of a few families or a chosen family of good friends) or arranging annual or seasonal gatherings to keep in touch with their fellows from all across the area. \nWerebear-kin are renowned for their industriousness, and often make a good living trading in skins, leather, and other products of the forest. This trade allows them to acquire useful tools for defending their homes and surviving lean times. It also means that they are often in contact with a few non-coldborn, though they regard most outsiders as greedy and obsessed with wealth and status. In northern and mountainous regions, this attitude has earned them a great deal of respect from monks. Like werebears, coldborn tend to be quite broad-shouldered, muscular, and strong-featured, but they generally do not share werebears' work-worn appearance unless they have actually known a life of hard labor. \nColdborn skinwalkers receive a +2 racial bonus to Constitution, a -2 penalty to Charisma, and a +2 racial bonus to Athletics and Lore (Nature) skills. When in their bestial form, they gain a +2 racial bonus to Wisdom, a primary bite attack that deals 1d6 damage, and two claw attacks which deal 1d4 damage."
   },
 
   {
@@ -2033,7 +2033,7 @@
   {
     "Key": "Bloodmarked.Description",
     "zhCN": "血印如同蝙蝠兽化人一样，通常具有群居性，并且常常顺从于他们蝠群中的上级，甚至是其他领导者或雇主。 他们天性合群但又野蛮，喜欢利用他们朴实无华的自然形态来欺骗他人，然后再展现他们真正的野兽般的力量。 血印通过他们摆脱群体束缚、做出自己的选择以及与人类交往的能力，展现出他们的人类血统，他们不会试图将自己的生活方式强加于人类，尽管群体强烈反对制造麻烦者，如果有人与群体作对，麻烦制造者会发现很难得到其他蝙蝠人后裔的支持。\n与蝙蝠兽化人一样，血印也热衷于精心设计的社交仪式，这些仪式可以增强群体的凝聚力和忠诚度。 \n蝙蝠人后裔的仪式通常包括穿着蝙蝠皮、献祭动物或类人生物以及饮用鲜血。\n蝙蝠人后裔最常出没于茂密的森林和丛林附近。 由于对局外人缺乏信任，蝙蝠人后裔常常在文明社会的边缘形成封闭的社群，每个血印都忠诚于社群中的每一位成员，以及击败所有挑战者的领导者。 然而，与其他兽态人一样，血印通常出生在不包含其他同类的社会中，而这些个体倾向于寻找替代性的蝠群，通常以暴力团伙、紧密结合的冒险队伍，甚至是与世隔绝的学术圈子的形式出现，具体取决于个体的性格。 血印通常身材高挑而瘦削，头发颜色较深，面部轮廓硬朗。 视力不佳在蝙蝠人后裔中相对常见，尽管他们的听觉和嗅觉通常都足够灵敏，可以弥补视力的不足。\n血印兽态人的敏捷属性获得+2种族加值，感知属性获得-2种族减值，在运动和察觉技能检定上获得+2种族加值。 当他们处于兽化形态时，魅力属性获得+2种族加值，获得一次造成1d6伤害的主要啮咬攻击，并且移动速度获得10英尺的种族加值。",
-    "enGB": "Bloodmarked, like werebats, are generally communal and often defer readily to their superiors within their flocks or even other leaders or employers. They tend to be gregarious yet savage, and enjoy using their unassuming natural forms to trick others before revealing their true bestial powers. Bloodmarked reveal their human ancestry in their ability to break from the group, make their own choices, and associate with humans without trying to force their way of life upon them, although troublemakers are strongly frowned upon and find it hard to get any other werebat-kin to take their side if in opposition to the group. \nLike werebats, bloodmarked are fond of elaborate social ceremonies that strengthen group cohesion and loyalty. \nWerebat-kin ceremonies often involve wearing bat skins, sacrificing animals or humanoids, and drinking blood. \nWerebat-kin are most commonly found near dense forests and jungles. With little trust for outsiders, werebat-kin often form insular communities at the fringes of civilized societies, with each bloodmarked being loyal to every member of the community and whichever leader has bested all challengers. Like other skinwalkers, however, bloodmarked are typically born into societies that don抰 include others of their kind, and these individuals are inclined to seek out surrogate flocks, generally in the form of violent gangs, tight-knit adventuring parties, or even insular academic circles, according to the individual抯 disposition. Bloodmarked are generally tall and slight, with dark hair and severe features. Poor eyesight is relatively common among werebat-kin, though they often hear and smell well enough to make up for it.\nBloodmarked skinwalkers receive a +2 racial bonus to Dexterity, a -2 penalty to Wisdom, and a +2 racial bonus to Athletics and Perception skills. When in their bestial form, they gain a +2 racial bonus to Charisma, a primary bite attack that deals 1d6 damage, and +10 foot racial bonus to movement speed."
+    "enGB": "Bloodmarked, like werebats, are generally communal and often defer readily to their superiors within their flocks or even other leaders or employers. They tend to be gregarious yet savage, and enjoy using their unassuming natural forms to trick others before revealing their true bestial powers. Bloodmarked reveal their human ancestry in their ability to break from the group, make their own choices, and associate with humans without trying to force their way of life upon them, although troublemakers are strongly frowned upon and find it hard to get any other werebat-kin to take their side if in opposition to the group. \nLike werebats, bloodmarked are fond of elaborate social ceremonies that strengthen group cohesion and loyalty. \nWerebat-kin ceremonies often involve wearing bat skins, sacrificing animals or humanoids, and drinking blood. \nWerebat-kin are most commonly found near dense forests and jungles. With little trust for outsiders, werebat-kin often form insular communities at the fringes of civilized societies, with each bloodmarked being loyal to every member of the community and whichever leader has bested all challengers. Like other skinwalkers, however, bloodmarked are typically born into societies that don’t include others of their kind, and these individuals are inclined to seek out surrogate flocks, generally in the form of violent gangs, tight-knit adventuring parties, or even insular academic circles, according to the individual’s disposition. Bloodmarked are generally tall and slight, with dark hair and severe features. Poor eyesight is relatively common among werebat-kin, though they often hear and smell well enough to make up for it.\nBloodmarked skinwalkers receive a +2 racial bonus to Dexterity, a -2 penalty to Wisdom, and a +2 racial bonus to Athletics and Perception skills. When in their bestial form, they gain a +2 racial bonus to Charisma, a primary bite attack that deals 1d6 damage, and +10 foot racial bonus to movement speed."
   },
 
   {
@@ -2072,7 +2072,7 @@
   {
     "Key": "ClassicSkinwalker.Description",
     "zhCN": "兽态人与自然的秩序协调一致，并且重视激情胜过理性。他们的感知属性获得+2种族加值，智力属性受到-2减值，在学识（自然）技能检定上获得+2种族加值。当他们处于兽化形态时，力量、敏捷或体质属性三者中选择一项获得+2种族加值，同时获得两次造成1d4伤害的爪抓攻击，以及+1天生防御加值。特定血统的兽态人会获得不同的属性调整值。",
-    "enGB": "Skinwalkers are well attuned to the natural order of things and value passion above reason. They gain +2 racial bonus to Wisdom, ? penalty to Intelligence, and a +2 racial bonus to Lore (Nature) skill checks. While in their bestial form, they gain a +2 racial bonus to either Strength, Dexterity, or Constitution, along with two claw attacks that deal 1d4 damage and a +1 bonus to natural armor. Skinwalkers of specific heritages gain different ability score modifiers, as indicated."
+    "enGB": "Skinwalkers are well attuned to the natural order of things and value passion above reason. They gain +2 racial bonus to Wisdom, –2 penalty to Intelligence, and a +2 racial bonus to Lore (Nature) skill checks. While in their bestial form, they gain a +2 racial bonus to either Strength, Dexterity, or Constitution, along with two claw attacks that deal 1d4 damage and a +1 bonus to natural armor. Skinwalkers of specific heritages gain different ability score modifiers, as indicated."
   },
 
   {
@@ -2475,7 +2475,7 @@
   {
     "Key": "Rougarou.Description",
     "zhCN": "狩狼人是狼头人身的类人生物，可以变身成狼。 虽然这有时会使其他人感到困惑，误以为狩狼人是狼人，但这些类人生物并非兽化人。 事实上，大多数狩狼人都厌恶狼人，并无情地猎杀他们。\n狩狼人的数量不多，分布也不广泛，他们倾向于居住在与世隔绝的社群中。 他们非常保护自己的家人和朋友，他们形成的社群往往十分严谨且守序。 在他们的家园，狩狼人主要集中在南部沼泽和湿地，据信那里是他们的起源地，但此后他们已扩散到世界其他地方。\n虽然大多数狩狼人社会都光明磊落且值得信赖，但与任何群体一样，其中也有一些暴力和侵略性成员。 这些邪恶的、独来独往的狩狼人偶尔会组成团伙，袭击乡村，掠夺善良和公正之人。 值得庆幸的是，狩狼人通常文明而忠诚，大多数狩狼人都很乐于追捕并惩罚他们那些因卑劣行径而堕落成野兽般的同族。\n狩狼人的年龄增长方式与人类相似，但他们往往比普通人类略高且更重。",
-    "enGB": "Rougarous are wolf-headed humanoids who can transform into wolves. While this sometimes confuses others into mistaking a rougarou for a werewolf, these humanoids are not lycanthropes. In fact, most detest werewolves and hunt them mercilessly. \nThe race isn抰 numerous or widespread, and rougarous tend to live in secluded communities. They are very protective of their families and friends, and the communities they form tend to be strict and lawful. In their homeland, rougarous are most plentiful in southern swamps and marshes, where it is believed they originated, but have since spread throughout the rest of the world. \nWhile most of rougarou society is upstanding and trustworthy, as with any group there are some violent and aggressive members. These evil, loner rougarous occasionally form into packs that raid the countryside and prey upon the just and kind. Thankfully, rougarous are generally civilized and loyal, and most are quick to hunt down and punish their feral kin for their foul deeds. \nRougarous age like humans, but they tend to be slightly taller and heavier than typical humans."
+    "enGB": "Rougarous are wolf-headed humanoids who can transform into wolves. While this sometimes confuses others into mistaking a rougarou for a werewolf, these humanoids are not lycanthropes. In fact, most detest werewolves and hunt them mercilessly. \nThe race isn’t numerous or widespread, and rougarous tend to live in secluded communities. They are very protective of their families and friends, and the communities they form tend to be strict and lawful. In their homeland, rougarous are most plentiful in southern swamps and marshes, where it is believed they originated, but have since spread throughout the rest of the world. \nWhile most of rougarou society is upstanding and trustworthy, as with any group there are some violent and aggressive members. These evil, loner rougarous occasionally form into packs that raid the countryside and prey upon the just and kind. Thankfully, rougarous are generally civilized and loyal, and most are quick to hunt down and punish their feral kin for their foul deeds. \nRougarous age like humans, but they tend to be slightly taller and heavier than typical humans."
   },
 
   {
@@ -2952,8 +2952,8 @@
 
   {
     "Key": "Ganzi.WeaponPlay.Description",
-    "zhCN": "与女武神有着血统联系的熵裔，他们的血脉在战斗技能方面体现了出来。这一类熵裔总是擅长使用所有的简易武器和军用武器，并且他们即使没有任何战士职业等级也可以获得通常仅供战士选取的专长（例如：武器专精）。",
-    "enGB": "Ganzis with lineages that link to the valkyries manifest their heritage in their skill in combat. Such ganzis are always proficient with all simple and martial weapons, and they can qualify for feats normally available only to fighters (such as Weapon Specialization) even if they don抰 have any fighter class levels."
+    "zhCN": "与女武神有血脉联系的熵裔在战斗中展现出传承的天赋。他们擅长所有简易武器和军用武器，并能选取通常仅限战士的专长（如武器专精）。判断是否满足这些专长的先决条件时，将其角色等级视为战士等级。",
+    "enGB": "Ganzis with lineages that link to the valkyries manifest their heritage in their skill in combat. Such ganzis are always proficient with all simple and martial weapons, and they can qualify for feats normally available only to fighters (such as Weapon Specialization), treating their character level as their fighter level for purposes of prerequisites."
   },
 
   {
@@ -2991,8 +2991,8 @@
 
   {
     "Key": "Ganzi.AmorphousLimbs.Description",
-    "zhCN": "大漩涡的影响力显现在熵裔随意变形自身肢体的能力上，他们可以将肢体转变成天生武器，例如巨大的爪状手臂。 熵裔获得一次造成1d6伤害的天生爪抓攻击。",
-    "enGB": "The influence of the Maelstrom manifests in the ganzi's ability to transform one of her limbs at will, into a natural weapon such as a massive clawed arm. The ganzi gains a natural claw attack that deals 1d6 damage."
+    "zhCN": "受大漩涡影响，熵裔能将肢体变作天生武器，例如一条生有利爪的巨臂。熵裔可以随意用迅捷动作激活此能力，获得两次天生爪抓攻击，每次造成1d6点伤害。",
+    "enGB": "The influence of the Maelstrom manifests in the ganzi's ability to transform her limbs into a natural weapon such as a massive clawed arm. At will, the ganzi can activate this ability as a swift action to gain two natural claw attacks that deal 1d6 damage."
   },
 
   {
@@ -3390,7 +3390,7 @@
   {
     "Key": "BloodlineMutation.BloodIntensity.Description",
     "zhCN": "当你施放一个造成伤害的血脉狂怒者或术士法术时，你能增加它的最大伤害骰数量，等同于力量或魅力调整值（取其高者）。该能力在其他方面如同专长“法术加剧”一般运作，并不与其叠加。你在3级时每天可以使用该能力1次，每比3级多4个施法者等级就可以多使用一次，最高在19级可每天使用5次。",
-    "enGB": "Whenever you cast a bloodrager or sorcerer spell that deals damage, you can increase its maximum number of damage dice by an amount equal to your Strength or Charisma modifier, whichever is higher. This otherwise functions as梐nd does not stack with梩he Intensified Spell feat. You can use this ability once per day at 3rd level and one additional time per day for every 4 caster levels you have beyond 3rd, up to five times per day at 19th level."
+    "enGB": "Whenever you cast a bloodrager or sorcerer spell that deals damage, you can increase its maximum number of damage dice by an amount equal to your Strength or Charisma modifier, whichever is higher. This otherwise functions as—and does not stack with—the Intensified Spell feat. You can use this ability once per day at 3rd level and one additional time per day for every 4 caster levels you have beyond 3rd, up to five times per day at 19th level."
   },
 
   {
@@ -3404,5 +3404,1355 @@
     "Key": "BloodlineMutation.BloodPiercing.Description",
     "zhCN": "当你施放一个造成伤害的血脉狂怒者或术士法术时，被该法术影响的生物在对抗法术效果时，他们的能量抗性和法术抗力减少等同于你力量或魅力调整值的数值，取其高者。你在4级时每天能使用该能力一次，每比3级高5个施法者等级就可额外多使用一次，最高在18级可使用4次。",
     "enGB": "When you cast a bloodrager or sorcerer spell that deals damage, creatures affected by the spell reduce their energy resistance and spell resistance against the spell's effects by an amount equal to your Strength or Charisma modifier, whichever is higher. You can use this ability once per day at 4th level and one additional time per day for every 5 caster levels you have beyond 3rd, up to four times per day at 18th level."
+  },
+  {
+    "Key": "BloodlineMutation.PowerSelection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Bloodline Mutation",
+    "zhCN": "血承突变"
+  },
+  {
+    "Key": "BloodlineMutation.PowerSelection.Description",
+    "ProcessTemplates": false,
+    "enGB": "Although heirs to similar arcane bloodlines may share commonalities, the unique circumstances in which a bloodline enters a bloodrager or sorcerer’s lineage can result in the manifestation of particularly strange or unusual bloodline powers known as mutations. Whenever a bloodrager or a sorcerer gains a new bloodline power, she can swap her bloodline power for a bloodline mutation whose prerequisites she meets. Once this choice is made, it cannot be changed, and a bloodrager or sorcerer cannot swap a bloodline power that she has altered or replaced with an archetype for a bloodline mutation. A bloodrager need not be in a bloodrage to use her bloodline mutation powers.",
+    "zhCN": "继承相似奥术血承的人往往有共通之处，但血脉融入家系时的特殊际遇，有时会让血怒者或术士觉醒极不寻常的血承能力，称为血承突变。每当血怒者或术士获得新的血承能力时，可以将其换成满足先决条件的一项血承突变。一经选定便不能更改。已经被职业变体改动或替换的血承能力不能再换成突变。血怒者即使不处于血承狂暴状态，也可以使用血承突变能力。"
+  },
+  {
+    "Key": "KineticForm.Name",
+    "ProcessTemplates": false,
+    "enGB": "Kinetic Form",
+    "zhCN": "念力化形"
+  },
+  {
+    "Key": "KineticFormAcceptBurn.Name",
+    "ProcessTemplates": false,
+    "enGB": "Kinetic Form (Accept Burn)",
+    "zhCN": "念力化形（接受超载）"
+  },
+  {
+    "Key": "KineticFormLarge.Name",
+    "ProcessTemplates": false,
+    "enGB": "Kinetic Form (Large)",
+    "zhCN": "念力化形（大型）"
+  },
+  {
+    "Key": "KineticFormHuge.Name",
+    "ProcessTemplates": false,
+    "enGB": "Kinetic Form (Huge)",
+    "zhCN": "念力化形（超大型）"
+  },
+  {
+    "Key": "KineticForm.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: universal\nType: utility\nBurn: 1\nYou are able to suspend your body in a large mass of elemental matter. Until the next time your burn is removed, you can change your size to Large or shift back to your original size as a standard action. This doesn’t change your ability scores in any way. At 16th level, you can accept 1 additional point of burn to instead change your size to Huge. You cannot use kinetic form to decrease your size.",
+    "zhCN": "元素：通用\n类型：通用野性天赋\n超载：1\n你能将身体悬于大量元素物质之中。在下次消除超载前，你可以用标准动作将体型变为大型或恢复原本体型。此举不会改变任何属性值。16级起，你可以额外接受1点超载，改为将体型变为超大型。你不能用此能力缩小体型。"
+  },
+  {
+    "Key": "ClockworkHeart.Name",
+    "ProcessTemplates": false,
+    "enGB": "Clockwork Heart",
+    "zhCN": "发条之心"
+  },
+  {
+    "Key": "ClockworkHeart.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: earth\nType: utility\nBurn: 0\nYou have used your power over metal to add clockwork components to your own body. So long as these clockwork components are kept wound, you gain the benefits of both the Improved Initiative and Lightning Reflexes feats.",
+    "zhCN": "元素：土\n类型：通用野性天赋\n超载：0\n你运用操控金属的力量，将发条组件装入自己体内。只要发条保持上紧，你就同时获得精通先攻和闪电反射专长的效果。"
+  },
+  {
+    "Key": "AirsLeap.Name",
+    "ProcessTemplates": false,
+    "enGB": "Air's Leap",
+    "zhCN": "乘风跃"
+  },
+  {
+    "Key": "AirsLeap.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: air\nType: utility\nBurn: 0\nYou can conjure strong winds to propell you quickly through the air when jumping, gaining a bonus equal to your kineticist level on mobility skill checks.",
+    "zhCN": "元素：风\n类型：通用野性天赋\n超载：0\n起跳时，你能唤来强风推着自己飞速跃过空中。你的灵巧检定获得等同于操念使等级的加值。"
+  },
+  {
+    "Key": "WingsOfAir.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wings of Air",
+    "zhCN": "御风之翼"
+  },
+  {
+    "Key": "WingsOfAir.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: air\nType: utility\nBurn: 0\nThe air bends to your will, allowing you to soar to great heights. You are constantly under the effects of fly. If this effect is dispelled, you can call it forth again as a standard action.",
+    "zhCN": "元素：风\n类型：通用野性天赋\n超载：0\n气流听从你的意志，托着你飞上高空。你持续受到飞行术的影响。若该效果被解除，你可以用标准动作重新唤起。"
+  },
+  {
+    "Key": "SparkOfLifeAir.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spark of Life (Air)",
+    "zhCN": "生命闪烁（风）"
+  },
+  {
+    "Key": "SparkOfLifeAir.Description",
+    "ProcessTemplates": false,
+    "enGB": "You accept 1 point of burn to create a medium air elemental. It lasts for 1 round per kineticist level. At 12th level, a large elemental is summoned; at 14th level, a huge elemental is summoned; at 16th level, a greater elemental is summoned; and at 18th level, an elder elemental is summoned.",
+    "zhCN": "你接受1点超载，创造一个中型风元素，持续每操念使等级1轮。12级起改为召唤大型风元素，14级起为超大型风元素，16级起为高等风元素，18级起为长老风元素。"
+  },
+  {
+    "Key": "SparkOfLifeEarth.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spark of Life (Earth)",
+    "zhCN": "生命闪烁（土）"
+  },
+  {
+    "Key": "SparkOfLifeEarth.Description",
+    "ProcessTemplates": false,
+    "enGB": "You accept 1 point of burn to create a medium earth elemental. It lasts for 1 round per kineticist level. At 12th level, a large elemental is summoned; at 14th level, a huge elemental is summoned; at 16th level, a greater elemental is summoned; and at 18th level, an elder elemental is summoned.",
+    "zhCN": "你接受1点超载，创造一个中型土元素，持续每操念使等级1轮。12级起改为召唤大型土元素，14级起为超大型土元素，16级起为高等土元素，18级起为长老土元素。"
+  },
+  {
+    "Key": "SparkOfLifeFire.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spark of Life (Fire)",
+    "zhCN": "生命闪烁（火）"
+  },
+  {
+    "Key": "SparkOfLifeFire.Description",
+    "ProcessTemplates": false,
+    "enGB": "You accept 1 point of burn to create a medium fire elemental. It lasts for 1 round per kineticist level. At 12th level, a large elemental is summoned; at 14th level, a huge elemental is summoned; at 16th level, a greater elemental is summoned; and at 18th level, an elder elemental is summoned.",
+    "zhCN": "你接受1点超载，创造一个中型火元素，持续每操念使等级1轮。12级起改为召唤大型火元素，14级起为超大型火元素，16级起为高等火元素，18级起为长老火元素。"
+  },
+  {
+    "Key": "SparkOfLifeWater.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spark of Life (Water)",
+    "zhCN": "生命闪烁（水）"
+  },
+  {
+    "Key": "SparkOfLifeWater.Description",
+    "ProcessTemplates": false,
+    "enGB": "You accept 1 point of burn to create a medium water elemental. It lasts for 1 round per kineticist level. At 12th level, a large elemental is summoned; at 14th level, a huge elemental is summoned; at 16th level, a greater elemental is summoned; and at 18th level, an elder elemental is summoned.",
+    "zhCN": "你接受1点超载，创造一个中型水元素，持续每操念使等级1轮。12级起改为召唤大型水元素，14级起为超大型水元素，16级起为高等水元素，18级起为长老水元素。"
+  },
+  {
+    "Key": "SparkOfLife.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spark of Life",
+    "zhCN": "生命闪烁"
+  },
+  {
+    "Key": "SparkOfLife.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: universal\nType: utility\nBurn: 1\nYou breathe a semblance of life into elemental matter, which takes the form of a Medium elemental of any of your elements (air, earth, fire, or water) as if summoned by summon monster IV with a caster level equal to your kineticist level. At 12th level, you can choose to form a Large elemental as if by summon monster V; at 14th level, you can choose to form a Huge elemental as if by summon monster VI; at 16th level, you can choose to form a greater elemental as if by summon monster VII; and at 18th level, you can choose to form an elder elemental as if by summon monster VIII.",
+    "zhCN": "元素：通用\n类型：通用野性天赋\n超载：1\n你赋予元素物质一丝生机。选择一种你掌握的元素（风、土、火或水），将其塑成一个中型元素生物，效果如同以操念使等级为施法者等级施放四级怪物召唤术。12级起可选择大型元素，14级起可选择超大型元素，16级起可选择高等元素，18级起可选择长老元素，分别如同五至八级怪物召唤术。"
+  },
+  {
+    "Key": "SparkOfInnovation.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spark of Innovation",
+    "zhCN": "巧思火花"
+  },
+  {
+    "Key": "SparkOfInnovation.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: metal\nType: utility\nBurn: 1\nYou shape metal into a clockwork creature, creating a medium clockwork earth elemental as if summoned by summon monster IV with a caster level equal to your kineticist level. The elemental’s type is changed to construct and it gains construct traits instead of elemental traits. At 12th level, you can choose to form a Large clockwork elemental as if by summon monster V; at 14th level, you can choose to form a Huge clockwork elemental as if by summon monster VI; at 16th level, you can choose to form a greater clockwork elemental as if by summon monster VII; and at 18th level, you can choose to form an elder clockwork elemental as if by summon monster VIII.",
+    "zhCN": "元素：金属\n类型：通用野性天赋\n超载：1\n你将金属塑造成发条生物，创造一个中型发条土元素，效果如同以操念使等级为施法者等级施放四级怪物召唤术。该元素的生物类型变为构装体，以构装体特性取代元素特性。12级起可选择大型发条元素，14级起可选择超大型发条元素，16级起可选择高等发条元素，18级起可选择长老发条元素，分别如同五至八级怪物召唤术。"
+  },
+  {
+    "Key": "ClockworkGolem.Name",
+    "ProcessTemplates": false,
+    "enGB": "Summoned Clockwork Golem",
+    "zhCN": "召唤的发条魔像"
+  },
+  {
+    "Key": "AquaticElf.Name",
+    "ProcessTemplates": false,
+    "enGB": "Aquatic Elf",
+    "zhCN": "水生精灵"
+  },
+  {
+    "Key": "AquaticElf.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aquatic elves can live either in or out of the water, but most prefer homes in the watery depths of oceans and seas. They establish small communities, uniting with other aquatic elves as needed for protection but remaining largely independent. Some of these communities are built partly above and partly below the water, with half-elves of aquatic descent living in the open air, while their aquatic kin make their homes below. \nAquatic elves consider themselves an enlightened people capable of appreciating life in more dimensions than other creatures. When they do interact with other races, they often appear aloof and dismissive, as though bored or distracted, though this is not necessarily the case. \nAquatic elves are simply thinking of what wonders they might find during their explorations of their watery environs. \nConsidered beautiful by many elves, humans, and similar surface races, aquatic elves are a graceful and quick-witted people. Their skin can be the pale white or gold of beach sand, the russet of living coral, or the green-black of deepwater kelp. Often, aquatic elves’ coloration adjusts to their usual environment over time, sometimes changing over the course of a few generations. Their hair is long and silky, rippling with shades of blue and green. Aquatic elves have delicate, translucent webbing between their fingers and toes, allowing them to swim adroitly through the water.",
+    "zhCN": "水生精灵在水中和陆地上都能生活，但大多喜欢在深海安家。他们结成小型聚落，必要时会与同族联合自卫，平日则各自为政。有些聚落横跨海面，拥有水生精灵血统的半精灵住在水上，他们的水生亲族则栖居水下。\n水生精灵自认开明，能比其他生物从更多角度领略生命的美妙。与外族交往时，他们常显得冷淡倨傲，仿佛百无聊赖或心不在焉。其实他们或许只是在想，下次探索周围水域时又会发现怎样的奇景。\n水生精灵举止优雅，心思敏捷，在许多精灵、人类和其他地表种族眼中都十分美丽。他们的皮肤有的如海沙般浅白或金黄，有的呈活珊瑚般的赤褐色，有的则如深海巨藻般墨绿。肤色往往会逐渐适应常居的环境，有时要历经数代才会改变。他们长发柔滑如丝，泛着层层蓝绿波光。指间和趾间纤薄透明的蹼让他们能在水中灵活游动。"
+  },
+  {
+    "Key": "AquaticElf.WeaponFamiliarity.Name",
+    "ProcessTemplates": false,
+    "enGB": "Weapon Familiarity",
+    "zhCN": "武器熟悉"
+  },
+  {
+    "Key": "AquaticElf.WeaponFamiliarity.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aquatic elves are proficient with rapiers, short swords, tridents, and treat any weapon with the word “elven” in its name as a martial weapon.",
+    "zhCN": "水生精灵擅长刺剑、短剑和三叉戟，并将名称中带有“精灵”二字的武器视为军用武器。"
+  },
+  {
+    "Key": "AquaticElf.SurfaceDwellerAntagonist.Name",
+    "ProcessTemplates": false,
+    "enGB": "Surface Dweller Antagonist",
+    "zhCN": "敌视地表居民"
+  },
+  {
+    "Key": "AquaticElf.SurfaceDwellerAntagonist.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aquatic elves generally distrust humans, but for some, the suspicion has become festering hatred. Those who have lost loved ones to human aggression or have watched humans loot artifacts from venerated undersea ruins view all humans as enemies. Aquatic elves with this racial trait receive a +1 bonus on attack rolls against humans.",
+    "zhCN": "水生精灵普遍不信任人类，有些人的猜疑更是酿成了刻骨仇恨。他们或是在人类的侵袭中痛失挚爱，或是亲眼目睹人类洗劫神圣的海底遗迹，因而视所有人类为敌。拥有此种族特性的水生精灵对人类进行攻击检定时获得+1加值。"
+  },
+  {
+    "Key": "AquaticElf.RacialHeritage.Name",
+    "ProcessTemplates": false,
+    "enGB": "Racial Heritage",
+    "zhCN": "种族传承"
+  },
+  {
+    "Key": "AquaticElf.RacialHeritage.Description",
+    "ProcessTemplates": false,
+    "enGB": "Various places and living conditions create sub-races differing from their peers. They gain unique racial in exchange for losing some of the usual ones.",
+    "zhCN": "不同的栖息地和生活环境孕育出了各具特色的亚种。他们以部分常见的种族特性为代价，换取独特的种族特性。"
+  },
+  {
+    "Key": "Aphorite.Name",
+    "ProcessTemplates": false,
+    "enGB": "Aphorite",
+    "zhCN": "律裔"
+  },
+  {
+    "Key": "Aphorite.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aphorites are a race of native outsiders created by the axiomites as mortal proxies to facilitate their interaction with mortals.",
+    "zhCN": "律裔是公理者创造的本地异界生物。作为公理者在凡间的代理人，他们负责协助造物主与凡人往来。"
+  },
+  {
+    "Key": "Aphorite.CrystallineDust.Name",
+    "ProcessTemplates": false,
+    "enGB": "Crystalline Dust",
+    "zhCN": "晶尘"
+  },
+  {
+    "Key": "Aphorite.CrystallineDust.Description",
+    "ProcessTemplates": false,
+    "enGB": "An aphorite can manifest a haze of crystalline dust that forms into indistinct runes and glyphs surrounding its body. This effect grants the aphorite a 20% miss chance against melee and ranged attacks. Activating this dust is a move action, but it can be maintained each round as a free action. The effect cannot be disrupted, but it ends immediately if the aphorite is killed, paralyzed, stunned, knocked unconscious, or otherwise prevented from taking a free action to maintain it each round. An aphorite can use this ability a number of rounds per day equal to its Hit Dice, but the rounds do not need to be consecutive.",
+    "zhCN": "律裔能在周身唤出一片晶尘薄雾，凝成若隐若现的符文与印记。对其发动的近战和远程攻击有20%失手几率。唤出晶尘需要一个移动动作，此后每轮可用自由动作维持。此效果无法被打断，但若律裔死亡、麻痹、震慑、失去意识，或因其他原因无法每轮用自由动作维持，效果便立即结束。每日可用轮数等于律裔的生命骰数，无需连续使用。"
+  },
+  {
+    "Key": "Aphorite.SpellLikeAbility.Name",
+    "ProcessTemplates": false,
+    "enGB": "Spell-Like Ability",
+    "zhCN": "类法术能力"
+  },
+  {
+    "Key": "Aphorite.SpellLikeAbility.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aphorites can use protection from chaos once per day as a spell-like ability (caster level equal to the aphorite’s class level).",
+    "zhCN": "律裔每天可以类法术能力施放1次防护混乱，施法者等级等于其职业等级。"
+  },
+  {
+    "Key": "Aphorite.AphoriteResistances.Name",
+    "ProcessTemplates": false,
+    "enGB": "Aphorite Resistances",
+    "zhCN": "律裔抗力"
+  },
+  {
+    "Key": "Aphorite.AphoriteResistances.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aphorites have electricity resistance 5 and a +2 bonus on saves versus poison and mind-affecting effects.",
+    "zhCN": "律裔拥有5点电击抗力，对抗毒素和影响心灵效果的豁免检定获得+2加值。"
+  },
+  {
+    "Key": "Aphorite.Skilled.Name",
+    "ProcessTemplates": false,
+    "enGB": "Skilled",
+    "zhCN": "熟练"
+  },
+  {
+    "Key": "Aphorite.Skilled.Description",
+    "ProcessTemplates": false,
+    "enGB": "Aphorites gain a +2 racial bonus on Knowledge (Arcana) checks.",
+    "zhCN": "律裔的知识（神秘）检定获得+2种族加值。"
+  },
+  {
+    "Key": "Ebon.BattleProwess.Description",
+    "ProcessTemplates": false,
+    "enGB": "Whenever a Battle Scion would gain a rage power from the skald’s rage power ability (at 3rd level and every 3 skald levels thereafter), he can instead choose to gain a combat feat or teamwork feat for which he meets the prerequisites. \nThe Battle Scion can grant this feat to allies under the effect of Inspired Rage, as long as those allies also meet the prerequisites, but he must expend 2 rounds of raging song for each round in which he grants a teamwork feat.",
+    "zhCN": "每当战歌贵胄通过歌者的狂暴之力职业能力获得新的狂暴之力时（第3级及此后每3个歌者等级），可以改选一项满足先决条件的战斗专长或团队专长。受其狂暴战歌影响的盟友若也满足先决条件，便可获得此专长。每轮授予团队专长需消耗2轮战怒之歌。"
+  },
+  {
+    "Key": "Ebon.AngelicAspect.Description",
+    "ProcessTemplates": false,
+    "enGB": "You take on an aspect of an angelic being, including some of its physical characteristics. You gain resistance to acid and cold 10, and DR 5/evil, and you sprout white feathered wings allowing you to fly at a speed of 30 feet with average maneuverability. You also gain a +2 deflection bonus to AC and a +2 resistance bonus on saves against attacks made or effects created by evil creatures. In addition, your natural weapons and any weapons you wield are considered good-aligned for the purpose of overcoming damage reduction.",
+    "zhCN": "你呈现出天使的形貌，获得其部分身体特征。你获得10点强酸和寒冷抗力、伤害减免5/邪恶，背后长出白色羽翼，能以30尺速度飞行，机动性一般。对抗邪恶生物发动的攻击或产生的效果时，你的AC获得+2偏斜加值，豁免检定获得+2抗力加值。此外，在克服伤害减免时，你的天生武器与手持武器均视为善良阵营。"
+  },
+  {
+    "Key": "Ebon.GreaterAngelicAspect.Description",
+    "ProcessTemplates": false,
+    "enGB": "This spell functions like angelic aspect, except you gain DR 10/evil; immunity to acid and cold; resistance to electricity and fire 10; a +4 racial bonus on saves against poison; and protective aura as a supernatural ability for the duration of the spell. Also, your wings give you a fly speed of 60 feet with good maneuverability. Protective aura provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws against attacks made or effects created by evil creatures to anyone within 20 feet. Otherwise, it functions as a magic circle against evil and a lesser globe of invulnerability, both with a radius of 20 feet.",
+    "zhCN": "此法术效果如同天使之貌，但你获得伤害减免10/邪恶，免疫强酸和寒冷，获得10点电击和火焰抗力，对抗毒素的豁免检定获得+4种族加值，并在法术持续期间获得超自然能力防护灵光。你的羽翼使你能以60尺速度飞行，机动性良好。\n对抗邪恶生物发动的攻击或产生的效果时，20尺内所有生物的AC获得+4偏斜加值，豁免检定获得+4抗力加值。除此之外，防护灵光还具有半径均为20尺的反邪恶法阵和次级法术无效结界的效果。"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Name",
+    "ProcessTemplates": false,
+    "enGB": "Miracle",
+    "zhCN": "奇迹术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Description",
+    "ProcessTemplates": false,
+    "enGB": "You request divine intervention. Miracle can duplicate any cleric spell of 8th level or lower, or any other spell of 7th level or lower. Alternatively, miracle can be used to cleanse all negative status effects that afflict an ally. \nBy sacrificing 25,000 gp a cleric can make a very powerful request. Invoking his deity in this way, the cleric can swing the tide of battle by raising all of his fallen allies (Raise the Fallen) or fully healing his allies and removing all negative status effects afflicting them (Renewal) in a 30 foot radius. \nA duplicated spell allows saving throws and spell resistance as normal, but the save DCs are as for a 9th-level spell. When a miracle spell duplicates a spell with a material component that costs more than 100 gp, you must provide that component.",
+    "zhCN": "你祈求神明干预。奇迹术可以复制任意8环或以下的牧师法术，或任意7环或以下的其他法术，也可以清除一名盟友身上的所有负面状态。\n牧师献上25,000金币后，可以向神祇提出更强大的请求，逆转战局。你可以复活30尺半径内所有阵亡的盟友（起死回生），或完全治愈范围内的盟友并移除所有负面状态（焕然一新）。\n复制的法术照常允许豁免并受法术抗力影响，但豁免DC按9环法术计算。若复制的法术需要价值超过100金币的材料，你必须提供该材料。"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level1.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 1st-Level Spells",
+    "zhCN": "复制1环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level2.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 2nd-Level Spells",
+    "zhCN": "复制2环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level3.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 3rd-Level Spells",
+    "zhCN": "复制3环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level4.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 4th-Level Spells",
+    "zhCN": "复制4环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level5.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 5th-Level Spells",
+    "zhCN": "复制5环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level6.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 6th-Level Spells",
+    "zhCN": "复制6环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level7.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 7th-Level Spells",
+    "zhCN": "复制7环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Level8.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duplicate 8th-Level Spells",
+    "zhCN": "复制8环法术"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.RemoveNegativeEffects.Name",
+    "ProcessTemplates": false,
+    "enGB": "Cleanse Afflictions",
+    "zhCN": "净除苦厄"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.RaiseTheFallen.Name",
+    "ProcessTemplates": false,
+    "enGB": "Raise the Fallen",
+    "zhCN": "起死回生"
+  },
+  {
+    "Key": "EbonsContentMod.Miracle.Renewal.Name",
+    "ProcessTemplates": false,
+    "enGB": "Renewal",
+    "zhCN": "焕然一新"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish",
+    "zhCN": "祈愿术"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Description",
+    "ProcessTemplates": false,
+    "enGB": "Wish is the mightiest spell a wizard or sorcerer can cast. By simply speaking aloud, you can alter reality to better suit you. Even wish, however, has its limits. A wish can duplicate any sorcerer/wizard spell of 8th level or lower, provided the spell does not belong to one of your opposition schools; duplicate any non-sorcerer/wizard spell of 7th level or lower, provided the spell does not belong to one of your opposition schools; duplicate any sorcerer/wizard spell of 7th level or lower, even if it belongs to one of your opposition schools; or duplicate any non-sorcerer/wizard spell of 6th level or lower, even if it belongs to one of your opposition schools. \nA wish spell can grant a creature a +1 inherent bonus to an ability score. Two to five wish spells cast in succession can grant a creature a +2 to +5 inherent bonus to an ability score (two wishes for a +2 inherent bonus, three wishes for a +3 inherent bonus, and so on). Inherent bonuses are instantaneous, so they cannot be dispelled. Note: An inherent bonus may not exceed +5 for a single ability score, and inherent bonuses to a particular ability score do not stack, so only the best one applies. \nFinally a wish spell can remove injuries and afflictions. A single wish can can remove the negative status effects or fully heal all allies, but cannot do both simultaneously. \nDuplicated spells allow saves and Spell Resistance as normal (but save DCs are for 9th-level spells). \nWhen a wish duplicates a spell with a material component that costs more than 10,000 gp, you must provide that component (in addition to the five diamond material components for this spell).",
+    "zhCN": "祈愿术是法师和术士所能施放的最强法术。你只需说出愿望，便能改变现实。然而祈愿术也有其极限。\n你可以复制非对立学派的8环或以下术士/法师法术，或7环或以下的其他法术。若属于对立学派，则只能复制7环或以下的术士/法师法术，或6环或以下的其他法术。\n你可以使一个生物的一项属性获得+1内在加值。连续施放2至5次祈愿术，可以使该属性获得+2至+5内在加值，每次施法提供1点。这种加值为立即生效，无法解除。单项属性的内在加值最高为+5，同一属性的多项内在加值不叠加，仅取最高值。\n你也可以移除所有盟友的负面状态，或完全治愈所有盟友。一次祈愿术只能选择其中一项。\n复制的法术照常允许豁免并受法术抗力影响，但豁免DC按9环法术计算。若复制的法术需要价值超过10,000金币的材料，除本法术所需的5颗钻石外，你还必须提供该材料。"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.AbilityScores.Name",
+    "ProcessTemplates": false,
+    "enGB": "Grant Ability Score Bonus",
+    "zhCN": "赋予属性加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Strength.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish Strength Bonus",
+    "zhCN": "祈愿：力量加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Dexterity.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish Dexterity Bonus",
+    "zhCN": "祈愿：敏捷加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Constitution.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish Constitution Bonus",
+    "zhCN": "祈愿：体质加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Intelligence.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish Intelligence Bonus",
+    "zhCN": "祈愿：智力加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Wisdom.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish Wisdom Bonus",
+    "zhCN": "祈愿：感知加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.Charisma.Name",
+    "ProcessTemplates": false,
+    "enGB": "Wish Charisma Bonus",
+    "zhCN": "祈愿：魅力加值"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.RemoveAfflictions.Name",
+    "ProcessTemplates": false,
+    "enGB": "Remove Afflictions",
+    "zhCN": "移除苦厄"
+  },
+  {
+    "Key": "EbonsContentMod.Wish.HealAllies.Name",
+    "ProcessTemplates": false,
+    "enGB": "Heal Allies",
+    "zhCN": "治愈盟友"
+  },
+  {
+    "Key": "EbonsContentMod.LimitedWish.Name",
+    "ProcessTemplates": false,
+    "enGB": "Limited Wish",
+    "zhCN": "有限祈愿术"
+  },
+  {
+    "Key": "EbonsContentMod.LimitedWish.Description",
+    "ProcessTemplates": false,
+    "enGB": "A limited wish lets you create nearly any type of effect. For example, a limited wish can duplicate any sorcerer/wizard spell of 6th level or lower, provided the spell does not belong to one of your opposition schools; duplicate any non-sorcerer/wizard spell of 5th level or lower, provided the spell does not belong to one of your opposition schools; duplicate any sorcerer/wizard spell of 5th level or lower, even if it belongs to one of your opposition schools; or duplicate any non-sorcerer/wizard spell of 4th level or lower, even if it belongs to one of your opposition schools. Additionally, wish can remove most negative status effects from an ally as the greater restoration spell. \nA duplicated spell allows saving throws and spell resistance as normal, but the save DC is for a 7th-level spell. When a limited wish spell duplicates a spell with a material component that costs more than 1,000 gp, you must provide that component (in addition to the single diamond material component for this spell).",
+    "zhCN": "有限祈愿术几乎能产生任何效果。例如，你可以复制非对立学派的6环或以下术士/法师法术，或5环或以下的其他法术。若属于对立学派，则可以复制5环或以下的术士/法师法术，或4环或以下的其他法术。\n你也可以移除一名盟友身上的大部分负面状态，如同高等复原术。复制的法术照常允许豁免并受法术抗力影响，但豁免DC按7环法术计算。若复制的法术需要价值超过1,000金币的材料，除本法术所需的1颗钻石外，你还必须提供该材料。"
+  },
+  {
+    "Key": "EbonsContentMod.LimitedWish.RemoveAfflictions.Name",
+    "ProcessTemplates": false,
+    "enGB": "Remove Afflictions",
+    "zhCN": "移除苦厄"
+  },
+  {
+    "Key": "EbonsContentMod.EarthWalk.Name",
+    "ProcessTemplates": false,
+    "enGB": "Earth Walk",
+    "zhCN": "履土"
+  },
+  {
+    "Key": "EbonsContentMod.EarthWalk.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: earth\nType: utility\nBurn: 0\nBecause you meld very slightly into the earth, when you are standing on an earthen surface, you ignore difficult terrain caused by rocks, earth, or mud, and while on such surfaces you add your elemental overflow bonus to your CMD against being moved or tripped.",
+    "zhCN": "元素：土\n类型：通用野性天赋\n超载：0\n你的身体能与大地稍稍相融。站在土质地面上时，你可以无视岩石、泥土或淤泥造成的困难地形，并在对抗强制移动或摔绊时将元素满溢加值计入CMD。"
+  },
+  {
+    "Key": "EbonsContentMod.EarthGlide.Name",
+    "ProcessTemplates": false,
+    "enGB": "Earth Glide",
+    "zhCN": "遁地"
+  },
+  {
+    "Key": "EbonsContentMod.EarthGlide.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: earth\nType: utility\nBurn: 0\nYou can glide through earth, as an earth elemental’s earth glide ability, with a burrow speed equal to your base land speed.",
+    "zhCN": "元素：土\n类型：通用野性天赋\n超载：0\n你可以像土元素使用遁地能力一样在泥土中穿行，掘穴速度等于你的基础陆地速度。"
+  },
+  {
+    "Key": "EbonsContentMod.AirShroud.Name",
+    "ProcessTemplates": false,
+    "enGB": "Air Shroud",
+    "zhCN": "气幕"
+  },
+  {
+    "Key": "EbonsContentMod.AirShroud.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: air\nType: utility\nBurn: 0\nYou are always under the effect of life bubble. As a standard action, you can accept 1 point of burn to extend the effect to all allies within 30 feet for 1 minute per kineticist level you possess.",
+    "zhCN": "元素：风\n类型：通用野性天赋\n超载：0\n你始终受到维生气泡的影响。你可以用标准动作接受1点超载，使30尺内所有盟友也获得此效果，持续每操念使等级1分钟。"
+  },
+  {
+    "Key": "EbonsContentMod.GreaterAirShroud.Name",
+    "ProcessTemplates": false,
+    "enGB": "Greater Air Shroud",
+    "zhCN": "高等气幕"
+  },
+  {
+    "Key": "EbonsContentMod.GreaterAirShroud.Description",
+    "ProcessTemplates": false,
+    "enGB": "Element: air\nType: utility\nBurn: 0\nYour air shroud improves. When you accept burn to grant the benefit to others, the benefit lasts until the next time your burn is removed.",
+    "zhCN": "元素：风\n类型：通用野性天赋\n超载：0\n你的气幕得到强化。你接受超载将此效果赋予他人时，效果会持续到你下次消除超载为止。"
+  },
+  {
+    "Key": "Astomoi.Name",
+    "ProcessTemplates": false,
+    "enGB": "Astomoi",
+    "zhCN": "无口人"
+  },
+  {
+    "Key": "Astomoi.Description",
+    "ProcessTemplates": false,
+    "enGB": "Astomoi appear to be made of pure darkness. They require no food—indeed, they have no mouths—and they have no eyes with which to survey their environment. Instead, they rely on their powerful minds to sense the world around them, and subsist on nutrients absorbed from the air. This can turn against them, however, as powerful smells and inhaled poisons can render an astomoi helpless. Predisposed to asceticism, astomoi rarely wear more than rags, if they wear anything at all.",
+    "zhCN": "无口人仿佛由纯粹的黑暗构成。他们无需进食，事实上也没有嘴，更没有双眼来观察四周。他们凭借强大的心灵感知周围的世界，靠从空气中吸收养分维生。然而，这种天赋有时也会成为弱点，浓烈的气味和吸入式毒素都可能让无口人束手无策。无口人天性苦行，即使穿衣，也往往只披几片破布。"
+  },
+  {
+    "Key": "Astomoi.SensitiveBreath.Name",
+    "ProcessTemplates": false,
+    "enGB": "Sensitive Breath",
+    "zhCN": "呼吸敏感"
+  },
+  {
+    "Key": "Astomoi.SensitiveBreath.Description",
+    "ProcessTemplates": false,
+    "enGB": "Astomoi take a −2 penalty on saving throws against disease and effects that rely on inhalation.",
+    "zhCN": "无口人在对抗疾病和须经吸入才起效的效果时，豁免检定承受−2减值。"
+  },
+  {
+    "Key": "Astomoi.TelepathicSight.Name",
+    "ProcessTemplates": false,
+    "enGB": "Telepathic Senses",
+    "zhCN": "心灵感官"
+  },
+  {
+    "Key": "Astomoi.TelepathicSight.Description",
+    "ProcessTemplates": false,
+    "enGB": "Astomoi can't speak or see, but can mentally sense the area within 60 feet, as per blindsight, and can speak telepathically. An astomoi can't see anything beyond 60 feet.",
+    "zhCN": "无口人不能说话，也没有视觉，但能以心灵感知60尺内的环境，如同拥有盲视，还能以心灵感应交谈。他们看不见60尺以外的任何事物。"
+  },
+  {
+    "Key": "Duskwalker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Duskwalker",
+    "zhCN": "暮行者"
+  },
+  {
+    "Key": "Duskwalker.Description",
+    "ProcessTemplates": false,
+    "enGB": "Duskwalkers are tall, bipedal, gray—skinned beings that are incarnated from souls that have earned the honor of a second life. The souls that become duskwalkers have often distinguished themselves in the eyes of psychopomps as guardians of the cycle of birth and death. Other than their gray skin, their physical features bear some resemblance to those they held in their previous lives. As such, a typical duskwalker looks mostly human, other than her unusual coloration. \nThe first duskwalkers appeared as the result of a bargain between two powerful psychopomps: an olethros mother and a yamaraj. The olethros mother made the case to allow certain souls whose actions helped preserve and protect the cycle of souls, but whose lives had been cut short of what fate had decreed for them to reincarnate once before passing to their final judgment. After a long debate, the yamaraj agreed but imposed a strict limit on the number of duskwalkers that can exist at one time. Whenever this limit has been reached, dead duskwalkers cannot be restored to life. Most duskwalkers accept this limitation and appreciate that the end of their lives opens the door for new lives to begin. Some request that those mourning their deaths also celebrate the birth of a new duskwalker in the near future. The length of time it takes for a new duskwalker to be born when one dies varies, but is rarely more than a year. \nWhen a duskwalker is born, she appears spontaneously in a sanctified place with a connection to death, most often a graveyard or a temple. Duskwalkers do not experience infancy, instead beginning their lives with the appearance and facilities of a roughly 8—year—old human child. These mysterious children always appear cloaked in simple white robes, with a small satchel of food and water by their sides.",
+    "zhCN": "暮行者是身材高挑、皮肤灰白的双足生物，由那些获准再活一次的灵魂转世而来。这些灵魂往往因守护生死轮回而受到引魂者的青睐。除了灰色皮肤，他们的外貌仍依稀保留着前世的特征。因此，多数暮行者除了肤色奇异，看起来与人类相差无几。\n最早的暮行者源自两位强大引魂者之间的约定。一位奥勒斯洛斯之母向阎摩罗阇提议，某些灵魂生前守护了灵魂的轮回，寿数却未尽便已殒命，应当允许他们在接受最终审判前再度转生。经过漫长的辩论，阎摩罗阇同意了，但严格限定了同一时间能存在的暮行者数量。一旦达到上限，死去的暮行者便无法复活。\n多数暮行者坦然接受这种限制，欣慰于自己的离去能为新生命敞开大门。有些人还会请哀悼自己的人一同庆祝即将诞生的新暮行者。从一位暮行者去世到下一位诞生，间隔长短不一，但很少超过一年。\n暮行者会凭空出现在与死亡有关的圣地，最常见的是墓园或神殿。他们没有婴儿期，降生时的外貌和能力便与8岁左右的人类孩童相仿。这些神秘的孩子总是身披朴素的白袍，身旁放着一只装有食物和水的小挎包。"
+  },
+  {
+    "Key": "Duskwalker.Skilled.Name",
+    "ProcessTemplates": false,
+    "enGB": "Skilled",
+    "zhCN": "技不压身"
+  },
+  {
+    "Key": "Duskwalker.Skilled.Description",
+    "ProcessTemplates": false,
+    "enGB": "Duskwalkers gain a +2 racial bonus on Lore (Religion) checks.",
+    "zhCN": "暮行者的学识（宗教）检定获得+2种族加值。"
+  },
+  {
+    "Key": "Duskwalker.WardAgainstCorruption.Name",
+    "ProcessTemplates": false,
+    "enGB": "Ward Against Corruption",
+    "zhCN": "抵御腐化"
+  },
+  {
+    "Key": "Duskwalker.WardAgainstCorruption.Description",
+    "ProcessTemplates": false,
+    "enGB": "Duskwalkers gain a +2 racial bonus on saving throws against negative energy and death effects, as well as the spell—like and supernatural abilities of undead.",
+    "zhCN": "暮行者对抗负能量、死亡效果以及不死生物的类法术能力和超自然能力时，豁免检定获得+2种族加值。"
+  },
+  {
+    "Key": "Duskwalker.GhostHunter.Name",
+    "ProcessTemplates": false,
+    "enGB": "Ghost Hunter",
+    "zhCN": "幽魂猎手"
+  },
+  {
+    "Key": "Duskwalker.GhostHunter.Description",
+    "ProcessTemplates": false,
+    "enGB": "In a duskwalker's hands, any weapon can strike true against spectral beings. A duskwalker's non—magical weapons deal half damage to incorporeal creatures, as if they were magic weapons, and her magic weapons can deal critical hits and precision damage, even if they do not have the ghost touch property. Once per day as a standard action, a duskwalker can focus her natural revulsion toward undead. If she does so, she treats all weapons she wields as if they had the ghost touch property for 1 minute.",
+    "zhCN": "在暮行者手中，任何武器都能击中幽魂。其非魔法武器能像魔法武器一样对虚体生物造成一半伤害，魔法武器即使没有幽冥特性，也能对虚体生物造成重击和精准伤害。\n每天1次，暮行者可以用标准动作凝聚与生俱来的对不死生物的憎恶，使自己持用的所有武器在1分钟内视为具有幽冥特性。"
+  },
+  {
+    "Key": "EbonsContentMod.KeenSenses.Description",
+    "ProcessTemplates": false,
+    "enGB": "Many races have extraordinarily developed senses and receive a +2 racial bonus on Perception checks.",
+    "zhCN": "许多种族的感官格外发达，察觉检定获得+2种族加值。"
+  },
+  {
+    "Key": "3fe980d4-f1be-4164-9aa7-27a67dc0c554",
+    "ProcessTemplates": true,
+    "enGB": "This {g|Encyclopedia:Skills}skill{/g} depends on {g|Encyclopedia:Charisma}Charisma{/g} {g|Encyclopedia:Ability_Scores}ability score{/g}. This skill cannot be used if your character is not trained in it.\nUse Magic Device represents a character's talent at activating and using magic items, even if they are not otherwise trained or qualified to use them.\nHere are examples where you apply your character's Use Magic Device skill to:\n• Activate wands and scrolls that you would normally be unable to use.\n• Bypass ability score requirements on magic equipment. Each point of Use Magic Device above 15 compensates for one missing point of the required ability score.\n• Bypass class restrictions on magic equipment with a Use Magic Device bonus of 20 or higher.\n• Bypass alignment restrictions on magic equipment with a Use Magic Device bonus of 30 or higher.",
+    "zhCN": "此{g|Encyclopedia:Skills}技能{/g}取决于{g|Encyclopedia:Charisma}魅力{/g}{g|Encyclopedia:Ability_Scores}属性值{/g}。未经训练的角色无法使用此技能。\n使用魔法装置代表角色启动和使用魔法物品的天赋，即便角色未受相关训练或不满足使用条件，也能凭此技能使用物品。\n使用魔法装置技能的用途举例如下。\n• 启动通常无法使用的魔杖和卷轴。\n• 绕过魔法装备的属性要求。使用魔法装置超过15的部分每有1点，即可弥补所需属性值的1点差额。\n• 使用魔法装置加值达到20时，可以绕过魔法装备的职业限制。\n• 使用魔法装置加值达到30时，可以绕过魔法装备的阵营限制。"
+  },
+  {
+    "Key": "3b06023f-cbba-4527-98b9-2b3e491abc12",
+    "ProcessTemplates": true,
+    "enGB": "This {g|Encyclopedia:Skills}skill{/g} represents a character's ability to activate and use magic items, even if they are not otherwise trained or qualified to use them. Your character's {g|Encyclopedia:Use_Magic_Device}Use Magic Device{/g} skill enables you to activate wands and scrolls that you would normally be unable to use and equip magic items that you would normally be prohibited from equipping.\n\nFor magic equipment, each point of Use Magic Device above 15 compensates for one missing point of a required ability score. A Use Magic Device bonus of 20 or higher allows the character to bypass class restrictions, while a bonus of 30 or higher allows the character to bypass alignment restrictions.",
+    "zhCN": "此{g|Encyclopedia:Skills}技能{/g}代表角色即使未受相关训练或不满足使用条件，也能启动和使用魔法物品的能力。{g|Encyclopedia:Use_Magic_Device}使用魔法装置{/g}能让角色启动通常无法使用的魔杖和卷轴，穿戴通常无法装备的魔法物品。\n\n使用魔法装置超过15的部分，每1点可以弥补魔法装备所需属性值的1点差额。加值达到20时可以绕过职业限制，达到30时还可绕过阵营限制。"
+  },
+  {
+    "Key": "Triaxian.Name",
+    "ProcessTemplates": false,
+    "enGB": "Triaxian",
+    "zhCN": "特里亚克斯人"
+  },
+  {
+    "Key": "Triaxian.Description",
+    "ProcessTemplates": false,
+    "enGB": "Triaxians are the dominant race on a world whose erratic orbit causes exceptionally long and disparate seasons. Though eerily similar to humans, elves, and the other mammalian humanoids, Triaxians have developed certain adaptations to their environment that mark them as indisputably alien. \nLike many creatures on their world, Triaxians have evolved to shift along with their environment, resulting in differences between generations of the same family that would seem bizarre to other humanoids. \nIn the warm summer years, Triaxians are completely hairless, with skin that ranges from deep red to coffee-colored to charcoal black. This configuration allows them to better survive in the sweltering heat of the planet's tropical summers, with the increased melanin in their dark skin protecting them from the sun's intense rays. \nThese Triaxians breed true for many generations—yet as the planet begins its rapid seasonal shift, so do the Triaxians. Newborn Triaxians begin to evince new adaptations to the cooling environment, and by the time winter has come on in full, Triaxians change markedly: their pale bodies are covered in fine, insulating white fur like that of an ermine, while their eyes narrow to elongated slits to protect against snowblindness. These new traits similarly breed true until the seasons begin to change once more, at which point the eyes widen and fur recedes, starting the cycle anew.",
+    "zhCN": "特里亚克斯人是其故乡世界的主宰种族。那颗星球轨道异常，季节格外漫长，气候也相差悬殊。虽然他们与人类、精灵和其他哺乳类人形生物相似得惊人，但为了适应环境而演化出的种种特征，仍让人一眼便能看出他们来自异星。\n与故乡的许多生物一样，特里亚克斯人会随着环境变化而改变。同一家族不同世代之间的差异，足以令其他人形生物啧啧称奇。夏季漫长而炎热，他们全身无毛，肤色从深红、咖啡色到炭黑不等。这样的身体更能忍受热带夏季的酷暑，深色皮肤中丰富的黑色素也能抵挡猛烈的阳光。\n这些特征能稳定传承许多代，直到季节开始急剧变化。新生儿逐渐显露出适应寒冷的特征。严冬降临时，特里亚克斯人已大变模样，苍白的身体覆盖着白鼬般细密保暖的白毛，双眼眯成长缝以免雪盲。这些特征同样会代代相传，直到季节再度更迭，眼睛变大，毛皮褪去，新的循环又开始了。"
+  },
+  {
+    "Key": "Triaxian.Seasoned.Name",
+    "ProcessTemplates": false,
+    "enGB": "Seasoned",
+    "zhCN": "顺应四季"
+  },
+  {
+    "Key": "Triaxian.Seasoned.Description",
+    "ProcessTemplates": false,
+    "enGB": "Choose summer or winter. If summer is chosen, the triaxian can exist comfortably in conditions between 90 and 110 degrees Fahrenheit and receives fire resistance 2. If winter is chosen, the triaxian can exist comfortably in conditions between 40 and 0 degrees Fahrenheit and receives cold resistance 2.",
+    "zhCN": "选择夏季或冬季。夏季特里亚克斯人能在华氏90至110度的环境中舒适生活，并获得2点火焰抗力。冬季特里亚克斯人能在华氏0至40度的环境中舒适生活，并获得2点寒冷抗力。"
+  },
+  {
+    "Key": "Triaxian.Summer.Name",
+    "ProcessTemplates": false,
+    "enGB": "Summer Triaxian",
+    "zhCN": "夏季特里亚克斯人"
+  },
+  {
+    "Key": "Triaxian.Winter.Name",
+    "ProcessTemplates": false,
+    "enGB": "Winter Triaxian",
+    "zhCN": "冬季特里亚克斯人"
+  },
+  {
+    "Key": "Triaxian.ExceptionalSenses.Name",
+    "ProcessTemplates": false,
+    "enGB": "Exceptional Senses",
+    "zhCN": "超凡感官"
+  },
+  {
+    "Key": "Triaxian.ExceptionalSenses.Description",
+    "ProcessTemplates": false,
+    "enGB": "Even among races possessing keen senses, some stand out as exceptional and receive a +4 racial bonus on Perception checks.",
+    "zhCN": "即使在感官敏锐的种族中，有些种族依然出类拔萃，察觉检定获得+4种族加值。"
+  },
+  {
+    "Key": "Naiad.Name",
+    "ProcessTemplates": false,
+    "enGB": "Naiad",
+    "zhCN": "泉水妖精"
+  },
+  {
+    "Key": "Naiad.Description",
+    "ProcessTemplates": false,
+    "enGB": "Naiads are protectors of freshwater areas such as lakes, ponds, and particularly rivers. While many naiads are reclusive, some choose to regularly visit settlements built near their bodies of water as long as those settlements are respectful to nature and the fey. Others explore the vast world, bonding to bodies of water as they travel. These naiads are the most likely to come in contact with other societies or visit other nations, but regardless, these fey enjoy inspiring others to artistic greatness. Some take this as proof that naiads originated long ago from the intermingling of nymph and mortal bloodlines.",
+    "zhCN": "泉水妖精守护湖泊、池塘等淡水水域，尤其钟爱河流。许多泉水妖精深居简出，也有些会时常造访水边的聚落，只要居民尊重自然和精类。另一些则踏上旅途，探索广阔的世界，一路与沿途水域缔结羁绊。\n远游的泉水妖精最有机会接触其他社会或造访异国。无论身在何处，这些精类都乐于启迪他人，助其攀上艺术高峰。有人据此认定，泉水妖精源于远古时期宁芙与凡人血脉的交融。"
+  },
+  {
+    "Key": "Naiad.FeyNature.Name",
+    "ProcessTemplates": false,
+    "enGB": "Fey Nature",
+    "zhCN": "精类天性"
+  },
+  {
+    "Key": "Naiad.FeyNature.Description",
+    "ProcessTemplates": false,
+    "enGB": "Naiads have a +2 racial bonus on Mobility and Lore (Nature) checks.",
+    "zhCN": "泉水妖精的灵巧和学识（自然）检定获得+2种族加值。"
+  },
+  {
+    "Key": "Naiad.WaterBond.Name",
+    "ProcessTemplates": false,
+    "enGB": "Water Bond",
+    "zhCN": "水之羁绊"
+  },
+  {
+    "Key": "Naiad.WaterBond.Description",
+    "ProcessTemplates": false,
+    "enGB": "A naiad's supernatural connection to the waters of the First World sustains her even when far from her native spring. She gains a +1 insight bonus to Armor Class and a +1 racial bonus on saving throws.",
+    "zhCN": "与第一世界水域的超自然联系滋养着泉水妖精，即使远离故乡的泉眼也不例外。她的AC获得+1洞察加值，豁免检定获得+1种族加值。"
+  },
+  {
+    "Key": "Naiad.Inspiration.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiration",
+    "zhCN": "灵感"
+  },
+  {
+    "Key": "Naiad.Inspiration.Description",
+    "ProcessTemplates": false,
+    "enGB": "A naiad can choose another intelligent creature to inspire by giving that creature a token (typically a lock of her hair). As long as the creature carries the naiad's token and retains her favor, that creature gains a +1 insight bonus on Will saving throws and Knowledge (World) and Persuasion checks. The naiad can maintain the link indefinitely, but can end the effect at any time as a free action. A single naiad can only inspire one other creature at a time in this manner.",
+    "zhCN": "泉水妖精可以赠予另一个智慧生物一件信物（通常是自己的一绺头发），赋予对方灵感。只要该生物随身携带信物且仍受她青睐，其意志豁免检定、知识（世界）和沟通检定便获得+1洞察加值。泉水妖精可以无限期维持这份联系，也可以随时用自由动作结束效果。同一时间，她只能以此方式启迪一个生物。"
+  },
+  {
+    "Key": "Naiad.GrantInspiration.Name",
+    "ProcessTemplates": false,
+    "enGB": "Grant Inspiration",
+    "zhCN": "赋予灵感"
+  },
+  {
+    "Key": "Naiad.RevokeInspiration.Name",
+    "ProcessTemplates": false,
+    "enGB": "Revoke Inspiration",
+    "zhCN": "收回灵感"
+  },
+  {
+    "Key": "EbonsContentMod.AquaticSubtype.Name",
+    "ProcessTemplates": false,
+    "enGB": "Aquatic Subtype",
+    "zhCN": "水生亚种"
+  },
+  {
+    "Key": "EbonsContentMod.AquaticSubtype.Description",
+    "ProcessTemplates": false,
+    "enGB": "These creatures always have swim speeds and can move in water without making Swim checks. An aquatic creature can breathe water.",
+    "zhCN": "水生生物都拥有游泳速度，在水中移动无需进行游泳检定，并能在水下呼吸。"
+  },
+  {
+    "Key": "BattleHerald.Name",
+    "ProcessTemplates": false,
+    "enGB": "Battle Herald",
+    "zhCN": "战场传令官"
+  },
+  {
+    "Key": "BattleHerald.Description",
+    "ProcessTemplates": false,
+    "enGB": "In every army there are leaders who surpass the average cold-hearted mercenary, battle-scarred veteran, or wizened drill instructor, not so much in their skill at arms but in their ability to inspire and lead others. Battle heralds are just such captains—skilled warriors to be sure, but ones who have honed the art of leadership to a keen edge and keep it as ready as their sword as a means to victory. Battle heralds tap into reservoirs of courage, skill, bravery, and perseverance that those who serve with them never knew they had, and their allies often find themselves ascending the mount of triumph following the battle herald's glorious (if often tattered) banner.",
+    "zhCN": "每支军队里，总有一些领袖胜过寻常的冷血佣兵、伤痕累累的老兵或饱经风霜的教官。他们过人之处与其说是武艺，不如说是鼓舞和率领他人的本领。战场传令官正是这样的将领。他们固然骁勇善战，更将统御之术磨砺得如佩剑般锋利，随时准备凭此克敌制胜。\n战场传令官能从并肩作战的将士心中唤起连他们自己都不曾察觉的胆魄、技艺、勇气与毅力。盟友们常常追随着传令官那面光荣却破旧的战旗，一路登上胜利之巅。"
+  },
+  {
+    "Key": "BattleHerald.VoiceOfAuthority.Name",
+    "ProcessTemplates": false,
+    "enGB": "Voice of Authority",
+    "zhCN": "威严之声"
+  },
+  {
+    "Key": "BattleHerald.VoiceOfAuthority.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald gains a +2 bonus on Diplomacy and Intimidate checks. Battle herald levels also stack with cavalier levels for Tactician.",
+    "zhCN": "战场传令官的交涉和威吓检定获得+2加值。计算战术家能力效果时，战场传令官等级与骑将等级叠加。"
+  },
+  {
+    "Key": "BattleHerald.InspiringCommand.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring Command",
+    "zhCN": "激励号令"
+  },
+  {
+    "Key": "BattleHerald.InspiringCommand.Description",
+    "ProcessTemplates": false,
+    "enGB": "A battle herald uses her keen tactical acumen and decisive judgment to lead others to victory, as well as her mastery of command to assist herself and her allies in battle.\nBard and battle herald levels stack to determine the bonuses provided by inspire courage.\nAt 1st level, and every two levels thereafter, the battle herald chooses one command to learn. Unless otherwise noted, these abilities provide a competence bonus equal to the battle herald's inspiring command bonus to her and to all allies within 60 feet able to see or hear her.\nIssuing an inspiring command is a move action. At 5th level, this becomes a swift action, and at 10th level, it becomes a free action. Maintaining an inspiring command is a free action that cannot be disrupted, but its effects end immediately if the battle herald is killed or otherwise prevented from taking actions (such as being dazed, helpless, or stunned). The battle herald cannot have more than one command in effect at a time. She may use this ability for a number of rounds per day equal to 4 + her Charisma modifier, plus 2 additional rounds per level after 1st. Inspiring commands are language-dependent, mind-affecting effects. The battle herald cannot maintain an inspiring command and a bardic performance at the same time (this does not preclude abilities such as the Lingering Performance feat, which continue an inspiring command or bardic performance after the battle herald stops maintaining it).",
+    "zhCN": "战场传令官凭借敏锐的战术眼光与果断的判断力率军取胜，以娴熟的指挥技巧在战斗中帮助自己和盟友。决定勇气颂歌提供的加值时，吟游诗人和战场传令官等级叠加。\n第1级以及此后每2级，战场传令官选择学习一道号令。除非另有说明，号令使她和60尺内能看见或听见她的所有盟友获得表现加值，数值等于她的激励号令加值。\n发出激励号令需要移动动作，5级起改为迅捷动作，10级起改为自由动作。维持号令只需自由动作且不会被打断，但若战场传令官死亡或无法行动（如眩晕、无助或震慑），效果立即结束。同一时间只能有一道号令生效。\n每日可用轮数为4＋魅力调整值，1级后每级再增加2轮。激励号令是依赖语言、影响心灵的效果。战场传令官不能同时维持激励号令和吟游演艺，但余音绕梁等能让号令或演艺在停止维持后继续生效的能力不受此限。"
+  },
+  {
+    "Key": "BattleHerald.InspiringCommand.Selection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring Command",
+    "zhCN": "激励号令"
+  },
+  {
+    "Key": "BattleHerald.InspiringCommand.Selection.Description",
+    "ProcessTemplates": false,
+    "enGB": "Select one inspiring command.",
+    "zhCN": "选择一道激励号令。"
+  },
+  {
+    "Key": "BattleHerald.SwiftCommands.Name",
+    "ProcessTemplates": false,
+    "enGB": "Swift Commands",
+    "zhCN": "迅捷号令"
+  },
+  {
+    "Key": "BattleHerald.SwiftCommands.Description",
+    "ProcessTemplates": false,
+    "enGB": "At 5th level, beginning an inspiring command becomes a swift action.",
+    "zhCN": "5级起，发出激励号令只需迅捷动作。"
+  },
+  {
+    "Key": "BattleHerald.ImmediateCommands.Name",
+    "ProcessTemplates": false,
+    "enGB": "Immediate Commands",
+    "zhCN": "即时号令"
+  },
+  {
+    "Key": "BattleHerald.ImmediateCommands.Description",
+    "ProcessTemplates": false,
+    "enGB": "At 10th level, beginning an inspiring command becomes a free action.",
+    "zhCN": "10级起，发出激励号令只需自由动作。"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus1.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring Command Bonus",
+    "zhCN": "激励号令加值"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus1.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald's inspiring commnad bonus begins at +1, and increases by one point for every 3 battle herald levels beyond first to a maximum of +4 at tenth level.",
+    "zhCN": "战场传令官的激励号令加值起始为+1，1级之后每3个战场传令官等级再提高1点，10级时达到上限+4。"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus2.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring Command +2",
+    "zhCN": "激励号令+2"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus2.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald's inspiring commnad bonus begins at +1, and increases by one point for every 3 battle herald levels beyond first to a maximum of +4 at tenth level.",
+    "zhCN": "战场传令官的激励号令加值起始为+1，1级之后每3个战场传令官等级再提高1点，10级时达到上限+4。"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus3.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring Command +3",
+    "zhCN": "激励号令+3"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus3.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald's inspiring commnad bonus begins at +1, and increases by one point for every 3 battle herald levels beyond first to a maximum of +4 at tenth level.",
+    "zhCN": "战场传令官的激励号令加值起始为+1，1级之后每3个战场传令官等级再提高1点，10级时达到上限+4。"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus4.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring Command +4",
+    "zhCN": "激励号令+4"
+  },
+  {
+    "Key": "BattleHerald.CommandBonus4.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald's inspiring commnad bonus begins at +1, and increases by one point for every 3 battle herald levels beyond first to a maximum of +4 at tenth level.",
+    "zhCN": "战场传令官的激励号令加值起始为+1，1级之后每3个战场传令官等级再提高1点，10级时达到上限+4。"
+  },
+  {
+    "Key": "BattleHerald.BattleMagic.Name",
+    "ProcessTemplates": false,
+    "enGB": "Battle Magic",
+    "zhCN": "战斗施法"
+  },
+  {
+    "Key": "BattleHerald.BattleMagic.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus on concentration checks and caster-level checks to overcome spell resistance.",
+    "zhCN": "60尺内所有盟友的专注检定和为克服法术抗力进行的施法者等级检定获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.InspireHardiness.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspire Hardiness",
+    "zhCN": "鼓舞坚韧"
+  },
+  {
+    "Key": "BattleHerald.InspireHardiness.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain DR/— equal to the Battle Herald's Inspiring Command bonus.",
+    "zhCN": "60尺内所有盟友获得伤害减免/—，数值等于战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.InspiredTactics.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspired Tactics",
+    "zhCN": "战术启迪"
+  },
+  {
+    "Key": "BattleHerald.InspiredTactics.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain a bonus on critical confirmation rolls and combat maneuver checks, as well as a dodge bonus against attacks of opportunity equal to the Battle Herald's Inspiring Command bonus.",
+    "zhCN": "60尺内所有盟友的重击确认检定和战技检定获得加值，对抗借机攻击时还获得闪避加值。两者均等于战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.KeepYourHeads.Name",
+    "ProcessTemplates": false,
+    "enGB": "Keep Your Heads",
+    "zhCN": "保持冷静"
+  },
+  {
+    "Key": "BattleHerald.KeepYourHeads.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus on Will saves and concentration checks.",
+    "zhCN": "60尺内所有盟友的意志豁免检定和专注检定获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.NoneShallFall.Name",
+    "ProcessTemplates": false,
+    "enGB": "None Shall Fall",
+    "zhCN": "无人倒下"
+  },
+  {
+    "Key": "BattleHerald.NoneShallFall.Description",
+    "ProcessTemplates": false,
+    "enGB": "When the command reaches an ally within 60 feet, that ally heals 1d6 damage. This healing is not positive energy and can heal undead.",
+    "zhCN": "号令传至60尺内的盟友时，该盟友恢复1d6点生命值。此治疗不依靠正能量，也能治疗不死生物。"
+  },
+  {
+    "Key": "BattleHerald.PincerManeuver.Name",
+    "ProcessTemplates": false,
+    "enGB": "Pincer Maneuver",
+    "zhCN": "钳形攻势"
+  },
+  {
+    "Key": "BattleHerald.PincerManeuver.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain a bonus on attack and damage rolls against flanked enemies and a dodge bonus against attacks of opportunity equal to the Battle Herald's Inspiring Command bonus.",
+    "zhCN": "60尺内所有盟友对被夹击的敌人进行攻击检定和伤害掷骰时获得加值，对抗借机攻击时还获得闪避加值。两者均等于战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.Rally.Name",
+    "ProcessTemplates": false,
+    "enGB": "Rally",
+    "zhCN": "重整旗鼓"
+  },
+  {
+    "Key": "BattleHerald.Rally.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus on saving throws against fear effects.",
+    "zhCN": "60尺内所有盟友对抗恐惧效果的豁免检定获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.Reveille.Name",
+    "ProcessTemplates": false,
+    "enGB": "Reveille",
+    "zhCN": "晨号"
+  },
+  {
+    "Key": "BattleHerald.Reveille.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus on saving throws against sleep effects.",
+    "zhCN": "60尺内所有盟友对抗睡眠效果的豁免检定获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.Scatter.Name",
+    "ProcessTemplates": false,
+    "enGB": "Scatter",
+    "zhCN": "散开"
+  },
+  {
+    "Key": "BattleHerald.Scatter.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet that move more than 5 feet gain 20% concealment against ranged attacks for 1 round.",
+    "zhCN": "60尺内移动超过5尺的所有盟友在对抗远程攻击时获得20%隐蔽失手几率，持续1轮。"
+  },
+  {
+    "Key": "BattleHerald.SoundTheCharge.Name",
+    "ProcessTemplates": false,
+    "enGB": "Sound the Charge",
+    "zhCN": "吹响冲锋号"
+  },
+  {
+    "Key": "BattleHerald.SoundTheCharge.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus on attack and damage rolls.",
+    "zhCN": "60尺内所有盟友的攻击检定和伤害掷骰获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.SoundTheRetreat.Name",
+    "ProcessTemplates": false,
+    "enGB": "Sound the Retreat",
+    "zhCN": "吹响撤退号"
+  },
+  {
+    "Key": "BattleHerald.SoundTheRetreat.Description",
+    "ProcessTemplates": false,
+    "enGB": "Requires Scatter. Allies within 60 feet that move at least 60 feet in a round gain 50% concealment for 1 round.",
+    "zhCN": "需要“散开”。60尺内在一轮中移动至少60尺的盟友获得50%隐蔽失手几率，持续1轮。"
+  },
+  {
+    "Key": "BattleHerald.StandFirm.Name",
+    "ProcessTemplates": false,
+    "enGB": "Stand Firm",
+    "zhCN": "坚守阵地"
+  },
+  {
+    "Key": "BattleHerald.StandFirm.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus to CMD and Fortitude saves.",
+    "zhCN": "60尺内所有盟友的战技防御和强韧豁免检定获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.TuckAndRoll.Name",
+    "ProcessTemplates": false,
+    "enGB": "Tuck and Roll",
+    "zhCN": "翻滚闪避"
+  },
+  {
+    "Key": "BattleHerald.TuckAndRoll.Description",
+    "ProcessTemplates": false,
+    "enGB": "All allies within 60 feet gain the Battle Herald's Inspiring Command bonus on Reflex saves and Mobility checks.",
+    "zhCN": "60尺内所有盟友的反射豁免检定和灵巧检定获得战场传令官的激励号令加值。"
+  },
+  {
+    "Key": "BattleHerald.InspireGreatness.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspire Greatness",
+    "zhCN": "荣誉颂歌"
+  },
+  {
+    "Key": "BattleHerald.InspireGreatness.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald gains access to Inspire Greatness.",
+    "zhCN": "战场传令官获得荣誉颂歌能力。"
+  },
+  {
+    "Key": "BattleHerald.Banner.Name",
+    "ProcessTemplates": false,
+    "enGB": "Banner",
+    "zhCN": "旗帜"
+  },
+  {
+    "Key": "BattleHerald.Banner.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald's banner becomes a symbol of inspiration to his allies and companions. As long as the banner is clearly visible, all allies within 60 feet receive a +2 morale bonus on saving throws against fear and a +1 morale bonus on attack rolls made as part of a charge. At 10th level, and every five levels thereafter, these bonuses increase by +1. Battle herald and cavalier levels stack for its scaling.",
+    "zhCN": "战场传令官的旗帜成为鼓舞盟友和同伴的象征。只要旗帜清晰可见，60尺内所有盟友对抗恐惧的豁免检定获得+2士气加值，冲锋时的攻击检定获得+1士气加值。10级及此后每5级，这两项加值各提高1点。计算加值时，战场传令官与骑将等级叠加。"
+  },
+  {
+    "Key": "BattleHerald.DemandingChallenge.Name",
+    "ProcessTemplates": false,
+    "enGB": "Demanding Challenge",
+    "zhCN": "严酷挑战"
+  },
+  {
+    "Key": "BattleHerald.DemandingChallenge.Description",
+    "ProcessTemplates": false,
+    "enGB": "Whenever a battle herald declares a challenge, his target must pay attention to the threat he poses. As long as the target is within the threatened area of the battle herald, it takes a –2 penalty to its AC from attacks made by anyone other than the battle herald.",
+    "zhCN": "每当战场传令官发起挑战，目标都必须留意其威胁。只要目标处于战场传令官的威胁范围内，面对战场传令官以外任何人的攻击时，其AC承受−2减值。"
+  },
+  {
+    "Key": "BattleHerald.PersistentCommands.Name",
+    "ProcessTemplates": false,
+    "enGB": "Persistent Commands",
+    "zhCN": "不息号令"
+  },
+  {
+    "Key": "BattleHerald.PersistentCommands.Description",
+    "ProcessTemplates": false,
+    "enGB": "Inspiring commands can remain active when the battle herald becomes disabled or unconscious while their round-by-round resource cost continues.",
+    "zhCN": "即使战场传令官陷入失能状态或失去意识，激励号令仍可继续生效，每轮照常消耗使用轮数。"
+  },
+  {
+    "Key": "BattleHerald.InspireLastStand.Name",
+    "ProcessTemplates": false,
+    "enGB": "Inspire Last Stand",
+    "zhCN": "背水一战"
+  },
+  {
+    "Key": "BattleHerald.InspireLastStand.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald and allies within 30 feet gain the benefits of Diehard while this command is maintained.",
+    "zhCN": "维持此号令期间，战场传令官及30尺内的盟友获得顽强专长的效果。"
+  },
+  {
+    "Key": "BattleHerald.ComplexCommands.Name",
+    "ProcessTemplates": false,
+    "enGB": "Complex Commands",
+    "zhCN": "复合号令"
+  },
+  {
+    "Key": "BattleHerald.ComplexCommands.Description",
+    "ProcessTemplates": false,
+    "enGB": "The battle herald can maintain up to three inspiring commands and bardic performances at the same time, paying each maintenance cost separately.",
+    "zhCN": "战场传令官可以同时维持合计最多三项激励号令和吟游演艺，分别支付各项维持消耗。"
+  },
+  {
+    "Key": "BardMasterpiece.Name",
+    "ProcessTemplates": false,
+    "enGB": "Bardic Masterpiece",
+    "zhCN": "吟游杰作"
+  },
+  {
+    "Key": "BardMasterpiece.Description",
+    "ProcessTemplates": false,
+    "enGB": "A bard can learn a bardic masterpiece in place of a feat or, where specified, in place of a bard spell known.",
+    "zhCN": "吟游诗人可以放弃一项专长来学习一部吟游杰作。若杰作另有说明，也可以放弃一个已知吟游诗人法术来学习。"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.Name",
+    "ProcessTemplates": false,
+    "enGB": "Music Beyond the Spheres",
+    "zhCN": "天外之音"
+  },
+  {
+    "Key": "Masterpiece.MusicBeyondTheSpheresSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Music Beyond the Spheres (5)",
+    "zhCN": "天外之音（5）"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 13 ranks in Use Magic Device. You use your own life force and bardic performance to reshape reality. You can learn this masterpiece in place of a feat or a 5th-level bard spell known.\nWhen you enact this unnerving bardic performance, you take 2 points of Constitution drain or 2 points of Wisdom drain (your choice) to create an effect similar to limited wish, except that the effect is interpreted by an alien entity of the Dark Tapestry.\nAlternatively, if you have at least 17 ranks in Use Magic Device, as a full-round action that costs 1 round of bardic performance, you may sacrifice 25,000 gp to the alien entities of the Dark Tapestry, and take 4 points of Constitution drain or Wisdom drain to produce the effects of a Wish spell through this performance. Spells duplicated by the masterpiece use your bard caster level and the normal bardic masterpiece save DC.",
+    "zhCN": "先决条件：使用魔法装置13级。\n你以自身的生命力和吟游演艺重塑现实。你可以放弃一项专长或一个5环已知吟游诗人法术来学习此杰作。\n奏响这支令人不安的曲子时，你自选承受2点体质吸取或感知吸取，产生类似有限祈愿术的效果。你的愿望将由黑暗织锦中的异界存在诠释。\n若你的使用魔法装置达到17级，也可以用整轮动作消耗1轮吟游演艺，向黑暗织锦中的异界存在献上25,000金币并承受4点体质吸取或感知吸取，产生祈愿术的效果。\n此杰作复制的法术使用你的吟游诗人施法者等级和通常的吟游杰作豁免DC。"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.LimitedWish.Name",
+    "ProcessTemplates": false,
+    "enGB": "Music Beyond the Spheres — Limited Wish",
+    "zhCN": "天外之音——有限祈愿术"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.LimitedWish.Description",
+    "ProcessTemplates": false,
+    "enGB": "When you enact this unnerving bardic performance, you take 2 points of Constitution drain or 2 points of Wisdom drain (your choice) to create an effect similar to limited wish, except that the effect is interpreted by an alien entity of the Dark Tapestry. Spells duplicated by the masterpiece use your bard caster level and the normal bardic masterpiece save DC.",
+    "zhCN": "奏响这支令人不安的曲子时，你自选承受2点体质吸取或感知吸取，产生类似有限祈愿术的效果。你的愿望将由黑暗织锦中的异界存在诠释。此杰作复制的法术使用你的吟游诗人施法者等级和通常的吟游杰作豁免DC。"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.Wish.Name",
+    "ProcessTemplates": false,
+    "enGB": "Music Beyond the Spheres — Wish",
+    "zhCN": "天外之音——祈愿术"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.Wish.Description",
+    "ProcessTemplates": false,
+    "enGB": "If you have at least 17 ranks in Use Magic Device, as a full-round action that costs 1 round of bardic performance, you may sacrifice 25,000 gp to the alien entities of the Dark Tapestry, and take 4 points of Constitution drain or Wisdom drain to produce the effects of a Wish spell through this performance. Spells duplicated by the masterpiece use your bard caster level and the normal bardic masterpiece save DC.",
+    "zhCN": "若你的使用魔法装置达到17级，可以用整轮动作消耗1轮吟游演艺，向黑暗织锦中的异界存在献上25,000金币并承受4点体质吸取或感知吸取，产生祈愿术的效果。此杰作复制的法术使用你的吟游诗人施法者等级和通常的吟游杰作豁免DC。"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.DrainConstitution.Name",
+    "ProcessTemplates": false,
+    "enGB": "Music Beyond the Spheres — Drain Constitution",
+    "zhCN": "天外之音——吸取体质"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.DrainConstitution.Description",
+    "ProcessTemplates": false,
+    "enGB": "Select Constitution as the ability drained by Music Beyond the Spheres.",
+    "zhCN": "选择体质作为天外之音吸取的属性。"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.DrainWisdom.Name",
+    "ProcessTemplates": false,
+    "enGB": "Music Beyond the Spheres — Drain Wisdom",
+    "zhCN": "天外之音——吸取感知"
+  },
+  {
+    "Key": "MasterpieceMusicBeyondTheSpheres.DrainWisdom.Description",
+    "ProcessTemplates": false,
+    "enGB": "Select Wisdom as the ability drained by Music Beyond the Spheres.",
+    "zhCN": "选择感知作为天外之音吸取的属性。"
+  },
+  {
+    "Key": "BardicMasterpiece.SongOfSarkoris.Name",
+    "ProcessTemplates": false,
+    "enGB": "Song of Sarkoris",
+    "zhCN": "萨阔力之歌"
+  },
+  {
+    "Key": "Masterpiece.SongOfSarkorisSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Song of Sarkoris (4)",
+    "zhCN": "萨阔力之歌（4）"
+  },
+  {
+    "Key": "BardicMasterpiece.SongOfSarkoris.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 10 ranks in Persuasion. You recite inspirational lines from the epic poem commemorating the final stand at Storasta, keeping defiance alive even in the face of certain death. You can learn this masterpiece in place of a feat or a 4th-level bard spell known. While performing, whenever an enemy deals hit point damage to an ally within 30 feet equal to or greater than that enemy's Hit Dice, that ally makes an attack of opportunity against the enemy if it is within reach. This attack does not consume one of the ally's normal attacks of opportunity. Activating Song of Sarkoris is a full-round action and maintaining it consumes 2 rounds of bardic performance each round.",
+    "zhCN": "先决条件：沟通10级。\n你吟诵纪念斯托拉斯塔最后一战的史诗，用振奋人心的诗句让听众即使面对必死的命运也不屈服。你可以放弃一项专长或一个4环已知吟游诗人法术来学习此杰作。\n演艺期间，每当敌人对30尺内的盟友造成的生命值伤害达到或超过该敌人的生命骰数时，若敌人在该盟友的触及范围内，该盟友就会对其发动一次借机攻击。这次攻击不消耗通常的借机攻击次数。\n开始演奏萨阔力之歌需要整轮动作，维持演艺每轮消耗2轮吟游演艺。"
+  },
+  {
+    "Key": "BardicMasterpiece.PageantOfThePeacock.Name",
+    "ProcessTemplates": false,
+    "enGB": "Pageant of the Peacock",
+    "zhCN": "孔雀华舞"
+  },
+  {
+    "Key": "Masterpiece.PageantOfThePeacockSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Pageant of the Peacock (2)",
+    "zhCN": "孔雀华舞（2）"
+  },
+  {
+    "Key": "BardicMasterpiece.PageantOfThePeacock.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 4 ranks in Persuasion. Your elegant movements cause you to seem to be more than you are. While Pageant of the Peacock is active, you gain a +4 circumstance bonus on Bluff checks and may attempt a Bluff check in place of an Intelligence check, Knowledge (Arcana) check, or Knowledge (World) check. Activating Pageant of the Peacock is a standard action and consumes 1 round of bardic performance on activation and for every 10 minutes thereafter.",
+    "zhCN": "先决条件：沟通4级。\n优雅的舞姿让你显得比实际更出众。孔雀华舞生效期间，你的唬骗检定获得+4环境加值，并可用唬骗检定代替智力、知识（神秘）或知识（世界）检定。开始表演需要标准动作，开始时及此后每10分钟各消耗1轮吟游演艺。"
+  },
+  {
+    "Key": "BardicMasterpiece.BansheesRequiem.Name",
+    "ProcessTemplates": false,
+    "enGB": "Banshee's Requiem",
+    "zhCN": "女妖安魂曲"
+  },
+  {
+    "Key": "Masterpiece.BansheesRequiemSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Banshee's Requiem (6)",
+    "zhCN": "女妖安魂曲（6）"
+  },
+  {
+    "Key": "BardicMasterpiece.BansheesRequiem.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 17 ranks in Persuasion. By filling your performance with the mournful angst of a lost love, your song evokes the inexorable pull of the grave upon every living thing. You can learn this masterpiece in place of a feat or a 6th-level bard spell known. At the start of each round, living enemies within 30 feet must succeed at a Fortitude saving throw or gain 2 negative levels. The saving throw DC is 10 + half your bard level + your Charisma modifier. This is a death and sonic effect. Activating Banshee's Requiem is a full-round action, and maintaining it consumes 3 rounds of bardic performance each round.",
+    "zhCN": "先决条件：沟通17级。\n你将痛失挚爱的哀伤倾注于演艺之中，以歌声唤起坟墓对一切生灵无可抗拒的召唤。你可以放弃一项专长或一个6环已知吟游诗人法术来学习此杰作。\n每轮开始时，30尺内的活物敌人必须通过强韧豁免，否则获得2个负向等级。豁免DC为10＋你的吟游诗人等级的一半＋你的魅力调整值。这是死亡和音波效果。开始演奏需要整轮动作，维持演艺每轮消耗3轮吟游演艺。"
+  },
+  {
+    "Key": "BardicMasterpiece.VindictiveSoliloquy.Name",
+    "ProcessTemplates": false,
+    "enGB": "Vindictive Soliloquy",
+    "zhCN": "复仇独白"
+  },
+  {
+    "Key": "Masterpiece.VindictiveSoliloquySpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Vindictive Soliloquy (4)",
+    "zhCN": "复仇独白（4）"
+  },
+  {
+    "Key": "BardicMasterpiece.VindictiveSoliloquy.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 10 ranks in Persuasion. You provide an impassioned monologue from the point of view of a noble queen, voicing her inner turmoil at being betrayed by her own sister and calling for justice to strike from the heavens. You can learn this masterpiece in place of a feat or a 4th-level bard spell known. As a standard action, spend 5 rounds of bardic performance and select an enemy at long range. You call down a bolt of elemental thunder that deals 5d6 points of sonic damage, with a Reflex save for half. As part of the performance, you attempt a DC 30 Persuasion check; on a success, the bolt instead deals 5d10 points of sonic damage.",
+    "zhCN": "先决条件：沟通10级。\n你化身高贵的女王，慷慨激昂地诉说遭亲姐妹背叛的内心煎熬，祈求上苍降下正义的惩罚。你可以放弃一项专长或一个4环已知吟游诗人法术来学习此杰作。\n你以标准动作消耗5轮吟游演艺，选择远距内的一名敌人。你唤下一道元素雷霆，造成5d6点音波伤害，反射豁免成功则伤害减半。作为演艺的一部分，你进行一次DC 30的沟通检定，成功则雷霆改为造成5d10点音波伤害。"
+  },
+  {
+    "Key": "BardicMasterpiece.BlazingRondo.Name",
+    "ProcessTemplates": false,
+    "enGB": "Blazing Rondo",
+    "zhCN": "炽焰回旋曲"
+  },
+  {
+    "Key": "Masterpiece.BlazingRondoSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Blazing Rondo (3)",
+    "zhCN": "炽焰回旋曲（3）"
+  },
+  {
+    "Key": "BardicMasterpiece.BlazingRondo.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 7 ranks in Persuasion. Thundering rhythms quicken your allies' movements, but the effort of keeping up with the beat is wearying. You can learn this masterpiece in place of a feat or a 3rd-level bard spell known. While Blazing Rondo is active, you and your allies within 60 feet gain the benefits of haste, except the bonuses to Armor Class, attack rolls, and Reflex saves are instead equal to one-fifth of your bard level, with a minimum bonus of +1. When an affected creature leaves the performance after receiving its benefits for at least 3 rounds, it must succeed at a Fortitude save against the masterpiece's DC or become fatigued for twice as many rounds as it was affected. Activating Blazing Rondo is a standard action, and maintaining it consumes 1 round of bardic performance each round.",
+    "zhCN": "先决条件：沟通7级。\n雷鸣般的节奏催促盟友加快脚步，但紧跟节拍也会令人疲惫。你可以放弃一项专长或一个3环已知吟游诗人法术来学习此杰作。\n炽焰回旋曲生效期间，你和60尺内的盟友获得加速术的效果，但AC、攻击检定和反射豁免检定的加值均改为吟游诗人等级的1/5（最低+1）。受益至少3轮的生物脱离演艺效果时，必须通过以此杰作DC为难度的强韧豁免，否则陷入疲劳，持续轮数为受影响轮数的两倍。\n开始演奏需要标准动作，维持演艺每轮消耗1轮吟游演艺。"
+  },
+  {
+    "Key": "BardicMasterpiece.TragedyOfFalseHope.Name",
+    "ProcessTemplates": false,
+    "enGB": "Tragedy of False Hope",
+    "zhCN": "虚妄希望的悲剧"
+  },
+  {
+    "Key": "Masterpiece.TragedyOfFalseHopeSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Tragedy of False Hope (2)",
+    "zhCN": "虚妄希望的悲剧（2）"
+  },
+  {
+    "Key": "BardicMasterpiece.TragedyOfFalseHope.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 4 ranks in Persuasion. You remind your enemies of how danger was ignored in the expectation of salvation that never came, filling them with deceptive confidence. You can learn this masterpiece in place of a feat or a 2nd-level bard spell known. While Tragedy of False Hope is active, enemies within 30 feet must succeed at a Will save against the masterpiece's DC or become flat-footed for as long as they remain affected by the performance. Activating Tragedy of False Hope is a standard action, and maintaining it consumes 1 round of bardic performance each round. This is a mind-affecting emotion effect.",
+    "zhCN": "先决条件：沟通4级。\n你向敌人讲述人们一心盼望从未到来的救赎，因而无视危险的往事，使敌人也陷入盲目的自信。你可以放弃一项专长或一个2环已知吟游诗人法术来学习此杰作。\n演艺期间，30尺内的敌人必须通过以此杰作DC为难度的意志豁免，否则在受演艺影响期间陷入措手不及。开始演奏需要标准动作，维持演艺每轮消耗1轮吟游演艺。这是影响心灵的情绪效果。"
+  },
+  {
+    "Key": "BardicMasterpiece.SymphonyOfTheElysianHeart.Name",
+    "ProcessTemplates": false,
+    "enGB": "Symphony of the Elysian Heart",
+    "zhCN": "极乐之心交响曲"
+  },
+  {
+    "Key": "Masterpiece.SymphonyOfTheElysianHeartSpellMarker.Name",
+    "ProcessTemplates": false,
+    "enGB": "Symphony of the Elysian Heart (3)",
+    "zhCN": "极乐之心交响曲（3）"
+  },
+  {
+    "Key": "BardicMasterpiece.SymphonyOfTheElysianHeart.Description",
+    "ProcessTemplates": false,
+    "enGB": "Prerequisite: 7 ranks in Persuasion. You spark notes of joy and freedom in your listeners. You can learn this masterpiece in place of a feat or a 3rd-level bard spell known. While Symphony of the Elysian Heart is active, you and all allies within 30 feet gain the effects of freedom of movement, allowing them to move and attack normally despite magic that would otherwise impede their movement. Activating Symphony of the Elysian Heart is a full-round action, and maintaining it consumes 1 round of bardic performance each round.",
+    "zhCN": "先决条件：沟通7级。\n你在听众心中奏响喜悦与自由的音符。你可以放弃一项专长或一个3环已知吟游诗人法术来学习此杰作。\n演艺期间，你和30尺内所有盟友获得行动自如的效果，即使受到妨碍移动的魔法影响，也能正常移动和攻击。开始演奏需要整轮动作，维持演艺每轮消耗1轮吟游演艺。"
+  },
+  {
+    "Key": "Ebon.ThreeReasonsToLive.Name",
+    "ProcessTemplates": false,
+    "enGB": "Three Reasons to Live",
+    "zhCN": "活下去的三个理由"
+  },
+  {
+    "Key": "Ebon.ThreeReasonsToLive.Description",
+    "ProcessTemplates": true,
+    "enGB": "This unusual horn is fashioned from three interlocking horns taken from a chimera, a dire ram, and a satyr. Once per day, the bearer can sound Three Reasons to Live to grant allies within 30 feet sonic resistance 10 and a +2 resistance bonus on saving throws against sonic effects for 10 minutes. If a bard uses the horn to start a bardic performance, all effects of that performance are calculated as if the bard were 6 levels higher. This doesn't grant the bard access to new bardic performances; it only enhances those to which the bard already has access.",
+    "zhCN": "这件别致的号角由奇美拉、恐暴公羊和半羊人的角交错嵌合而成。持有者每天可以吹响“活下去的三个理由”1次，使30尺内的盟友获得10点音波抗力，对抗音波效果的豁免检定获得+2抗力加值，持续10分钟。\n若吟游诗人以此号角开始吟游演艺，计算该次演艺的所有效果时，其吟游诗人等级视为提高6级。这只能强化已经掌握的演艺，无法让吟游诗人获得新的演艺。"
+  },
+  {
+    "Key": "Ebon.ThreeReasonsToLive.Performance.Name",
+    "ProcessTemplates": false,
+    "enGB": "Three Reasons to Live — Inspired Performance",
+    "zhCN": "活下去的三个理由——灵感演艺"
+  },
+  {
+    "Key": "Ebon.ThreeReasonsToLive.Performance.Description",
+    "ProcessTemplates": true,
+    "enGB": "While active, the user's bardic performance effects are calculated as though their bard level were 6 levels higher. This increase affects the strength of the performances but does not grant access to new bardic performances or grant additional rounds per day.",
+    "zhCN": "生效期间，计算使用者的吟游演艺效果时，其吟游诗人等级视为提高6级。此加成只增强演艺效果，不能获得新的吟游演艺，也不会增加每日可用轮数。"
+  },
+  {
+    "Key": "Ebon.ThreeReasonsToLive.Protection.Name",
+    "ProcessTemplates": false,
+    "enGB": "Three Reasons to Live — Resonant Protection",
+    "zhCN": "活下去的三个理由——共鸣防护"
+  },
+  {
+    "Key": "Ebon.ThreeReasonsToLive.Protection.Description",
+    "ProcessTemplates": true,
+    "enGB": "Once per day, the bearer sounds Three Reasons to Live, granting allies within 30 feet sonic resistance 10 and a +2 resistance bonus on saving throws against sonic effects for 10 minutes.",
+    "zhCN": "每天1次，持有者吹响“活下去的三个理由”，使30尺内盟友获得10点音波抗力，对抗音波效果的豁免检定获得+2抗力加值，持续10分钟。"
+  },
+  {
+    "Key": "Ebon.DervishSikke.Name",
+    "ProcessTemplates": false,
+    "enGB": "Dervish Sikke",
+    "zhCN": "托钵僧毡帽"
+  },
+  {
+    "Key": "Ebon.DervishSikke.Description",
+    "ProcessTemplates": true,
+    "enGB": "This cylindrical felt hat grants its wearer a +2 competence bonus on Lore (Religion) checks. A bard wearing a dervish sikke is considered 5 class levels higher for purposes of determining the effects of bardic knowledge. In addition, the bonuses granted by the bard's inspire courage and inspire competence performances are increased by 1.",
+    "zhCN": "这顶圆筒形毡帽使佩戴者的学识（宗教）检定获得+2表现加值。吟游诗人佩戴此帽时，计算逸闻见识的效果时职业等级视为提高5级。此外，勇气颂歌和信念颂歌提供的加值提高1点。"
+  },
+  {
+    "Key": "Ebon.BannerOfTheAncientKings.Name",
+    "ProcessTemplates": false,
+    "enGB": "Banner of the Ancient Kings",
+    "zhCN": "古王战旗"
+  },
+  {
+    "Key": "Ebon.BannerOfTheAncientKings.Description",
+    "ProcessTemplates": true,
+    "enGB": "This tattered red canvas banner bears the heraldry of its carrier when raised upon a spear. While the banner is raised and its carrier is wielding a spear, the carrier gains a +4 circumstance bonus on initiative checks. The carrier and all allies within 30 feet gain a +2 resistance bonus on saving throws against mind-affecting effects. In addition, a bard carrying the raised banner is treated as 4 class levels higher for the purpose of determining the bonuses granted by inspire courage.",
+    "zhCN": "将这面破旧的红帆布战旗挂上长矛高举时，旗面会浮现持旗者的纹章。只要战旗高举且持旗者持用长矛，持旗者的先攻检定就获得+4环境加值。持旗者和30尺内的所有盟友对抗影响心灵效果的豁免检定获得+2抗力加值。此外，计算勇气颂歌提供的加值时，高举战旗的吟游诗人视为职业等级提高4级。"
+  },
+  {
+    "Key": "Ebon.BannerOfTheAncientKings.Toggle.Name",
+    "ProcessTemplates": false,
+    "enGB": "Raise Banner of the Ancient Kings",
+    "zhCN": "高举古王战旗"
+  },
+  {
+    "Key": "Ebon.BannerOfTheAncientKings.Toggle.Description",
+    "ProcessTemplates": true,
+    "enGB": "Raise or lower the Banner of the Ancient Kings. The banner's benefits function only while raised and its carrier is wielding a spear.",
+    "zhCN": "举起或放下古王战旗。只有持旗者持用长矛且战旗高举时，战旗才会生效。"
+  },
+  {
+    "Key": "Ebon.BannerOfTheAncientKings.Aura.Name",
+    "ProcessTemplates": false,
+    "enGB": "Banner of the Ancient Kings",
+    "zhCN": "古王战旗"
+  },
+  {
+    "Key": "Ebon.BannerOfTheAncientKings.Aura.Description",
+    "ProcessTemplates": true,
+    "enGB": "The Banner of the Ancient Kings grants a +2 resistance bonus on saving throws against mind-affecting effects.",
+    "zhCN": "古王战旗使对抗影响心灵效果的豁免检定获得+2抗力加值。"
   }
 ]

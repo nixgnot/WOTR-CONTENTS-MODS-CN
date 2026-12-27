@@ -237,7 +237,7 @@
   },
   {
     "Key": "Plot.DemonsHerey.Cowgirl.3",
-    "enGB": "\"So she made a mistake\" Bell give Arueshalae a reassuring smile, \"We all make 'em. Even the best of us stumble along the way. Redemption's ain't just some switch ya flip an' suddenly yer good. Give her time. The important thing is she's trying ta be better.\"",
+    "enGB": "\"So she made a mistake\" Bell gives Arueshalae a reassuring smile, \"We all make 'em. Even the best of us stumble along the way. Redemption's ain't just some switch ya flip an' suddenly yer good. Give her time. The important thing is she's trying ta be better.\"",
     "zhCN": "“她不过是犯了个错罢了。”贝尔朝阿鲁瑟菈佐露出安抚的微笑，“谁都会犯错。哪怕再厉害的人，路上也难免会踉跄跌跤。救赎这档子事，可不是随手一拨就能突然立地成佛的开关。给她点时间吧。最重要的是，她正在努力变好。”"
   },
   {
@@ -312,7 +312,7 @@
   },
   {
     "Key": "Plot.CowgirlQuest1Intro.Cue.7",
-    "enGB": "\"Alright then 'ere's the plan.\" She marks a point on the commander's map \"Brainweaver's lair is here, the entrance lookes like some kinda mouth craved outa the rock hard ta miss once you know where ta look. I'll head there keep an eye on things, see if I can't scout a bit of the place learn any more about what's inside. As soon as your ready meet me at this cliff overlooking the place. Once you get there we can make our way inside rescue those poor souls and put an end to this madness before it's too late.\"",
+    "enGB": "Alright then 'ere's the plan.” She marks a point on the commander's map “Brainweaver's lair is here the entrance lookes like some kinda mouth craved outa the rock hard ta miss once you know where ta look. I'll head out there now and keep an eye on things, see if I can't scout a bit of the place learn any more about what's inside. As soon as your ready meet me at this cliff overlooking the place. Once you get there we can make our way inside rescue those poor souls and put an end to this madness before it's too late.",
     "zhCN": "“那成，计划是这样的。”她在指挥官的地图上标出一处位置，“织脑者的巢穴就在这儿。入口被雕琢成某种岩石巨口，只要认准方位就绝不会漏看。我先赶过去盯梢，看看能不能摸摸底细，探听探听里头的虚实。您一准备妥当，就在俯瞰那地方的悬崖边跟我碰头。等您赶到，咱们就潜入内部解救那些苦难之人，趁着为时未晚，彻底终结这场疯狂。”"
   },
   {
@@ -1237,7 +1237,7 @@
   },
   {
     "Key": "Plot.Cowgirl.Cue.12",
-    "enGB": "Her face falls at the accusation \"I don't like ta talk about it, but yer right.\" her voice is grave her eyes downcast. \"I knew 'im as a kid. He was a little monster even then and I don't just mean figuratively he was born spawn of Yog-Sothoth, a product of the cult. But he was still a thinking being with a soul all his own so Aunty bleeding heart that she is took him in as well as me. Her eyes grow a little wet, her voice wavers but holds. \"No matter how hard she tried ta redeem 'im to teach him to be better and 'elp him find tha light, he never did. He ran away and went on a rampage when he was ten. She tried to find him and take him back in. Ya know to help. I don't know what he said to her but she came back a different person. It was like he cut a whole in her very heart and the scar of it's been with her every since. She's still the kindest person I know but it's like a part of her is closed off an' every time he does something foul she blames herself. She thinks if she'd just tried harder maybe he'd have turned out different.\" She looked up staring you right in the eye. \"I don't think he every wanted to be better and ya can't redeem someone by force. For everyone's sake this sorry story has ta end.\"",
+    "enGB": "Her face falls at the accusation “I don't like ta talk about it yer right.” her voice is grave her eyes downcast. “I knew 'im as a kid. He was a little monster even then and I don't just mean figuratively he was born spawn of Yog-Sothoth, a product of the cult. But he was still a thinking being with a soul all his own so Aunty bleeding heart that she is took him in as well as me. Her eyes grow a little wet, her voice wavers but holds. “No matter how hard she tried ta redeem 'im to teach him to be better and 'elp him find tha light, he never did. He ran away and went on a rampage when he was ten. She tried to find him and take him back in. Ya know to help. I don't know what he said to her but she came back a different person. It was like he cut a whole in her very heart and the scar of it's been with her every since. She's still the kindest person I know but it's like a part of her is closed off an' every time he does something foul she blames herself. She thinks if she'd just tried harder maybe he'd have turned out different.” She looked up staring you right in the eye. “I don't think he every wanted to be better and ya can't redeem someone by force. For everyone's sake this sorry story has ta end.”",
     "zhCN": "听到这番诛心之论，她的神色颓然垮了下来：“我本不愿提起这档子事，但……您说得没错。”她垂下眼帘，语调低沉悲戚，“我打小就认得他。哪怕还是个毛头孩子那会儿，他就是个小怪物了——我指的可不光是打个比方，他是狂乱教团的孽种，生来便是尤格-索托斯的眷族子嗣。可他终究是个有自主神智、有灵魂的生灵，所以姑妈——她那颗菩萨心肠您是知道的——便把他同我一块儿收养了下来。”她的眼角渐渐泛红湿润，声音止不住地颤抖，却依然强撑着说下去，“可无论姑妈当年如何竭力感化他、教导他向善、引他寻访光明，全都是徒劳一场。十岁那年，他逃出了家门，掀起了一场血腥杀戮。姑妈还试图去找他、带他回家……您懂的，她总想着去拉人一把。我不知道他究竟对姑妈说了些什么混账话，但姑妈回来时，整个人全变了样。就仿佛他在姑妈心口上硬生生剜走了一块肉，那道伤疤自此往后就没愈合过。她至今仍是我见过最善良的人，但她心底里的一方天地却彻底封闭死了；每逢那畜生在外面犯下什么伤天害理的恶行，姑妈都把罪责全揽在自己头上。她总以为，要是当年自己能再多尽几分心力，说不定他就不至于沦落成这副模样。”她猛地抬起头，目光直直对上你的双眼，“可我打心眼里明白，他从来就没想过要变好，这世上哪有按着牛头强行救赎的道理？为了所有人着想，这段荒唐造孽的惨剧必须彻底画上句号。”"
   },
   {
@@ -2699,5 +2699,125 @@
     "Key": "CavalierEasternStarOnePurpose.Description",
     "enGB": "At 15th level, the cavalier's mount shares the benefits of the cavalier's guarded ability. The cavalier must fight defensively or use Combat Expertise to grant these benefits, but the mount need not. In addition, the mount gains all the benefits of the cavalier's challenge.",
     "zhCN": "15级起，骑士的坐骑可共享骑士“戒备体势”能力带来的增益。骑士必须处于全防御或使用战斗专长防御姿态方可赋予这些增益，但坐骑本身无需如此。此外，坐骑还能获得骑士“挑战”能力带来的全部益处。"
+  },
+  {
+    "Key": "Plot.KnowThyEnemy.Cowgirl.1",
+    "ProcessTemplates": false,
+    "enGB": "\"Wow that looks nasty. Why would anyone want ta do that to themselves.\"",
+    "zhCN": "“哇，那副模样看着可真渗人。怎么会有人想对自己下这种狠手啊。”"
+  },
+  {
+    "Key": "Plot.KnowThyEnemy.Cowgirl.2",
+    "ProcessTemplates": false,
+    "enGB": "\"I don't know what game he's playin' but this guy seems a nasty piece a' work. I doubt we can trust a word he says...\" Bell trails off considering. \"On the other hand, maybe he does actually wanta die. It'd be no surprise realy. Who'd wanta live as a horrid swarm o' locust like that.\"",
+    "zhCN": "“我不知道他在耍什么花招，但这老兄看着绝非善类。我觉得他说的话连一个字都信不得……”贝尔若有所思地停顿了一下。“不过换个角度看，说不定他真的一心求死。倒也并不奇怪就是了。谁乐意变成那么一团恶心的蝗群活受罪啊。”"
+  },
+  {
+    "Key": "Plot.AttackOutOfNowhere.Cowgirl.1",
+    "ProcessTemplates": false,
+    "enGB": "\"Ugh not another one. I've seen enough folks transformed inta monsters ta last a lifetime. At least we can kill this wretched thing and put a stop ta this one.\"",
+    "zhCN": "“呃，怎么又来一个。我这辈子见过的人变怪物的惨事已经够多了。好歹这回咱们能宰了这倒霉玩意儿，让这事儿到此为止。”"
+  },
+  {
+    "Key": "Plot.AttackOutOfNowhere.Cowgirl.2",
+    "ProcessTemplates": false,
+    "enGB": "Bell meets the tortured man's gaze.\"I've seen things like what's been done to ya. I can't promise it'll be easy but we 'elped them and we're gonna help you to. Right partner?\"",
+    "zhCN": "贝尔迎上那饱受折磨的男人的目光。“我见过有人遭了跟你一样的罪。我不敢说这事儿容易，可咱们帮过他们，也一定会帮你。对吧，搭档？”"
+  },
+  {
+    "Key": "Plot.AttackOutOfNowhere.Cowgirl.3",
+    "ProcessTemplates": false,
+    "enGB": "Bell turns away tears forming in her eyes. \"Not again... why are we always too late?\"",
+    "zhCN": "贝尔转过身去，眼里噙着泪水。“怎么又这样……为什么咱们总是晚来一步？”"
+  },
+  {
+    "Key": "Plot.Wayward.Cowgirl",
+    "ProcessTemplates": false,
+    "enGB": "\"Well ain't this quite a sight.\" Bell waves a hand to encompase the shattered alter and repentant cultists \"I had a feeling there was more to this kid than meets the eye but this is something else. I say we follow her lead on this one. Whatever she's got going on it working wonders.\"",
+    "zhCN": "“嘿，这场面可真够瞧的。”贝尔挥手划了个圈，把碎裂的祭坛和悔过的邪教徒都圈了进去。“我早就觉得这孩子没看上去那么简单，可这也太神了。依我说，这回咱们就听她的吧。甭管她使的什么招，效果可真是出奇地好。”"
+  },
+  {
+    "Key": "Plot.PriceOfKnowledge.Cowgirl.1",
+    "ProcessTemplates": false,
+    "enGB": "\"Another scholar drawn to madness like a moth to a flame.\" Bell puts her head in her hands \"You'd think what with all their knowledge they'd be smart enough ta know that some things are hidden for a reason. Still at least she's only risked herself this time.\"",
+    "zhCN": "“又一个扑向疯狂的学者，跟飞蛾扑火似的。”贝尔双手抱头。“你说他们读了那么多书，怎么就想不明白，有些东西藏起来是有道理的呢？不过好歹这回她只拿自个儿冒了险。”"
+  },
+  {
+    "Key": "Plot.PriceOfKnowledge.Cowgirl.2",
+    "ProcessTemplates": false,
+    "enGB": "\"Guys like this really baffle me. I mean why bother preserving this knowledge if ya don't want no one ta have it? Surely it would 'ave be easier to just let the demons destroy it then go through all the trouble to keep it intact only ta stand an eternal guard makin' sure nobody reads it.\"",
+    "zhCN": "“这种人我真是搞不懂。既然不想让人知道这些事，费那劲儿把学问留下来干吗？辛辛苦苦护得完好无损，还得守到地老天荒，不让任何人看上一眼。当初直接让恶魔毁了它，不是省事多了？”"
+  },
+  {
+    "Key": "Plot.PriceOfKnowledge.Cowgirl.3",
+    "ProcessTemplates": false,
+    "enGB": "\"You will never undertand us. You unnatural thing.\"",
+    "zhCN": "“你永远也不会理解我们。你这违背自然的东西。”"
+  },
+  {
+    "Key": "Plot.PriceOfKnowledge.Cowgirl.4",
+    "ProcessTemplates": false,
+    "enGB": "\"Says the walking corpse.\"",
+    "zhCN": "“这话居然是从一具会走路的尸体嘴里说出来的。”"
+  },
+  {
+    "Key": "Plot.Wintersun.Cowgirl.1",
+    "ProcessTemplates": false,
+    "enGB": "Bell clutches her head and winces in pain as you aproach the gate. \"Ohh there's something wrong with this place. I can feel it in the air.\"The guards gaze seems to skip over her as though their minds can't quite register her.",
+    "zhCN": "你走近大门时，贝尔抱住脑袋，痛得直皱眉。“嘶……这地方不对劲。我闻着这空气都不对。”守卫们的目光似乎直接从她身上滑了过去，仿佛他们压根儿意识不到她的存在。"
+  },
+  {
+    "Key": "Plot.MidnightFane.Cowgirl.1",
+    "ProcessTemplates": false,
+    "enGB": "Bell leans forward to whisper in your ear \"Hold up a second who's this? I thought you were in charge.\"",
+    "zhCN": "贝尔凑到你耳边小声说：“等会儿，这人是谁？我还以为这儿是您说了算呢。”"
+  },
+  {
+    "Key": "Plot.MidnightFane.Cowgirl.2",
+    "ProcessTemplates": false,
+    "enGB": "\"She's the Queen of Mendev\"",
+    "zhCN": "“她是蒙蒂维的女王。”"
+  },
+  {
+    "Key": "Plot.MidnightFane.Cowgirl.3",
+    "ProcessTemplates": false,
+    "enGB": "\"I thought we were in Sarkoris...\" Bell mutters as she steps back",
+    "zhCN": "“我还以为咱们在萨阔力呢……”贝尔一边往后退，一边嘀咕道。"
+  },
+  {
+    "Key": "MusketMaster.Name",
+    "ProcessTemplates": false,
+    "enGB": "Musket Master",
+    "zhCN": "火枪大师"
+  },
+  {
+    "Key": "MusketMaster.Description",
+    "ProcessTemplates": false,
+    "enGB": "Pistols and other one-handed firearms are often easy to conceal and faster to load than other firearms, and do sufficient damage for most situations. But some gunslingers want a little more firepower and range. These are the musket masters; the best of these gunslingers can reload a musket with dazzling speed, potentially putting even their pistol-wielding brethren to shame.",
+    "zhCN": "手枪等单手火器通常易于藏匿，装填也比其他火器快，威力足以应付大多数场面。但有些铳士还想要更猛的火力和更远的射程。他们就是火枪大师。其中的佼佼者能以令人眼花缭乱的速度装填滑膛枪，甚至让使手枪的同行都自愧不如。"
+  },
+  {
+    "Key": "MusketMaster.FastMusket.Name",
+    "ProcessTemplates": false,
+    "enGB": "Fast Musket",
+    "zhCN": "快速装填滑膛枪"
+  },
+  {
+    "Key": "MusketMaster.FastMusket.Description",
+    "ProcessTemplates": false,
+    "enGB": "At 3rd level, as long as the musket master has 1 grit point, she can reload any two-handed firearm as if it were a one-handed firearm.",
+    "zhCN": "3级起，只要火枪大师至少拥有1点勇毅值，就可以将任何双手火器视为单手火器进行装填。"
+  },
+  {
+    "Key": "MusketMaster.MusketTraining.Name",
+    "ProcessTemplates": false,
+    "enGB": "Training Musket",
+    "zhCN": "滑膛枪训练"
+  },
+  {
+    "Key": "MusketMaster.MusketTraining.Description",
+    "ProcessTemplates": false,
+    "enGB": "Starting at 5th level, a musket master increases her skill with two-handed firearms. She gains a bonus on damage rolls equal to her Dexterity modifier when wielding two handed firearms.",
+    "zhCN": "5级起，火枪大师使用双手火器的技艺更加精湛。持用双手火器时，她的伤害掷骰获得等于其敏捷调整值的加值。"
   }
 ]

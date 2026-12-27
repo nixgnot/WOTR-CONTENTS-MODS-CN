@@ -1200,8 +1200,8 @@
   {
     "Key": "griffonmountfeature.description",
     "ProcessTemplates": true,
-    "enGB": "MOUNTING IS VISUALLY BROKEN\nTODO",
-    "zhCN": "外观存在错误\n开发中"
+    "enGB": "{g|Encyclopedia:Size}Size{/g}: Large {g|Encyclopedia:Speed}Speed{/g}: 50 ft. {g|Encyclopedia:Armor_Class}AC{/g}: +4 natural armor {g|Encyclopedia:Attack}Attacks{/g}: bite ({g|Encyclopedia:Dice}1d6{/g}) {g|Encyclopedia:Ability_Scores}Ability scores{/g}: {g|Encyclopedia:Strength}Str{/g} 10, {g|Encyclopedia:Dexterity}Dex{/g} 17, {g|Encyclopedia:Constitution}Con{/g} 14, {g|Encyclopedia:Intelligence}Int{/g} 5, {g|Encyclopedia:Wisdom}Wis{/g} 13, {g|Encyclopedia:Charisma}Cha{/g} 8 Special qualities: flying attack, immunity to ground-based effects, such as difficult terrain. At 7th level, a griffon gains Dex +2, Con +2, 2 claw attacks (1d4), and the {g|FeatureHeavyLanding}heavy landing{/g} and {g|FeaturePounce}pounce{/g} abilities.",
+    "zhCN": "{g|Encyclopedia:Size}体型{/g}：大型　{g|Encyclopedia:Speed}速度{/g}：50尺　{g|Encyclopedia:Armor_Class}防御等级{/g}：+4天生防御\n{g|Encyclopedia:Attack}攻击{/g}：啮咬（{g|Encyclopedia:Dice}1d6{/g}）\n{g|Encyclopedia:Ability_Scores}属性值{/g}：{g|Encyclopedia:Strength}力量{/g}10、{g|Encyclopedia:Dexterity}敏捷{/g}17、{g|Encyclopedia:Constitution}体质{/g}14、{g|Encyclopedia:Intelligence}智力{/g}5、{g|Encyclopedia:Wisdom}感知{/g}13、{g|Encyclopedia:Charisma}魅力{/g}8\n特殊能力：飞行攻击，免疫困难地形等地面效果。\n7级时，狮鹫的敏捷和体质各提高2点，获得两次爪抓攻击（1d4），以及{g|FeatureHeavyLanding}重压着陆{/g}和{g|FeaturePounce}猛扑{/g}能力。"
   },
   {
     "Key": "ScholarOfNethys.name",
@@ -2172,8 +2172,8 @@
   {
     "Key": "ElectricRay.name",
     "ProcessTemplates": false,
-    "enGB": "Hellacid Ray",
-    "zhCN": "地狱酸射线"
+    "enGB": "Hellshock Ray",
+    "zhCN": "地狱雷击射线"
   },
   {
     "Key": "ElectricRay.description",
@@ -2202,8 +2202,8 @@
   {
     "Key": "dlcvendor.name",
     "ProcessTemplates": false,
-    "enGB": "TestLocalizationChanges",
-    "zhCN": "本地化变更测试"
+    "enGB": "Wooloo the Dragon Trader",
+    "zhCN": "巨龙商人毛毛角羊"
   },
   {
     "Key": "Wooloo.Name",
@@ -2588,5 +2588,23 @@
     "ProcessTemplates": false,
     "enGB": "You just love hexing people. Your Hex DC increase by 5. This feat can be taken 4 times.",
     "zhCN": "你乐于施展巫术。你的巫术豁免难度等级提高5。此专长最多可选取4次。"
+  },
+  {
+    "Key": "bigboomkey",
+    "ProcessTemplates": false,
+    "enGB": "This ring grants its wearer a +12 damage bonus to bomb damage and the ability to cast slow spell twice per day as a 5th level wizard.",
+    "zhCN": "这枚戒指使佩戴者的炸弹伤害获得+12加值，并能每天以5级法师的施法者等级施放2次缓慢术。"
+  },
+  {
+    "Key": "griffonupgrade.name",
+    "ProcessTemplates": false,
+    "enGB": "Griffon Upgrade Feature",
+    "zhCN": "狮鹫成长"
+  },
+  {
+    "Key": "griffonupgrade.description",
+    "ProcessTemplates": false,
+    "enGB": "Grants 2 claws, 2 to dex/con, and pounce/heavy landing",
+    "zhCN": "获得两次爪抓攻击，敏捷和体质各提高2点，并获得猛扑和重压着陆能力。"
   }
 ]

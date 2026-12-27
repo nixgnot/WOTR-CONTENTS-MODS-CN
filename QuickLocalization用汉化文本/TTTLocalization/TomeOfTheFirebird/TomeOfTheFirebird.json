@@ -1263,6 +1263,192 @@
       "ProcessTemplates": false,
       "enGB": "{g|Encyclopedia:Twin-TomeOfTheFirebird}Twin{/g}",
       "zhCN": "{g|Encyclopedia:Twin-TomeOfTheFirebird}双发{/g}"
+    },
+    {
+      "Key": "EldritchScionSageArchetype.Description",
+      "ProcessTemplates": true,
+      "enGB": "Unlike typical magi, sage eldritch scions do not only study tomes of magic or spend time learning to combine martial and magical {g|Encyclopedia:Skills}skills{/g}. Rather, their magic comes from the knowledge and traditions that your bloodline accumulated through the generations, not just from force of personality. You use your {g|Encyclopedia:Intelligence}Intelligence{/g} to determine the effectiveness of your spells and magus class features like a normal magus, and to determine the effects of bloodline powers like a sage sorcerer.",
+      "zhCN": "与一般魔战士不同，贤者奥法后继者并不只靠研读魔法典籍或练习如何结合武技与魔法{g|Encyclopedia:Skills}技巧{/g}来提升自己。他们的魔力源于血脉世代积累的知识与传统，并非仅凭个人魅力。你和普通魔战士一样，用{g|Encyclopedia:Intelligence}智力{/g}决定法术和魔战士职业能力的效果，并像贤者术士一样，用智力决定血脉能力的效果。"
+    },
+    {
+      "Key": "BloodBladeEnchant.Name",
+      "ProcessTemplates": false,
+      "enGB": "Blood Blast - Kinetic Blade",
+      "zhCN": "血能念袭 - 念刃"
+    },
+    {
+      "Key": "TotF.Settings.Title",
+      "ProcessTemplates": false,
+      "enGB": "Character Options+",
+      "zhCN": "角色选项扩展"
+    },
+    {
+      "Key": "TotF.Settings.VerboseLogging",
+      "ProcessTemplates": false,
+      "enGB": "Enable Detailed Logs",
+      "zhCN": "启用详细日志"
+    },
+    {
+      "Key": "TotF.Settings.VerboseLogging.Description",
+      "ProcessTemplates": false,
+      "enGB": "REQUIRES RESTART\nTurn this on and restart your game to get detailed logs for capturing bug reports.\nThis will probably cause lag as the logging is extremely detailed, but this makes it a lot easier to identify and fix bugs quickly.",
+      "zhCN": "【需重启】开启后重启游戏，即可记录用于报告问题的详细日志。由于记录的内容非常详细，游戏可能出现卡顿，但这些日志有助于迅速定位并修复问题。"
+    },
+    {
+      "Key": "TotF.Settings.Homebrew.Title",
+      "ProcessTemplates": false,
+      "enGB": "Optional Rules",
+      "zhCN": "可选规则"
+    },
+    {
+      "Key": "TotF.Settings.Archetypes.Title",
+      "ProcessTemplates": false,
+      "enGB": "Archetypes",
+      "zhCN": "变体"
+    },
+    {
+      "Key": "TotF.Settings.ClassFeatures.Title",
+      "ProcessTemplates": false,
+      "enGB": "Class Features",
+      "zhCN": "职业能力"
+    },
+    {
+      "Key": "TotF.Settings.Feats.Title",
+      "ProcessTemplates": false,
+      "enGB": "Feats",
+      "zhCN": "专长"
+    },
+    {
+      "Key": "TotF.Settings.Fixes.Title",
+      "ProcessTemplates": false,
+      "enGB": "Bug Fixes",
+      "zhCN": "错误修复"
+    },
+    {
+      "Key": "TotF.Settings.Spells.Title",
+      "ProcessTemplates": false,
+      "enGB": "Spells",
+      "zhCN": "法术"
+    },
+    {
+      "Key": "TotF.Settings.Items.Title",
+      "ProcessTemplates": false,
+      "enGB": "Items",
+      "zhCN": "物品"
+    },
+    {
+      "Key": "TotF.Settings.Crusade.Title",
+      "ProcessTemplates": false,
+      "enGB": "Crusade",
+      "zhCN": "圣教军"
+    },
+    {
+      "Key": "TotF.Settings.Tweaks.Title",
+      "ProcessTemplates": false,
+      "enGB": "Tweaks",
+      "zhCN": "细节调整"
+    },
+    {
+      "Key": "TotF.Settings.RacialAbilities.Title",
+      "ProcessTemplates": false,
+      "enGB": "Racial Abilities",
+      "zhCN": "种族能力"
+    },
+    {
+      "Key": "TotF.Settings.MythicAbilities.Title",
+      "ProcessTemplates": false,
+      "enGB": "Mythic Abilities",
+      "zhCN": "神话能力"
+    },
+    {
+      "Key": "TotF.Settings.WildTalents.Title",
+      "ProcessTemplates": false,
+      "enGB": "Wild Talents",
+      "zhCN": "原力天赋"
+    },
+    {
+      "Key": "TotF.Settings.Interop.Title",
+      "ProcessTemplates": false,
+      "enGB": "Mod Interoperability",
+      "zhCN": "模组兼容"
+    },
+    {
+      "Key": "TotF.Settings.EnableFeature",
+      "ProcessTemplates": false,
+      "enGB": "REQUIRES RESTART\n\nTurning this off prevents the feature from working: characters cannot select this feature and characters with it cannot use it. You can still load save games that reference it.",
+      "zhCN": "【需重启】关闭后，角色将无法选择或使用此项能力。你仍然可以载入包含此项能力的存档。"
+    },
+    {
+      "Key": "TotF.Settings.TwinSpell.Name",
+      "ProcessTemplates": false,
+      "enGB": "Metamagic: Twin Spell",
+      "zhCN": "超魔：双发法术"
+    },
+    {
+      "Key": "TotF.Settings.TwinSpell.Desc",
+      "ProcessTemplates": false,
+      "enGB": "Adds Twin Spell Metamagic, which increases the spell level by four to cast it twice.",
+      "zhCN": "新增超魔专长“双发法术”，使法术环级提高4环，将同一法术施放两次。"
+    },
+    {
+      "Key": "TotF.Settings.BloodKineticBlade.Name",
+      "ProcessTemplates": false,
+      "enGB": "Kineticist Fix: Restore Blood Kinetic Blade",
+      "zhCN": "操念使修复：恢复血念刃"
+    },
+    {
+      "Key": "TotF.Settings.BloodKineticBlade.Desc",
+      "ProcessTemplates": false,
+      "enGB": "Enables use of Kinetic Blade with Blood Kineticist Blood Blast.",
+      "zhCN": "允许操血使对血能念袭使用念刃。"
+    },
+    {
+      "Key": "TotF.Settings.AddDeitySpecificSpells.Name",
+      "ProcessTemplates": false,
+      "enGB": "Add Deity Specific Spell Access",
+      "zhCN": "启用神祇专属法术"
+    },
+    {
+      "Key": "TotF.Settings.AddDeitySpecificSpells.Desc",
+      "ProcessTemplates": false,
+      "enGB": "Enables the unique spell rules for various deities. Currently only works with base game dieties and spells for cleric/warpriest/paladin/ranger.",
+      "zhCN": "启用各神祇独有的法术规则。目前仅支持原版神祇和法术，适用于牧师、战斗祭司、圣武士和游侠。"
+    },
+    {
+      "Key": "TotF.Settings.EldritchScionSage.Name",
+      "ProcessTemplates": false,
+      "enGB": "Eldritch Scion (Sage)",
+      "zhCN": "奥法后继者（贤者）"
+    },
+    {
+      "Key": "TotF.Settings.EldritchScionSage.Desc",
+      "ProcessTemplates": false,
+      "enGB": "Adds Eldritch Scion version of Sage Sorc.",
+      "zhCN": "为奥法后继者加入对应贤者术士的变体。"
+    },
+    {
+      "Key": "IncendiaryCloud.Name",
+      "ProcessTemplates": false,
+      "enGB": "Incendiary Cloud",
+      "zhCN": "焚云术"
+    },
+    {
+      "Key": "IncendiaryCloud.Desc",
+      "ProcessTemplates": false,
+      "enGB": "An incendiary cloud spell creates a cloud of roiling smoke shot through with white-hot embers. The smoke obscures all sight as a fog cloud does. In addition, the white-hot embers within the cloud deal 6d6 points of fire damage to everything within the cloud on your turn each round. \nAs with a cloudkill spell, the smoke moves away from you at 10 feet per round. Figure out the smoke’s new spread each round based on its new point of origin, which is 10 feet farther away from where you were when you cast the spell.\nAs with fog cloud, wind disperses the smoke, and the spell can’t be cast underwater.",
+      "zhCN": "焚云术创造出一团翻滚的浓烟，其中夹杂着白热的余烬。浓烟如同云雾术一般遮蔽所有视线。每轮轮到你行动时，云中的余烬还会对其中的一切造成6d6点火焰伤害。\n与死云术一样，烟云每轮以10尺的速度远离你。每轮重新计算烟云的覆盖范围时，其中心点都会沿远离你施法时所在位置的方向移动10尺。与云雾术一样，风可以吹散烟云，且此法术无法在水下施放。"
+    },
+    {
+      "Key": "FogCloudConcealment.Name",
+      "ProcessTemplates": false,
+      "enGB": "Shrouded In Fog",
+      "zhCN": "浓雾笼罩"
+    },
+    {
+      "Key": "FogCloudConcealment.Desc",
+      "ProcessTemplates": false,
+      "enGB": "The fog around you obscures all sight, including darkvision, beyond 5 feet. A creature 5 feet away has concealment (attacks have a 20% miss chance). Creatures farther away have total concealment (50% miss chance, and the attacker cannot use sight to locate the target).",
+      "zhCN": "你周围的浓雾遮蔽了5尺以外的一切视线，包括黑暗视觉。距离5尺的生物获得隐蔽（攻击有20%失手率）。距离更远的生物获得全隐蔽（攻击有50%失手率，且攻击者无法通过视觉确定目标的位置）。"
     }
   ]
 }

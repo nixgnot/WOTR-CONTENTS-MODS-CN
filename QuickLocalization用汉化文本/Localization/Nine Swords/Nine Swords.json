@@ -151,7 +151,7 @@
   {
     "Key": "ManeuverFocus.Desc",
     "zhCN": "你的武技特别难以被人招架。\n效果：你的所有武技的豁免DC+1",
-    "enGB": "Your maneuvers are particualarly hard to resist.\nBenefit: Add +1 to the Difficulty Class for all saving throws against your maneuvers."
+    "enGB": "Your maneuvers are particularly hard to resist.\nBenefit: Add +1 to the Difficulty Class for all saving throws against your maneuvers."
   },
   {
     "Key": "MythicManeuverFocus.Name",
@@ -172,8 +172,8 @@
   },
   {
     "Key": "UnnervingCalm.Desc",
-    "zhCN": "当你的钢魂击技命中时，你可以再次使用此击技。此外，你所有钢魂武技的豁免DC+1。",
-    "enGB": "When you hit with a Diamond Mind strike you regain the use of that strike. In addition you add +1 to the Difficulty Class for all saving throws against your Diamond Mind maneuvers."
+    "zhCN": "你的钢魂击技成功命中时，你可以再次使用该击技。若击技需要技能检定，你必须检定成功。若目标可进行豁免，目标必须豁免失败。此外，你的所有钢魂武技的豁免DC提高1点。",
+    "enGB": "When you successfully (if the strike requires a skill check, you need to succeed. if the target gets a save, the target must fail) hit with a Diamond Mind strike you regain the use of that strike. In addition you add +1 to the Difficulty Class for all saving throws against your Diamond Mind maneuvers."
   },
   {
     "Key": "IronHeartAura.Name",
@@ -364,7 +364,7 @@
   {
     "Key": "BattleSkill.Desc",
     "zhCN": "你的战技防御获得等同于智力调整值的洞察加值。",
-    "enGB": "You gain an insight bonus equal to your Intelligence bonus Combat Maneuver Defense."
+    "enGB": "You gain an insight bonus equal to your Intelligence bonus on Combat Maneuver Defense."
   },
   {
     "Key": "BattleMastery.Name",
@@ -396,8 +396,8 @@
   },
   {
     "Key": "SwordsageC.Desc",
-    "zhCN": "作为武技的大师，贤者之剑是肉体的宗师——一名藉由九剑之道（Sublime Way）解锁了强大能力的剑之巫师，这些能力中有很多明显具备超自然或魔法的性质。根据所选修流派的不同，一名贤者之剑可能能够穿墙而过、跃起数十尺高、一触即碎巨石，甚至是掌握火焰或暗影的力量。无论其具体接受过何种训练，贤者之剑都模糊了纯粹武力与魔法技巧之间的界限。",
-    "enGB": "A master of martial maneuvers, the sword sage is a physical adept — a blade wizard whose knowledge of the Sublime Way lets him unlock potent abilities, many of which are overtly supernatural or magical in nature. Depending on which disciplines he chooses to study, a swordsage might be capable of walking through walls, leaping dozens of feet into the air, shattering boulders with a single touch, or even mastering the elements of fire or shadow. Whatever his specific training, a swordsage blurs the line between martial prowess and magical skill."
+    "zhCN": "作为武技的大师，贤者之剑是肉体的宗师——一名藉由九剑之道（Sublime Way）解锁了强大能力的剑之巫师，这些能力中有很多明显具备超自然或魔法的性质。根据所选修流派的不同，一名贤者之剑可能能够穿墙而过、跃起数十尺高、一触即碎巨石，甚至是掌握火焰或暗影的力量。无论其具体接受过何种训练，贤者之剑都模糊了纯粹武力与魔法技巧之间的界限。\n\n除了所有武职都能进行的普通武器攻击之外，贤者之剑还能施展击技和应对技，进入不同的战姿。击技是效果足以媲美魔法的特殊武器攻击。应对技与之类似，但需要满足特定条件或针对敌人的特定行动施展。\n\n贤者之剑使用特殊的基本攻击加值成长表，在中等成长的基础上额外+1，因此1级时基本攻击加值为+1。\n\n贤者之剑可以学习漠风、钢魂、裂时流、影手、石龙和虎爪流派的武技。1级时每场战斗可以施展6次武技，次数随贤者之剑等级提高而增加。战斗中可以用“恢复武技”能力恢复使用次数。",
+    "enGB": "A master of martial maneuvers, the sword sage is a physical adept — a blade wizard whose knowledge of the Sublime Way lets him unlock potent abilities, many of which are overtly supernatural or magical in nature. Depending on which disciplines he chooses to study, a swordsage might be capable of walking through walls, leaping dozens of feet into the air, shattering boulders with a single touch, or even mastering the elements of fire or shadow. Whatever his specific training, a swordsage blurs the line between martial prowess and magical skill.\n\nIn addition to normal weapon attacks available to all martial classes, swordsages can perform maneuvers and counters as well as enter stances. Maneuvers are special weapon attack that rival magic in effect.\nCounters are similar but react to specific conditions or actions performed by enemies.\n\nUses a non standard BAB Table: like medium with a +1 bonus, thus starting on 1 at level 1\n\nSwordsages have access to maneuvers from the Desert Wind, Diamond Mind, Riven Hourglass, Shadow Hand, Stone Dragon and Tiger Claw disciplines.\nAt level one 6 maneuvers can be performed per battle, this number increases as more swordsage levels are taken. During battle the number of available maneuvers can be restored using the Recover Maneuvers ability."
   },
   {
     "Key": "SwordsageProficiencies.Name",
@@ -423,8 +423,8 @@
   },
   {
     "Key": "SwordsageManeuverSelection.Desc",
-    "zhCN": "在开始时贤者之剑会习得6个武技。你可以选择的流派是漠风、钢魂、落日、影手、石龙和虎爪。",
-    "enGB": "You begin your career with knowledge of six martial maneuvers. The disciplines available to you are Desert Wind, Diamond Mind, Setting Sun, Shadow Hand, Stone Dragon and Tiger Claw."
+    "zhCN": "在开始时贤者之剑会习得6个武技。你可以选择的流派是漠风、钢魂、裂时流、影手、石龙和虎爪。",
+    "enGB": "You begin your career with knowledge of six martial maneuvers. The disciplines available to you are Desert Wind, Diamond Mind, Riven Hourglass, Shadow Hand, Stone Dragon and Tiger Claw."
   },
   {
     "Key": "SwordsageStanceSelection.Name",
@@ -713,8 +713,8 @@
   },
   {
     "Key": "LionsRoar.Desc",
-    "zhCN": "流派：虎爪\n武技类别:强化技\n需求武术家等级：军道之剑 5\n需求武技：两种虎爪流武技\n你和60尺内的盟友在伤害掷骰中获得+5士气加值，持续1轮。",
-    "enGB": "Discipline: Tiger Claw\nManeuver Type: Boost\nRequired Initiater Level: Warblade 5\nRequired Maneuvers: 2 Tiger Claw\nYou and allies within 60 feet gain a +5 morale bonus on damage rolls for 1 round."
+    "zhCN": "流派：白鸦\n武技类别:强化技\n需求武术家等级：军道之剑 5\n需求武技：两种白鸦流武技\n你和60尺内的盟友在伤害掷骰中获得+5士气加值，持续1轮。",
+    "enGB": "Discipline: White Raven\nManeuver Type: Boost\nRequired Initiator Level: Warblade 5\nRequired Maneuvers: 2 White Raven\nYou and allies within 60 feet gain a +5 morale bonus on damage rolls for 1 round."
   },
   {
     "Key": "BonesplittingStrike.Name",
@@ -1011,7 +1011,7 @@
   {
     "Key": "ScythingBlade.Desc",
     "zhCN": "流派：铁心\n武技类别:击技\n需求武术家等级：军道之剑 13\n需求武技：三种铁心流武技\n此武技让你能以迅捷动作进行一次近战攻击。",
-    "enGB": "Discipline: Iron Heart\nManeuver Type: Strike\nRequired Initiater Level: Warblade 13\nRequired Maneuvers: 3 Iron Heart\nMake an attack as a switft action."
+    "enGB": "Discipline: Iron Heart\nManeuver Type: Strike\nRequired Initiator Level: Warblade 13\nRequired Maneuvers: 3 Iron Heart\nMake an attack as a swift action."
   },
   {
     "Key": "AdamantineBones.Name",
@@ -1203,8 +1203,8 @@
   },
   {
     "Key": "TimeStandsStill.Desc",
-    "zhCN": "流派：钢魂\n武技类别:击技\n需求武术家等级：军道之剑 17\n需求武技：四种钢魂流武技\n此武技使你连续发动两次整轮攻击。",
-    "enGB": "Discipline: Diamond Mind\nManeuver Type: Strike\nRequired Initiater Level: Warblade 17\nRequired Maneuvers: 4 Diamond Mind\nYou make two Full Attacks in a row."
+    "zhCN": "流派：钢魂\n武技类别:击技\n需求武术家等级：军道之剑 17、贤者之剑 17\n需求武技：四种钢魂流武技\n此武技使你连续发动两次整轮攻击。",
+    "enGB": "Discipline: Diamond Mind\nManeuver Type: Strike\nRequired Initiator Level: Warblade 17, Swordsage 17\nRequired Maneuvers: 4 Diamond Mind\nYou make two Full Attacks in a row."
   },
   {
     "Key": "WallOfBlades.Name",
@@ -1215,7 +1215,7 @@
   {
     "Key": "WallOfBlades.Desc",
     "zhCN": "流派：铁心\n武技类别:应对技\n需求武术家等级：军道之剑 3\n当此应对技激活时，你可以尝试格挡来袭的攻击。当你在一轮内受到第一次攻击时，消耗两个武技点格挡攻击，在同一轮内，每次成功的反击都会使后续格挡承受累计的-1减值。",
-    "enGB": "Discipline: Iron Heart\nManeuver Type: Counter\nRequired Initiator Level: Warblade 3\nWhile this counter is active you attempt to parry incoming attacks. Uses two maneuver points when you are being attacked for the first time in a round. Each successful parry adds a cummulative -1 penalty to subsequent parries in the same round."
+    "enGB": "Discipline: Iron Heart\nManeuver Type: Counter\nRequired Initiator Level: Warblade 3\nWhile this counter is active you attempt to parry incoming attacks. Uses two maneuver points when you are being attacked for the first time in a round. Each successful parry adds a cumulative -1 penalty to subsequent parries in the same round."
   },
   {
     "Key": "WallOfBladesBuff.Desc",
@@ -1294,7 +1294,7 @@
   {
     "Key": "ManticoreParry.Desc",
     "zhCN": "流派：铁心\n武技类别:应对技\n需求武术家等级：军道之剑 11\n需求武技：两种铁心流武技\n当此应对技激活时，你可以尝试格挡来袭的攻击，如果格挡成功则将此攻击改为击中相邻的敌人。当你在一轮内受到第一次攻击时，消耗两个武技点格挡攻击，在同一轮内，每次成功的反击都会使后续格挡承受累计的-1减值。",
-    "enGB": "Discipline: Iron Heart\nManeuver Type: Counter\nRequired Initiator Level: Warblade 11\nRequired Maneuvers: 2 Iron Heart\nWhile this counter is active you attempt to parry incoming attacks with melee weapon attacks, if your parry succeeds the attacks hits an adjacent enemy instead. Uses two maneuver points when you are being attacked for the first time in a round. Each successful parry adds a cummulative -1 penalty to subsequent parries in the same round."
+    "enGB": "Discipline: Iron Heart\nManeuver Type: Counter\nRequired Initiator Level: Warblade 11\nRequired Maneuvers: 2 Iron Heart\nWhile this counter is active you attempt to parry incoming attacks with melee weapon attacks, if your parry succeeds the attacks hits an adjacent enemy instead. Uses two maneuver points when you are being attacked for the first time in a round. Each successful parry adds a cumulative -1 penalty to subsequent parries in the same round."
   },
   {
     "Key": "ManticoreParry.LogMsg",
@@ -1431,7 +1431,7 @@
   {
     "Key": "FireRiposte.Desc",
     "zhCN": "流派：漠风\n武技类别:应对技\n需求武术家等级：贤者之剑 3\n需求武技：一种漠风流武技\n当此应对技激活时，你尝试对伤害你的生物进行一次近战接触攻击。当你在一轮内受到第一次伤害时，消耗两个武技点。在同一轮内，每次成功的反击都会使后续反击承受累计的-1减值。",
-    "enGB": "Discipline: Desert Wind\nManeuver Type: Counter\nRequired Initiator Level: Swordsage 3\nRequired Maneuvers: 1 Desert Wind\nWhile this counter is active you attempt a melee touch attack against creatures damaging you. Uses two maneuver points when you are damaged for the first time in a round. Each successful counterattack adds a cummulative -1 penalty to subsequent counterattacks in the same round."
+    "enGB": "Discipline: Desert Wind\nManeuver Type: Counter\nRequired Initiator Level: Swordsage 3\nRequired Maneuvers: 1 Desert Wind\nWhile this counter is active you attempt a melee touch attack against creatures damaging you. Uses two maneuver points when you are damaged for the first time in a round. Each successful counterattack adds a cumulative -1 penalty to subsequent counterattacks in the same round."
   },
   {
     "Key": "FireRiposte.LogMsg",
@@ -1595,7 +1595,7 @@
   {
     "Key": "DragonsFlame.Desc",
     "zhCN": "流派：漠风\n武技类别:击技\n需求武术家等级：贤者之剑 9\n当你使用此武技时，你释放出一道30尺锥形火焰，造成6d6点火焰伤害。被范围波及的生物可以尝试进行一次反射豁免检定（DC= 15 + 你的感知调整值），成功则伤害减半。",
-    "enGB": "Discipline: Desert Wind\nManeuver Type: Strike\nRequired Initiator Level: Swordsage 9\nhen you initiate this maneuver, you blast forth a 30ft cone of flame that deals 6d6 points of fire damage. Creatures in the area can attempt Reflex saves (DC 15 + your Wis modifier) for half damage."
+    "enGB": "Discipline: Desert Wind\nManeuver Type: Strike\nRequired Initiator Level: Swordsage 9\nWhen you initiate this maneuver, you blast forth a 30ft cone of flame that deals 6d6 points of fire damage. Creatures in the area can attempt Reflex saves (DC 15 + your Wis modifier) for half damage."
   },
   {
     "Key": "LeapingFlame.Name",
@@ -1606,7 +1606,7 @@
   {
     "Key": "LeapingFlame.Desc",
     "zhCN": "流派：漠风\n武技类别:应对技\n需求武术家等级：贤者之剑 9\n需求武技：两种漠风流武技\n当此应对技激活时，若你在一轮内第一次受到攻击，你会立即传送到攻击者相邻的一个空格（最远100尺），然后使用你的武器进行反击。",
-    "enGB": "Discipline: Desert Wind\nManeuver Type: Counter\nRequired Initiator Level: Swordsage 9\nRequired Maneuvers: 2 Desert Wind\nWhile this counter is active you when you are attacked for the first time in a round you instanstly teleport to a space adjacent to your attacker (up to 100 feet), then attack with your weapon."
+    "enGB": "Discipline: Desert Wind\nManeuver Type: Counter\nRequired Initiator Level: Swordsage 9\nRequired Maneuvers: 2 Desert Wind\nWhile this counter is active you when you are attacked for the first time in a round you instantly teleport to a space adjacent to your attacker (up to 100 feet), then attack with your weapon."
   },
   {
     "Key": "LingeringInferno.Name",
@@ -1677,7 +1677,7 @@
   {
     "Key": "WyrmsFlame.Desc",
     "zhCN": "流派：漠风\n武技类别:击技\n需求武术家等级：贤者之剑 15\n当你使用此武技时，你释放出一道30尺锥形火焰，造成10d6点火焰伤害。被范围波及的生物可以尝试进行一次反射豁免检定（DC= 18 + 你的感知调整值），成功则伤害减半。",
-    "enGB": "Discipline: Desert Wind\nManeuver Type: Strike\nRequired Initiator Level: Swordsage 15\nhen you initiate this maneuver, you blast forth a 30ft cone of flame that deals 10d6 points of fire damage. Creatures in the area can attempt Reflex saves (DC 18 + your Wis modifier) for half damage."
+    "enGB": "Discipline: Desert Wind\nManeuver Type: Strike\nRequired Initiator Level: Swordsage 15\nWhen you initiate this maneuver, you blast forth a 30ft cone of flame that deals 10d6 points of fire damage. Creatures in the area can attempt Reflex saves (DC 18 + your Wis modifier) for half damage."
   },
   {
     "Key": "CreepingIceStrike.Name",
@@ -1786,7 +1786,7 @@
   {
     "Key": "ThickShadows.Desc",
     "zhCN": "流派：影手\n需求武术家等级：贤者之剑 5\n需求武技：一种影手流武技\n当你维持此战姿时，你在力量和敏捷上获得+2加值，20尺内的对手在力量和敏捷上承受-2减值。",
-    "enGB": "Discipline: Shadow Hand\nRequired Initiator Level: Swordsage 5\nRequired Maneuvers: 1 Shadow Hand\nWhile you maintain this stance, you gain +2 bonus to strength and dexterity, opponents within 20ft suffer a -2 penalty to strenght and dexterity."
+    "enGB": "Discipline: Shadow Hand\nRequired Initiator Level: Swordsage 5\nRequired Maneuvers: 1 Shadow Hand\nWhile you maintain this stance, you gain +2 bonus to strength and dexterity, opponents within 20ft suffer a -2 penalty to strength and dexterity."
   },
   {
     "Key": "ThickShadows.BuffDesc",
@@ -1819,7 +1819,7 @@
     "Key": "ChronalAgression.Name",
     "ProcessTemplates": false,
     "zhCN": "时光侵袭",
-    "enGB": "Chronal Agression"
+    "enGB": "Chronal Aggression"
   },
   {
     "Key": "ChronalAgression.Desc",

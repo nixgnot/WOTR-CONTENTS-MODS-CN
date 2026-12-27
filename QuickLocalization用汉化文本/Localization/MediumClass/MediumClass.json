@@ -766,5 +766,83 @@
     "Key": "BackgroundMedium.Description",
     "enGB": "You've been plagued by spirits for as long as you can remember. Because of this, you have a deeper connection with the Medium spirits that can be channeled. Increase the medium's spirit bonus by 1/6 for every level you take in the medium class.",
     "zhCN": "你从小就饱受灵体的困扰。正因如此，你与能够引导的英灵们有着更深层次的联系。每提升一级通灵者等级，你的英灵同调加值就增加1/6。"
+  },
+  {
+    "Key": "Feint.Name",
+    "ProcessTemplates": false,
+    "enGB": "Feint",
+    "zhCN": "佯攻"
+  },
+  {
+    "Key": "Feint.Description",
+    "ProcessTemplates": false,
+    "enGB": "Feinting is a standard action. To feint, make a Bluff skill check. The DC of this check is equal to 10 + your opponent's base attack bonus + your opponent's Wisdom modifier. If your opponent is trained in Sense Motive, the DC is instead equal to 10 + your opponent's Sense Motive bonus, if higher. If successful, the next melee attack you make against the target does not allow him to use his Dexterity bonus to AC (if any). This attack must be made on or before your next turn.\nWhen feintin against a nonhumanoid you take a -4 penalty. Against a creature of animal Intelligence (1 or 2), you take a –8 penalty. Against a creature lacking an Intelligence score, it's impossible. Feinting in combat does not provoke attacks of opportunity.",
+    "zhCN": "佯攻是一个标准动作。进行佯攻时，你需要进行一次唬骗检定，DC为10＋对手的基础攻击加值＋对手的感知调整值。如果对手受过察言观色训练，且10＋对手的察言观色加值高于上述DC，则改用后者。检定成功后，你对目标发动的下一次近战攻击将使其失去AC上的敏捷加值（如有）。你必须在本轮或自己的下一回合内发动这次攻击。对非类人生物佯攻时，检定承受-4减值。对智力为1或2的生物佯攻时，检定承受-8减值。你无法对没有智力属性的生物佯攻。战斗中佯攻不会引发借机攻击。"
+  },
+  {
+    "Key": "DesnaDivineFightingTechnique.Name",
+    "ProcessTemplates": false,
+    "enGB": "Way of the Shooting Star",
+    "zhCN": "流星之道"
+  },
+  {
+    "Key": "DesnaDivineFightingTechnique.Description",
+    "ProcessTemplates": false,
+    "enGB": "You can add your Charisma bonus to attack rolls and damage rolls when wielding a starknife. If you do so, you don't modify attack rolls and damage rolls with your starknife with your Strength modifier, your Dexterity modifier (if you have Weapon Finesse), or any other ability score (if you have an ability that allows you to modify attack rolls and damage rolls with that ability score).",
+    "zhCN": "挥舞星刃时，你可以将魅力加值加到攻击检定和伤害掷骰上。若如此做，便不能再将力量调整值、敏捷调整值（如拥有武器娴熟）或其他属性调整值（如拥有相应能力）用于星刃的攻击检定和伤害掷骰。"
+  },
+  {
+    "Key": "Settings.Title",
+    "ProcessTemplates": false,
+    "enGB": "Occultist Classes",
+    "zhCN": "秘学职业"
+  },
+  {
+    "Key": "Settings.Homebrew.Title",
+    "ProcessTemplates": false,
+    "enGB": "Optional Rules",
+    "zhCN": "可选规则"
+  },
+  {
+    "Key": "Settings.Classes.Title",
+    "ProcessTemplates": false,
+    "enGB": "Classes",
+    "zhCN": "职业"
+  },
+  {
+    "Key": "Settings.Archetypes.Title",
+    "ProcessTemplates": false,
+    "enGB": "Archetypes",
+    "zhCN": "变体"
+  },
+  {
+    "Key": "Settings.Feats.Title",
+    "ProcessTemplates": false,
+    "enGB": "Feats",
+    "zhCN": "专长"
+  },
+  {
+    "Key": "Settings.Fixes.Title",
+    "ProcessTemplates": false,
+    "enGB": "Bug Fixes",
+    "zhCN": "错误修复"
+  },
+  {
+    "Key": "Settings.Spells.Title",
+    "ProcessTemplates": false,
+    "enGB": "Spells",
+    "zhCN": "法术"
+  },
+  {
+    "Key": "Settings.Spirits.Title",
+    "ProcessTemplates": false,
+    "enGB": "Spirits",
+    "zhCN": "英灵"
+  },
+  {
+    "Key": "Settings.EnableFeature",
+    "ProcessTemplates": false,
+    "enGB": "REQUIRES RESTART\n\nTurning this off prevents the feature from working: characters cannot select this feature and characters with it cannot use it. You can still load save games that reference it.",
+    "zhCN": "【需重启】关闭后，角色将无法选择或使用此项能力。你仍然可以载入包含此项能力的存档。"
   }
 ]

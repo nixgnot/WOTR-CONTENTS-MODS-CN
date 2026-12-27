@@ -18,8 +18,8 @@
   },
   {
     "Key": "MesmeristProficiencies.Description",
-    "zhCN": "催眠师擅长所有简易武器，他擅长轻甲（light armor），但是不擅长盾牌。",
-    "enGB": "A Mesmerist is proficient with all simple weapons and light armor, but not shields."
+    "zhCN": "催眠师擅长所有简易武器和轻甲，但不擅长盾牌。",
+    "enGB": "A Mesmerist is proficient with all simple weapons. He is proficient with light armor, but not with shields."
   },
   {
     "Key": "ConsummateLiar.Name",
@@ -29,8 +29,8 @@
   },
   {
     "Key": "ConsummateLiar.Description",
-    "zhCN": "催眠师的所有唬骗检定上获得相当于他催眠师等级1/2的加值（最低为1）。此外，催眠师在判定是否满足诸如“寓守于攻”等专长的要求时，可以用自己的魅力值代替智力。",
-    "enGB": "A mesmerist adds 1/2 his mesmerist level (minimum 1) as a bonus on all Bluff checks. In addition, the mesmerist uses his charisma in place of his intelligence to qualify for feats such as Combat Expertise."
+    "zhCN": "催眠师的所有唬骗检定获得等同于其催眠师等级一半的加值（最低1）。此外，在判断是否满足专长的先决条件时，催眠师以魅力代替智力，并视为拥有寓守于攻专长。",
+    "enGB": "A mesmerist adds 1/2 his mesmerist level (minimum 1) as a bonus on all Bluff checks. In addition, the mesmerist uses his charisma in place of his intelligence to qualify for feats. This feat counts as having Combat Expertise for the purposes of feat prerequisites."
   },
   {
     "Key": "HypnoticStare.Name",
@@ -40,8 +40,8 @@
   },
   {
     "Key": "HypnoticStare.Description",
-    "zhCN": "催眠师可以用迅捷动作将自己的目光聚焦在30尺内的一个生物上。使该生物在一轮内意志豁免会受到-2减值。该减值在8级时变为-3点。",
-    "enGB": "A mesmerist can focus his stare on one creature within 30 feet as a swift action. That creature takes a –2 penalty on Will saving throws for 1 round. This penalty changes to –3 at 8th level."
+    "zhCN": "催眠师可以用迅捷动作注视30尺内的一个生物。该生物的意志豁免检定承受−2减值，持续1轮。此减值在8级时变为−3，20级时变为−5。",
+    "enGB": "A mesmerist can focus his stare on one creature within 30 feet as a swift action. That creature takes a –2 penalty on Will saving throws for 1 round. This penalty changes to –3 at 8th level, and -5 at 20th level."
   },
   {
     "Key": "PainfulStare.Name",
@@ -51,8 +51,8 @@
   },
   {
     "Key": "PainfulStare.Description",
-    "zhCN": "若催眠师的催眠注视的目标被一次造成伤害的攻击命中的话，催眠师能够让目标承受额外的伤害，数值相当于催眠师的职业等级的一半（最低为1点）。\n催眠师能够以自由动作使用该能力，而且即便不在自己的回合内也可以使用。若催眠师使用该能力增加自身造成的伤害，那么额外伤害会增加，增加量为催眠师每拥有3个职业等级增加1d6点。该伤害为精准伤害而且不会随着重击而翻倍。催眠师每轮仅能触发一次该能力，不过单个生物可能会在一轮内被多个催眠师的痛苦注视所伤害。",
-    "enGB": "When an attack that deals damage hits the target of a mesmerist’s hypnotic stare, the mesmerist can cause the target to take an amount of additional damage equal to 1/2 the mesmerist’s class level (minimum 1).\n\nThe mesmerist can use this ability as a free action, and can use it even if it isn’t his turn. If the mesmerist uses this ability to increase his own damage, the additional damage increases by 1d6 points for every 3 class levels the mesmerist possesses. This damage is precision damage and is not multiplied on a critical hit. A mesmerist can trigger this ability only once per round, but a single creature can take damage from multiple mesmerists’ painful stares in a round."
+    "zhCN": "当一次造成伤害的攻击命中催眠注视的目标时，催眠师可以让目标额外受到等同于其催眠师等级一半的伤害（最低1点）。催眠师可以用自由动作使用此能力，即使不在自己的回合也可以使用。若用于提高自己的伤害，则每有3个催眠师等级，额外伤害再提高1d6点。这是精准伤害，重击时不会翻倍。",
+    "enGB": "When an attack that deals damage hits the target of a mesmerist’s hypnotic stare, the mesmerist can cause the target to take an amount of additional damage equal to 1/2 the mesmerist’s class level (minimum 1). The mesmerist can use this ability as a free action, and can use it even if it isn’t his turn. If the mesmerist uses this ability to increase his own damage, the additional damage increases by 1d6 points for every 3 class levels the mesmerist possesses. This damage is precision damage and is not multiplied on a critical hit."
   },
   {
     "Key": "MesmeristTrick.Name",
@@ -62,8 +62,8 @@
   },
   {
     "Key": "MesmeristTrick.Description",
-    "zhCN": "催眠师可以与他的盟友之间设立催眠联结，在他们的意识中植入可以在稍后触发的魔法暗示。催眠师每日可以植入的催眠师诡计数量等同于1/2他的催眠师等级（最低为1）外加他的魅力加值（若有的话）。催眠师在同时只能保有一个被植入的催眠师诡计，植入一个新诡计会结束已经植入的诡计（催眠师仍旧会失去植入先前那个诡计时所花费的使用次数）。\n为了植入一个催眠师诡计，催眠师必须用一个标准动作接触自己或一名自愿的生物。同一时间，一个生物仅能成为一个催眠师诡计的受术者。\n被触发的催眠师诡计不再处于植入状态，直至催眠师再次植入诡计为止，它便无法被再次触发。被触发的诡计所带来的效果之持续时间为立即或者标注在诡计的描述中。催眠师诡计或大师诡计的豁免检定DC或技能检定DC为10 + 1/2催眠师等级 + 催眠师的魅力调整值。催眠师可以通过多重诡计能力随时植入其他诡计。",
-    "enGB": "A mesmerist can create hypnotic bonds with his allies, implanting magical suggestions in their minds that he can later activate. Each day, he can implant a number of these tricks equal to 1/2 his mesmerist level (minimum 1) plus his Charisma bonus (if any). He can have only one trick implanted at a given time, and implanting a new trick ends the previous one (the mesmerist still loses the use of this ability he spent on the previous trick).\nTo implant a trick, the mesmerist must take a standard action and either touch a willing creature or implant the trick in himself. A creature can be the subject of only one mesmerist trick at a time.\nOnce triggered, a trick is no longer implanted, and can’t be triggered again until the mesmerist implants the trick again. The duration of the effect caused by triggering a trick is either instantaneous or appears in the trick’s entry. The DC for any mesmerist trick or masterful trick that requires a saving throw or skill check is 10 + 1/2 the mesmerist’s level + the mesmerist’s Charisma modifier. The Mesmerist gains the ability to add additional tricks at any given time through the Manifold Trick feature."
+    "zhCN": "催眠师可以与盟友建立催眠联系，在其心中植入魔法暗示，留待日后触发。每天可植入的诡计数量等于催眠师等级的一半（最低1）加上其魅力加值（若有）。\n催眠师需要用标准动作触碰一个自愿生物来植入诡计，也可以给自己植入诡计。每个生物同时只能被植入一项催眠师诡计。\n诡计触发后便会消失，必须重新植入才能再次触发。诡计触发后产生的效果或为立即生效，或按各自说明持续。催眠师诡计和大师诡计所需的豁免或技能检定DC均为10＋催眠师等级的一半＋催眠师的魅力调整值。",
+    "enGB": "A mesmerist can create hypnotic bonds with his allies, implanting magical suggestions in their minds that he can later activate. Each day, he can implant a number of these tricks equal to 1/2 his mesmerist level (minimum 1) plus his Charisma bonus (if any).\nTo implant a trick, the mesmerist must take a standard action and either touch a willing creature or implant the trick in himself. A creature can be the subject of only one mesmerist trick at a time.\nOnce triggered, a trick is no longer implanted, and can’t be triggered again until the mesmerist implants the trick again. The duration of the effect caused by triggering a trick is either instantaneous or appears in the trick’s entry. The DC for any mesmerist trick or masterful trick that requires a saving throw or skill check is 10 + 1/2 the mesmerist’s level + the mesmerist’s Charisma modifier."
   },
   {
     "Key": "BoldStare.Name",
@@ -106,8 +106,8 @@
   },
   {
     "Key": "FalseFlanker.Description",
-    "zhCN": "催眠师的虚影突然出现，就好像他在和受术者共同战斗一般。在计算夹击时，这个幻象被视为威胁敌人，但它其实并不能真正做出攻击。",
-    "enGB": "A duplicate of the mesmerist appears momentarily, as though he were fighting in tandem with the subject. This duplicate counts as threatening the enemy for the purposes of determining flanking, but can’t actually make attacks."
+    "zhCN": "此诡计使受术者对被夹击目标的攻击检定获得+2加值。此效果可与包抄等专长叠加，对远程攻击同样有效，持续每催眠师等级1分钟。",
+    "enGB": "This mesmerist trick grants a +2 attack bonus to flanked targets. This effect stacks with feats such as Outflank, works with ranged attacks, and lasts 1 minute/mesmerist level."
   },
   {
     "Key": "FearsomeGuise.Name",
@@ -117,8 +117,8 @@
   },
   {
     "Key": "FearsomeGuise.Description",
-    "zhCN": "受术者被罩上了一层幻影，使其呈现出他人的样貌，之后还可以在合适的时候呈现出可怖怪物的形态。当受术者攻击一个生物时，催眠师能够触发该项诡计。幻象会让受术者短暂呈现出怪物的容貌。催眠师能够尝试一次威吓检定以挫败被攻击的目标士气。",
-    "enGB": "A veil of illusion makes the subject appear to be someone else and then transform into a hideous monster at an opportune time. The mesmerist can trigger this trick when the subject attacks a creature. The illusory appearance briefly makes the subject appear monstrous. The mesmerist attempts an Intimidate check to demoralize the target of the triggering attack."
+    "zhCN": "催眠师向受术者植入诡计。每当受术者的攻击命中时，催眠师便会用自由动作尝试打击其目标的士气。效果持续每催眠师等级1分钟。",
+    "enGB": "The mesmerist implants a trick in the subject such that whenever the subject hits with an attack, the mesmerist attempts to demoralize their target as a free action. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "FleetInShadows.Name",
@@ -150,8 +150,8 @@
   },
   {
     "Key": "LinkedReaction.Description",
-    "zhCN": "蜂群思维允许催眠师和一名盟友共享彼此的反应时间（先攻值）。催眠师无法将此诡计植入自身。",
-    "enGB": "A hive mind allows the mesmerist and an ally to share one another’s reaction times (initiative). The mesmerist cannot implant this trick in themselves."
+    "zhCN": "受术者的先攻检定获得等于你魅力调整值的士气加值。",
+    "enGB": "The subject gains a morale bonus to initiative rolls equal to your charisma modifier."
   },
   {
     "Key": "MeekFacade.Name",
@@ -161,8 +161,8 @@
   },
   {
     "Key": "MeekFacade.Description",
-    "zhCN": "受术者看起来魔法般地异常弱小，受术者在对抗触发此诡计的敌人攻击时AC获得+2闪避加值。催眠师每拥有5个等级，AC加值便会额外+1。这是一个影响心灵的胁迫效果，此效果持续到受术者被击中为止。。",
-    "enGB": "The subject magically seems like a weak target. The mesmerist's 'subject gains a +2 dodge bonus to AC against triggering enemy’s attacks. The bonus to AC increases by 1 for every 5 levels the mesmerist possesses. This buff lasts until the the subject is hit. This is a mind-affecting compulsion effect."
+    "zhCN": "此诡计使受术者的AC获得+2闪避加值。催眠师每有5个等级，加值再提高1点。效果持续每催眠师等级1分钟。",
+    "enGB": "This mesmerist trick grants a +2 dodge bonus to AC. This bonus increases by +1 for ever 5 levels the mesmerist possess. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "Misdirection.Name",
@@ -183,8 +183,8 @@
   },
   {
     "Key": "MesmericMirror.Description",
-    "zhCN": "一个虚幻的影像出现在受术者附近，用以迷惑攻击者。这个能力的效果类似于“镜影术”。每个影像持续1分钟/催眠师等级，或直到被摧毁为止。这是一个幻术（虚假幻觉）效果。",
-    "enGB": "An illusory image appears near the subject to throw off attackers. This ability functions like Mirror Image. Each image lasts for 1 minute per mesmerist level or until destroyed. This is an illusion (figment) effect."
+    "zhCN": "受术者身旁出现虚幻的影像，迷惑攻击者。受术者遭到攻击，或成为需要攻击检定的法术的目标时，催眠师可以触发此诡计。\n此诡计创造1d4个镜像，每3个施法者等级额外创造1个，合计最多8个。镜像与你占据同一空间，与你一同移动，分毫不差地模仿你的举止、声音和动作。\n每当你受到攻击，或成为需要攻击检定的法术的目标时，镜像都有可能替你受击。攻击命中时，随机决定命中的是真身还是镜像。若命中镜像，该镜像就会消失。若攻击失手但与命中所需结果相差不超过5点，也会摧毁一个镜像。效果持续每催眠师等级1分钟。",
+    "enGB": "An illusory image appears near the subject to throw off attackers. The mesmerist can trigger this trick when the subject is attacked or becomes the target of a spell that requires an attack roll. When this trick is used, 1d4 images plus one image per three caster levels (maximum eight images total) are created. These images remain in your space and move with you, mimicking your movements, sounds, and actions exactly. Whenever you are attacked or are the target of a spell that requires an attack roll, there is a possibility that the attack targets one of your images instead. If the attack is a hit, roll randomly to see whether the selected target is real or a figment. If it is a figment, the figment is destroyed. If the attack misses by 5 or less, one of your figments is destroyed by the near miss. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "MesmericPantomime.Name",
@@ -194,8 +194,8 @@
   },
   {
     "Key": "MesmericPantomime.Description",
-    "zhCN": "通过精心编排盟友的身体运作，催眠师能够将自己的身体技巧赋予盟友。当受术者尝试一次基于力量或基于敏捷的技能检定时，催眠师能够触发该项诡计。受术者将在检定中获得相当于催眠师魅力调整值的士气加值。",
-    "enGB": "By orchestrating the movement of his ally’s body, the mesmerist imparts to that ally his own skill at a physical task. The mesmerist can trigger this trick when the subject attempts a Strength– or Dexterity-based skill check. The subject gains a morale bonus on the check equal to the mesmerist’s Charisma bonus."
+    "zhCN": "此诡计使受术者基于力量或敏捷的技能检定获得等于催眠师魅力调整值的士气加值。效果持续每催眠师等级1分钟。",
+    "enGB": "This mesmerist trick grants a morale bonus on Strength or Dexterity skill checks equal to the mesmerist's charisma modifier. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "PsychosomaticSurge.Name",
@@ -205,8 +205,8 @@
   },
   {
     "Key": "PsychosomaticSurge.Description",
-    "zhCN": "精神魔法抚慰着受术者，暂时性地缓解了她所受到的创伤。当受术者受到伤害时，催眠师能够触发该项诡计。受术者会获得临时生命值，数值相当于1d8 + 1/2催眠师的等级。若触发诡计的攻击所造成的伤害让受术者的生命值降至0点或更低的话，该项诡计能额外赋予1d8点临时生命值。这些临时生命值持续1小时或者直至耗尽为止。",
-    "enGB": "Psychic magic soothes the subject, alleviating her wounds temporarily. The mesmerist can trigger this trick when the subject takes damage. The subject gains a number of temporary hit points equal to 1d8 + 1/2 the mesmerist’s level. If the damage from the triggering attack would have reduced the subject to 0 hit points or fewer, this trick grants an additional 1d8 temporary hit points. These temporary hit points last for 1 hour or until discharged."
+    "zhCN": "受术者获得1d10＋每催眠师等级1点的临时生命值。效果持续每催眠师等级1分钟。",
+    "enGB": "The subject gains a number of temporary hit points equal to 1d10 + 1 per mesmerist’s level. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "ReflectFear.Name",
@@ -260,8 +260,8 @@
   },
   {
     "Key": "VanishArrow.Description",
-    "zhCN": "催眠师以一个华丽的动作，在敌人射击前便夺走了一枚投射物。当受术者成为远程武器攻击的目标时，催眠师可以在攻击检定前触发这个诡计。如果攻击者正在进行整轮攻击，那这只会影响其中的一次攻击。这个诡计持续到战斗结束。",
-    "enGB": "With a flourish, the mesmerist snatches a projectile from an enemy before it can be shot. The mesmerist can trigger this trick when the subject is targeted by a ranged weapon attack, before the attack roll is made. If the attacker is making a full attack, this affects only one of the attacks. This trick lasts until the end of combat."
+    "zhCN": "受术者获得拨挡飞箭的能力，使用时无需空出一只手。效果持续每催眠师等级1分钟。",
+    "enGB": "The subject gains the ability to deflect arrows. The subject does not need a free hand to use this ability. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "VoiceOfReason.Name",
@@ -271,8 +271,8 @@
   },
   {
     "Key": "VoiceOfReason.Description",
-    "zhCN": "在催眠师的协助下，受术者能更轻松地识破影响心智、魅惑或强制类法术。受术者在对抗幻术或魅惑效果的豁免检定中获得等同于催眠师的魅力调整值的洞察加值。这个诡计不适用于不允许豁免检定的幻像。这个诡计持续到受术者意志豁免检定失败为止。",
-    "enGB": "The subject can more easily pierce mind-affecting, charm, or compulsion based spells with the mesmerist’s aid. The subject receives an insight bonus on her saving throw to disbelieve the illusion or charm equal to the mesmerist’s Charisma modifier. This trick lasts until the subject fails a will saving throw."
+    "zhCN": "受术者的意志豁免检定获得等于催眠师魅力调整值的洞察加值。效果持续每催眠师等级1分钟。",
+    "enGB": "The subject gains an insight bonus to their will saves equal to the mesmerist's charisma modifier. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "Disorientation.Name",
@@ -293,8 +293,8 @@
   },
   {
     "Key": "Disquiet.Description",
-    "zhCN": "催眠注视的目标将会陷入战栗状态。",
-    "enGB": "The target of the hypnotic stare is shaken."
+    "zhCN": "催眠注视的目标陷入战栗。战栗的角色在攻击检定、豁免检定、技能检定和属性检定上承受−2减值。战栗是比惊恐程度更轻的恐惧状态。",
+    "enGB": "The target of the hypnotic stare is shaken. A shaken character takes a –2 penalty on attack rolls, saving throws, skill checks, and ability checks. Shaken is a less severe state of fear than frightened."
   },
   {
     "Key": "Distracted.Name",
@@ -348,8 +348,8 @@
   },
   {
     "Key": "PsychicInception.Description",
-    "zhCN": "催眠注视以及它所带来的惩罚还能影响无心智或者免疫影响心灵效果的生物（比如不死生物或虫类）。它还会抑制目标对心智效果的免疫。",
-    "enGB": "The hypnotic stare and its penalty can affect creatures that are mindless or immune to mind-affecting effects (such as an undead or vermin). It also suppresses the immunities to mind-affecting abilities of the target."
+    "zhCN": "催眠师能够影响通常免疫影响心灵法术和能力的生物。",
+    "enGB": "The mesmerist gains the ability to affect creatures that would normally be immune to mind-affecting spells and abilities."
   },
   {
     "Key": "SappedMagic.Name",
@@ -469,8 +469,8 @@
   },
   {
     "Key": "FreeInBody.Description",
-    "zhCN": "当受到束缚时，受术者可以轻易挣脱。受术者获得行动自如的好处。",
-    "enGB": "When constrained, the subject can easily slip loose. The subject gains the benefits of Freedom of Movement."
+    "zhCN": "此诡计使你或你触碰的一个生物在持续期间能正常移动和攻击，即使受到麻痹、重雾术、缓慢术、蛛网术等通常会妨碍移动的魔法影响也不例外。所有尝试擒抱目标的战技检定自动失败。效果持续每催眠师等级1分钟。",
+    "enGB": "This trick enables you or a creature you touch to move and attack normally for the duration of the spell, even under the influence of magic that usually impedes movement, such as paralysis, solid fog, slow, and web. All combat maneuver checks made to grapple the target automatically fail. This effect lasts 1 minute/mesmerist level."
   },
   {
     "Key": "CursedSanction.Name",
@@ -501,8 +501,8 @@
   },
   {
     "Key": "MasterfulTricks.Description",
-    "zhCN": "12级起，催眠师可以选择更加强大的诡计。",
-    "enGB": "At 12th level, the mesmerist gains access to more powerful tricks."
+    "zhCN": "12级起，催眠师可以选择大师诡计来代替催眠师诡计，此后每2级额外获得一项大师诡计。使用大师诡计会消耗2次催眠师诡计的使用次数，而非1次。",
+    "enGB": "At 12th level, a mesmerist can choose masterful tricks in place of a mesmerist trick. He gains an additional masterful trick every 2 levels thereafter. Using a masterful trick consumes two uses of the mesmerist trick class feature instead of one."
   },
   {
     "Key": "GoodHopeTrick.Name",
@@ -523,7 +523,67 @@
   },
   {
     "Key": "ShadowBlend.Description",
-    "zhCN": "目标可以在失败的潜行检定中可以重掷一次D20。",
-    "enGB": "The subject can reroll a failed D20 on a stealth check."
+    "zhCN": "接触的生物或物体变得隐形。若受术者是携带装备的生物，其装备也一同消失。若对他人施放，除非你或盟友本就能看见隐形事物，或借助魔法看破隐形，否则同样看不见受术者。此效果不会消除声音，游泳或踩入水洼等情况仍可能暴露受术者的位置。\n受术者的隐匿检定获得+5加值。此效果不会因攻击而结束，持续每催眠师等级1分钟。",
+    "enGB": "The creature or object touched becomes invisible. If the recipient is a creature carrying gear, that vanishes, too. If you cast the spell on someone else, neither you nor your allies can see the subject, unless you can normally see invisible things or you employ magic to do so. Of course, the subject is not magically silenced, and certain other conditions can render the recipient detectable (such as swimming in water or stepping in a puddle). The subject gains a +5 bonus to stealth checks. This effect does not end when attacking and lasts 1 minute/mesmerist level."
+  },
+  {
+    "Key": "UnwittingMessanger.Name",
+    "ProcessTemplates": false,
+    "enGB": "Unwitting Messanger",
+    "zhCN": "无心信使"
+  },
+  {
+    "Key": "UnwittingMessanger.Description",
+    "ProcessTemplates": false,
+    "enGB": "The subject gains a morale bonus to Persuasion and Use Magic Device equal to the mesmerist's charisma modifier. This effect lasts 1 minute/mesmerist level.",
+    "zhCN": "受术者的沟通和使用魔法装置检定获得等同于催眠师魅力调整值的士气加值。效果持续每催眠师等级1分钟。"
+  },
+  {
+    "Key": "SeeInDarkness.Name",
+    "ProcessTemplates": false,
+    "enGB": "See In Darkness",
+    "zhCN": "洞穿黑暗"
+  },
+  {
+    "Key": "SeeInDarkness.Description",
+    "ProcessTemplates": false,
+    "enGB": "The subject gains blindsense and blindsight up to 30 feet. This effect lasts 1 minute/mesmerist level.",
+    "zhCN": "受术者获得30尺盲感和盲视。效果持续每催眠师等级1分钟。"
+  },
+  {
+    "Key": "SlipBonds.Name",
+    "ProcessTemplates": false,
+    "enGB": "Slip Bonds",
+    "zhCN": "挣脱束缚"
+  },
+  {
+    "Key": "SlipBonds.Description",
+    "ProcessTemplates": false,
+    "enGB": "The subject gains a +2 circumstance bonus to CMB and CMD. This bonus increases to +6 at 12th level. This effect lasts 1 minute/mesmerist level.",
+    "zhCN": "受术者的战技攻击和战技防御获得+2环境加值。12级起，此加值提高至+6。效果持续每催眠师等级1分钟。"
+  },
+  {
+    "Key": "ConcealingVeil.Name",
+    "ProcessTemplates": false,
+    "enGB": "Concealing Veil",
+    "zhCN": "遮蔽面纱"
+  },
+  {
+    "Key": "ConcealingVeil.Description",
+    "ProcessTemplates": false,
+    "enGB": "The subject gains Greater Invisibility with a stealth bonus of +5.",
+    "zhCN": "受术者获得高等隐形术的效果，隐匿检定获得+5加值。"
+  },
+  {
+    "Key": "ForcedHope.Name",
+    "ProcessTemplates": false,
+    "enGB": "Forced Hope",
+    "zhCN": "强加希望"
+  },
+  {
+    "Key": "ForcedHope.Description",
+    "ProcessTemplates": false,
+    "enGB": "The subject gains a +4 morale bonus to attack and damage rolls.",
+    "zhCN": "受术者的攻击检定和伤害掷骰获得+4士气加值。"
   }
 ]

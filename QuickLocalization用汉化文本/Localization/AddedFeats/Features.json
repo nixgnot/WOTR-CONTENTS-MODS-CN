@@ -218,7 +218,7 @@
   {
     "Key": "PlanarFocusChaos.Name",
     "ProcessTemplates": false,
-    "enGB": "Planar Focus - Chaotic",
+    "enGB": "Planar Focus - Chaos",
     "zhCN": "位面之力（混乱）"
   },
   {
@@ -446,8 +446,8 @@
   },
   {
     "Key": "SpiritFocusMammoth.Description",
-    "enGB": "The shamans spirit animal appears more primal and prehistoric than an ordinary animal of its kind. It gains a +2 inherent bonus to its Strength score.",
-    "zhCN": "该萨满的魂兽看起来比同类的普通动物更原始和古老。它的力量获得+2天赋加值。"
+    "enGB": "The shamans spirit animal appears more primal and prehistoric than an ordinary animal of its kind. It gains a +2 untyped bonus to its Strength score.",
+    "zhCN": "该萨满的魂兽看起来比同类的普通动物更原始和古老。它的力量获得+2无类型加值。"
   },
   {
     "Key": "SpiritFocusNature.Name",
@@ -535,7 +535,7 @@
   },
   {
     "Key": "EvolvedCompanion.Description",
-    "enGB": "Select a 1-point evolution other than pounce or reach from those available to a summoners eidolon. Your animal companion gains this evolution. The animal companion must conform to any limitations of the evolution. You may take this feat multiple times for a unique evolution.",
+    "enGB": "You may select from the list of 1-point evolutions.",
     "zhCN": "你可以选择一项1进化点的进化。"
   },
   {
@@ -667,7 +667,7 @@
   },
   {
     "Key": "TotemBeastSelection.Description",
-    "enGB": "Select one animal aspect from the list presented in the hunter classs animal focus class feature. Your animal companion gains the benefits of the selected animal aspect, treating its Hit Dice as its effective hunter level for this ability.",
+    "enGB": "Select one animal aspect from the list presented in the hunter animal focus class feature. Your animal companion gains the benefits of the selected animal aspect, treating its Hit Dice as its effective hunter level for this ability.",
     "zhCN": "从猎人的动物之力中选择一个动物属性。你的动物伙伴将获得所选动物之力的增益，以动物伙伴等级作为猎人等级计算增益。"
   },
   {
@@ -1032,5 +1032,17 @@
     "ProcessTemplates": false,
     "enGB": "Evolution: Skilled (UMD)",
     "zhCN": "进化：技能精通（使用魔法装置）"
-  }
+  },
+    {
+        "Key": "PlanarFocusFeature.Name",
+        "ProcessTemplates": false,
+        "enGB": "Planar Focus",
+        "zhCN": "位面之力"
+    },
+    {
+        "Key": "PlanarFocusFeature.Description",
+        "ProcessTemplates": false,
+        "enGB": "When you use your animal focus class feature, you can choose any of the following new aspects: Air, Chaotic, Cold, Earth, Evil, Fire, Good, Lawful, Shadow, Water.",
+        "zhCN": "当你具有动物之力职业能力时，你可以选择以下任意一个位面：空气，混乱，寒冷，大地，邪恶，火焰，善良，守序，阴影，流水，动物伙伴获得该位面的增益。"
+    }
 ]
