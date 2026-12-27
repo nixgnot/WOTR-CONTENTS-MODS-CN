@@ -376,7 +376,7 @@
       <tr><td>StaggeredDescriptors
         </td><td>:heavy_check_mark:
         </td><td>:x:
-        </td><td>移除恍惚的移动受限描述</td></tr>
+        </td><td>恍惚不再让移动速度减半，每轮只能在标准动作和移动动作里选一个（2.6.16）</td></tr>
       <tr><td>SuppressedBuffUI
         </td><td>:heavy_check_mark:
         </td><td>:x:
@@ -1672,6 +1672,7 @@
 > *新增内容：* 神话道途能力<br>
 + **TTT**的扩展附件，主要集中在**神话道途**的修改
 + 对神话能力、神话专长、道途均有修改，也导致很多人不习惯
++ 玩灵使的注意，1.4.6起爱乌长到超大型或更大也能骑了
 <table>
 <tr><th colspan="5">修改列表</th></tr> 
 <tr><td>分类</td><td>Config中选项</td><td>默认</td><td>房规</td><td>效果</td></tr>  
@@ -1913,6 +1914,7 @@
 > *安装方式：* UMM<br>
 > *新增内容：* 多重变体<br>
 + 小型MOD，允许兼选同一职业的多个变体形成新的混合职业，前提是这些变体能力之间不会冲突（不会替换同一基础职业能力）
++ 1.0.2修了有阵营限制的变体选不了的问题，比如醉拳大师
 
 -------------------------------------------
 ### [MicroscopicContentExpansion](https://github.com/alterasc/MicroscopicContentExpansion)
@@ -2335,12 +2337,12 @@
 + 非常杂，基本上什么都往里塞了一点，倒是很符合这个MOD的名字
 + 召唤师和解放召唤师都做了，有专门的幻灵进化界面，可以自己给幻灵捏各种能力
 + 此外还做了一套死灵法术相关的机制，可以把敌人的尸体拉起来当宝宝用，也可以用魔魂壶直接夺舍
-+ 目前仍在频繁更新中，以下内容以[0.9.0](https://github.com/halgari/kitchen-sink/releases/tag/v0.9.0)为准。QL汉化按0.8.0制作，新增的石像鬼可能还有英文
++ 目前仍在频繁更新中，以下内容以[0.9.0](https://github.com/halgari/kitchen-sink/releases/tag/v0.9.0)为准。QL汉化已补上石像鬼的种族和能力说明
 
 <table>
  <tr><th colspan="2">新增内容列表</th></tr>
  <tr><td rowspan="5">种族<br>Races</td><td>食人魔 Ogre，天生大型，吃个变巨术就超大型了。0.9.0给男性食人魔换了新模型</td></tr>
- <tr><td>石像鬼 Gargoyle，能飞，天生防御+4、伤害减免10/魔法，自带两爪、一咬和一次抵撞。选的是种族，照样可以变形</td></tr>
+ <tr><td>石像鬼 Gargoyle，能飞，天生防御+4、伤害减免10/魔法，自带两爪、一咬和一次顶撞。选的是种族，照样可以变形</td></tr>
  <tr><td>魔偶木灵 Wyrwood，构装体，正能量不能回血，得用完全修复之类的法术修</td></tr>
  <tr><td>地底侏儒 Svirfneblin</td></tr>
  <tr><td>穆纳夫里 Munavri</td></tr>
@@ -3456,7 +3458,8 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *安装方式：* **UMM**<br>
 > *修改内容：* <br>
 > *新增内容：* 操念使元素<br>
- 为操念使加入Aether 以太、Void 虚空、Wood 木三种元素
++ 为操念使加入Aether 以太、Void 虚空、Wood 木三种元素
++ **注意**，作者在[3.3.2的说明](https://github.com/SpencerMycek/KineticistExpandedElements/releases/tag/v3.3.2)里提到Kinetic Sharpshooter变体不能正常使用
   <table>  
   <tr><th colspan="4">新增内容列表<br></th></tr> 
   <tr><th colspan="22">以太 Aether<br></th></tr>
@@ -3592,7 +3595,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 ### [WOTR_PATH_OF_BLING](https://github.com/Balkoth-dev/WOTR_PATH_OF_BLING)
 ### [WOTR_PATH_OF_HELL](https://github.com/Balkoth-dev/WOTR_PATH_OF_HELL)
 ### [WOTR_PATH_OF_RAGE](https://github.com/Balkoth-dev/WOTR_PATH_OF_RAGE)
-> *前置：* [魔鬼道途重做需要ModMenu](https://github.com/Balkoth-dev/WOTR_PATH_OF_HELL/releases/tag/1.1.3)<br>
+> *前置：* 其中[魔鬼道途重做](https://github.com/Balkoth-dev/WOTR_PATH_OF_HELL/releases/tag/1.1.3)需要ModMenu<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/WOTR_PATH_OF_XXX)**<br>
 > *安装方式：* **UMM**<br>
 > *修改内容：* <br>
@@ -3663,12 +3666,12 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
   -------------------------------------------   
 ### [Way-of-the-shield](https://github.com/ScaredKurufinve/Way-of-the-shield)
-> *前置：* ModMenu<br>
+> *前置：* 无，ModMenu可选<br>
 > *中文：* **自带中文（本人维护）**<br>
-> *安装方式：* **UMM**<br>
+> *安装方式：* **UMM或非UMM**<br>
 > *修改内容：* 夹击规则<br>
 > *新增内容：* 变体、专长<br>
-+ **注意！本MOD原更新网址不适用于新版，请在本页面右侧下载重编译版**
++ 本仓库[MOD收集](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases/tag/Mod收集)里另有重编译版Way.Of.the.Shield.zip
 + 提供了还原桌面规则的夹击功能
 + 提供了盾牌的原创规则
 + 提供了新变体和专长
@@ -3821,7 +3824,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------   
 ### [SwashbucklerWOTR](https://github.com/novumvita/SwashbucklerWOTR)
-> *前置：* 无<br>
+> *前置：* TabletopTweaks-Core，作者建议同时装TabletopTweaks-Base<br>
 > *中文：* **汉化已提交（建议使用[QL汉化](QuickLocalization用汉化文本/Localization/Swashbuckler)，有修正）**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 游荡剑客<br>
@@ -3914,9 +3917,8 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/Psionics)**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 灵能<br>
-+ 增加了灵能内容的MOD，目前仍在开发阶段
-+ 目前增加了魂刃基础职业，和少量灵能专长
-+ 未来可期
++ 主要玩魂刃，想找心灵术士的看下面的[3R扩展](#qqyx的3r扩展)
++ 魂之剑技有30多种，除了给刀附火、冰、电，还能走心灵盾、投掷或远程灵能射击的路子
 <table>
  <tr><th colspan="3">新增内容列表<br></th></tr> 
   <tr><td rowspan="1">职业</i></td>
@@ -3941,7 +3943,8 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *中文：* **自带中文**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 操念相关<br>
-+ 国产MOD，增加了操念类变体并修正了一些BUG，还在进一步开发
++ 国产MOD，增加了操念类变体并修正了一些BUG
++ 念枪可以边跳边聚能，落地用念刃打人。1.1.10起可以在向前跳和原地纵跳之间切换
 + [贴吧发布页](https://tieba.baidu.com/p/8467346017)
 + 详细内容和反馈问题请去贴吧发布页，也提供了网盘下载
 变体非常有（强）趣（力），推荐尝试！
@@ -3983,7 +3986,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------   
 ### [PrestigePlus](https://github.com/YLMstring/Prestige-Plus)
-> *前置：* 影舞者专长需要MicroscopicContentExpansion和TabletopTweaks-Core，戍乡人专长需要TabletopTweaks-Base和ExpandedContent,德丝娜的流星飞刃需要CharacterOptionsPlus<br>
+> *前置：* ModMenu、TabletopTweaks-Core。影舞者专长另需MicroscopicContentExpansion，戍乡人专长另需TabletopTweaks-Base和ExpandedContent，德丝娜的流星飞刃另需CharacterOptionsPlus<br>
 > *中文：* **自带中文**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 进阶职业<br>
@@ -4547,7 +4550,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------   
 ### [HomebrewWarlock](https://github.com/microsoftenator2022/HomebrewWarlock)
-> *前置：* 无<br>
+> *前置：* ModMenu<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/HomebrewWarlock)**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 职业<br>
@@ -4567,7 +4570,8 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/AutomaticBonusProgression)**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 可选规则：自动增长加值<br>
-+ 引入变体规则，角色无需给予加值和属性的物品，他们将在等级成长的过程中自动获得这些加值，至此他们可以空下那些装备栏位给各种有特效的物品
++ 角色升级时自动获得原本要靠装备堆的加值，可以空出位置穿有特殊效果的装备
++ 1.0.9起，带增强加值的装备即使加值不生效也能穿了，方便搭配TTT的黑刃
 <table>
  <tr><th>新增内容列表<br></th></tr> 
   <tr><td>参阅http://li1186-129.members.linode.com/bbs/index.php?topic=76351.0</td></tr>
@@ -4681,7 +4685,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------  
 ### [RandomEquipment](https://github.com/thehambeard/RandomEquipment)
-> *前置：* ModMenu<br>
+> *前置：* ModMenu 1.3.2及以上<br>
 > *中文：* **暂无**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 随机装备<br>
@@ -4692,13 +4696,12 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *前置：* 无<br>
 > *中文：* **无文本**<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：* 独特的神话法术会添加到角色所有的普通法术书中。<br>
+> *新增内容：* 将神话道途的独有法术加入普通法术书<br>
 + 法术环数不变
 + 普通法术书中的神话法术会像该法术书中的普通法术一样计算施法者等级和DC。
 + 如果你在学习神话法术时还不能施展对应环数的普通法术，并且后来才达到能释放的施法等级，那么此时就会添加神话法术到法术书中。
 + 法术是临时添加的 - 如果你切换到没有神话法术的道途，它们将从普通法术书中删除。
-+ 如果你有不止一本普通法术书，神话法术就会被放入所有这些书里。
-+ 支持职业与神话道途的任意组合。
++ 有多本普通法术书的，每本都会加。[1.0.1](https://github.com/alterasc/MythicSpellFlexibility/releases/tag/1.0.1)起魔法诈欺师的法术书除外。
 + 所有恢复法术位的神话法术都不会被复制到普通法术书里。不会有无限的法术位。
 + 天使和巫妖拥有的 10 级法术不会被复制，因为通常没有法术书达到 10 级。
   
@@ -4736,7 +4739,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------
 ### [Mythic-Magic-Mayhem](https://github.com/YLMstring/Mythic-Magic-Mayhem) 
-> *前置：* [SpellbookMerge](https://github.com/vikigenius/SpellbookMerge/tree/master)<br>
+> *前置：* ModMenu、[SpellbookMerge](https://github.com/vikigenius/SpellbookMerge/tree/master)<br>
 > *中文：* **自带**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 神话法术系统重制<br>
@@ -4784,11 +4787,12 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 -------------------------------------------
 ### [OnePearl](https://github.com/alterasc/OnePearl)
-> *前置：* 无<br>
+> *前置：* ModMenu<br>
 > *中文：* **无**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 增加合一珍珠，可以将物品栏中的法力珍珠功能合并，便于回复法术位<br>
-注：合一珍珠没有直接获得途径，只能在选项 - mod选项菜单中手动获得
++ 在选项 → Mod Menu → The One Pearl里点Receive领取。先把队友身上的普通珍珠全摘下来，放进物品栏里才能算进去，再装备合一珍珠
++ 1.0.2起自发施法者也能用，顺便修了奥能师恢复法术位的问题。**领了合一珍珠的存档别中途卸载**
 
 ------------------------------------------- 
 ### [deceiverbuff](https://github.com/CasDragon/deceiverbuff)
@@ -4840,7 +4844,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 ------------------------------------------- 
 ### [HombrewFighterMagus](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/648)
 > *前置：* TabletopTweaks-Core<br>
-> *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/Trained Magus&Scion)**<br>
+> *中文：* **[QL汉化](<QuickLocalization用汉化文本/Localization/Trained Magus&Scion>)**<br>
 > *安装方式：* **非UMM**<br>
 > *新增内容：* 原创魔战士，用部分职业能力换取武器训练护甲训练能力
 **注意，本MOD会使得【重装魔战】失效，只能选择其一使用**
@@ -4876,7 +4880,8 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *前置：* ModMenu<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/Mesmerist)**<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：* 
+> *新增内容：* 催眠师、两个变体及注视相关专长<br>
++ 想围绕痛苦注视做文章的可以看下面的专长，除了直接加伤害，还能让目标疲劳、战栗等
 <table>
 <tr><th colspan="5">新增内容列表<br></th></tr> 
    <tr><td rowspan="3">催眠师 Mesmerist<br></th></tr> 
@@ -5235,9 +5240,9 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 ### [RelationsAndRomances](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/776)
 > *前置：* 无<br>
-> *中文：**[N网汉化](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/819) by Lyanman**<br>
+> *中文：* **[N网汉化](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/819) by Lyanman**<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：增加6个女性角色的恋爱ppt
+> *新增内容：* 5条关系或恋爱事件链和1条短篇恋爱事件，另给塔尔贡娜、特伦笛利弗和阿兰卡加了头像<br>
 <table>
 <tr><th colspan="3">新增内容</th></tr>
     <tr><td rowspan="12" style="text-align:center; vertical-align:middle;">新增关系/恋爱</td>
@@ -5267,14 +5272,12 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 ### [RandomReinforcementsperEncounter](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/839)
 > *前置：* 无<br>
-> *中文：*umm菜单选项无法汉化<br>
+> *中文：* UMM菜单选项无法汉化<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：* 在回合制战斗开始时添加随机敌人，会根据队伍等级进行调整
+> *新增内容：* 开战时在敌人附近刷出随机援军，回合制和即时制都能用
 + 自动计算队伍的平均 CR，生成匹配队伍等级的随机敌人
-+ 打怪掉经验需要在umm中勾选获得经验
-+ 掉落物有随机战利品
-+ 可以根据个人要求在umm中调整敌人和战利品的数值
-+ 兼容其他mod，但是获得生成的战利品装备后不能中途卸载
++ 想让援军也给经验，记得在UMM里勾选。战后有分级战利品箱，敌人和掉落都可以在UMM里调
++ **拿到带有本MOD附魔的装备后别中途卸载**，存档里的物品还要用到这些附魔
 -------------------------------------------
 
 ### [Cowboys&Demons](https://github.com/Sumotoad987/Cowboys-and-Demons)
@@ -5677,19 +5680,19 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 -------------------------------------------
 
 ### 功能MOD索引
-+ [ToyBox](https://github.com/xADDBx/ToyBox-Wrath) :v::v::v:应该不用介绍？
++ [ToyBox](https://github.com/xADDBx/ToyBox-Wrath) :v::v::v:改人物、查蓝图、找物品、调队伍，也能查看对话选项和结果
 + [ModTag](https://github.com/YLMstring/ModTag) mod标记（建议换用ModTagEx）
-+ [ModTagEx](https://github.com/alterasc/ModTagEx) :v::v::v:直接标记Mod内容的来源Mod
-+ [RespecMod](https://github.com/BarleyFlour/RespecMod) :v::v::v:洗点MOD（允许更自由洗点，自定义初始点数等）
++ [ModTagEx](https://github.com/alterasc/ModTagEx) :v::v::v:在说明里标出内容来自哪个MOD，1.0.1起各项标记默认开启
++ [RespecMod](https://github.com/BarleyFlour/RespecMod) :v::v::v:洗点MOD，队友也能从头洗，可以保留初始属性或自定义购点数
 + [BubblesBuffs](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/195) :v::v::v:自动BUFF
-+ [Performance Fixes](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/797):v::v::v:加快Mod载入速度
-+ [MoreResponsiveLevelUp](https://github.com/Xgatt/MoreResponsiveLevelUp)加快升级界面的速度
++ [Performance Fixes](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/797):v::v::v:缩短游戏启动和MOD载入时间，也对即时制下的特效做了些优化
++ [MoreResponsiveLevelUp](https://github.com/Xgatt/MoreResponsiveLevelUp) 加快升级界面的响应。装了旧版Harmony后建卡闪退的，试试1.0.1或更新版
 + [NWN2QuickCast](https://github.com/thehambeard/NWN2QuickCast):v::v:类似无冬之夜2的快速施法菜单
 + [BubbleTweaks](https://github.com/factubsio/BubbleTweaks) :v:选项调节（调节动画速度等）
 + [MoreBulkSell](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/163) :v:强化自动出售（一键出售支持更多物品）
 + [SpellPouch](https://github.com/Truinto/SpellPouch) :v:图标合一（可以将多个能力合为一个层叠图标便于使用）
 + [FamiliarPlus](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/192) :v::v:宠物加强（物品小宠物不召唤出来能力也生效）
 + [PuzzleSkip](https://github.com/Balkoth-dev/PuzzleSkip) 跳过部分解谜
-+ [CombatLogDCBreakdown](https://github.com/alterasc/CombatLogDCBreakdown) :v::v::v:在战斗日志中更详细展示豁免难度DC来源
++ [CombatLogDCBreakdown](https://github.com/alterasc/CombatLogDCBreakdown) :v::v::v:在战斗日志里逐项列出法术豁免DC的来源，方便查哪些加值算进去了
 
 
