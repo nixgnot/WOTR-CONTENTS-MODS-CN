@@ -302,6 +302,7 @@ namespace QuickLocalization.UI
             Main.Settings.RecordUntranslatedFeedback = enabled;
             RuntimeStringTracker.SetRecordingEnabled(enabled);
             Main.SyncGetTextPatch(Main.Enabled && enabled);
+            if (enabled) Main.ReloadUmm();
             Main.Settings.SaveSafe(modEntry);
             Main.LastNoticeMessage = enabled ? "已开启未汉化文本实时记录" : "已关闭实时记录";
             InvalidateCache();

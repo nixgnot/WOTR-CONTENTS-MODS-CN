@@ -32,15 +32,15 @@
 + 可以快速修正汉化文本，不需要等待原作者合并汉化文件
 + 仅对游戏文本进行操作，不会对存档、引擎等进行任何修改，兼容性高
 ### QL不能做什么？
-+ 目前对于UMM的游戏内菜单（按ctrl+f10呼出的），QL无法实现汉化
-+ 完全绕过游戏本地化接口的硬编码文本无法通过 QL 替换或录制。检测结果只代表扫描和游玩中观察到的词条。原 Mod 改了含义但保留原键时，仍需核对译文。
++ UMM 管理器本身、输入框以及未适配的自绘控件不在菜单汉化范围内。
++ 除已适配的设置菜单外，绕过游戏本地化接口的硬编码文本仍无法替换或录制。检测结果只代表扫描和游玩中观察到的词条。原 Mod 改了含义但保留原键时，仍需核对译文。
 
 ### QL使用指南
 
 #### 安装和升级
 
-1. 安装 Unity Mod Manager（UMM），退出游戏。在 UMM 中安装 `QuickLocalization-1.6.0.zip`。本体包含 DLL、`Info.json` 和 `config.json`。手改过镜像配置的玩家请先备份 `config.json`。
-2. 使用离线译文时，将 `QuickLocalization-Packs-1.6.0.zip` 解压到临时目录，按需要将其中的 `QuickLocalization` 合并到游戏的 `Mods` 目录。只需安装对应原 Mod 的子目录，特别是带有修正性质的包。保留已有的自制文件，逐一比较同名文件后再决定是否替换。解压工具直接覆盖文件时，QL 无法拦截。
+1. 安装 Unity Mod Manager（UMM），退出游戏。在 UMM 中安装 `QuickLocalization-<版本号>.zip`。本体包含 DLL、`Info.json` 和 `config.json`。手改过镜像配置的玩家请先备份 `config.json`。
+2. 使用离线译文时，将 `QuickLocalization-Packs-<版本号>.zip` 解压到临时目录，按需要将其中的 `QuickLocalization` 合并到游戏的 `Mods` 目录。只需安装对应原 Mod 的子目录，特别是带有修正性质的包。保留已有的自制文件，逐一比较同名文件后再决定是否替换。解压工具直接覆盖文件时，QL 无法拦截。
 3. 确认路径是 `Mods/QuickLocalization/QuickLocalization.dll`，译文位于同级的 `Localization` 和 `TTTLocalization` 子目录。避免多套一层 QuickLocalization。
 4. 进入游戏，选简体中文，按 `Ctrl+F10` 展开 QuickLocalization。查看顶部文件数、词条数和“设置与日志”。手动放入译文后点“重载汉化文本”，必要时重新打开游戏中的页面。
 
@@ -52,6 +52,21 @@
 - 同步时按清单检查 SHA256，校验不通过会尝试下一镜像。单包全部文件通过后才写入。清单外的自制文件会保留。只有已成功同步、之后没有改动且上游已移除的旧文件，才会被清理。
 - 需要回退时，退出游戏，先备份当前文件，再将对应备份还原到原文件名。不要把旧版本以 `.json` 为后缀留在加载目录内。
 
+#### UMM 设置菜单（QL 1.7.0 测试版）
+
+选择简体中文，更新对应的 TTT 汉化包，按 `Ctrl+F10` 打开 Base、Reworks 或 Flanking 的设置。更改译文后可重载，修改 TTT 规则后仍需重启游戏。1.6.0 不支持菜单汉化。
+
+菜单译文跟随对应的在线包下载。自制译文可放在 `Mods/QuickLocalization/UMMLocalization` 或 `Custom`，使用 UTF-8 的 JSON 数组。键由 `UMM/`、原 Mod 的 Id、斜线和界面原文组成。不同 Mod 的同名选项互不影响。
+
+```json
+[
+  { "Key": "UMM/TabletopTweaks-Base/Fixes", "zhCN": "规则修复" },
+  { "Key": "UMM/ExampleMod/Uses: {0}/{1}", "zhCN": "次数：{0}/{1}" }
+]
+```
+
+优先匹配原文，外层加粗和颜色标签会保留。数字可按出现顺序使用 `{0}`、`{1}` 等占位符。没有译文时保留原文。若要查漏，临时开启“记录未汉化文本”，展开对应菜单，再按下方步骤导出。动态标签可能包含个人信息，分享前请检查。
+
 #### 查漏、反馈与自制译文
 
 1. 打开“未汉化Mod检测与反馈”查看 UMM 和官方 Mod 的检测结果。静态扫描支持常见本地化 JSON 和嵌入资源。玩到未覆盖的内容时，可以临时打开“记录未汉化文本”，在简体中文下重现相关页面，再次检测。
@@ -61,7 +76,7 @@
 
 ## 进阶：QL运行机制和文件格式
 
-QL 依次读取 `Localization`、`TTTLocalization`、`Custom` 下的 JSON，各目录内按路径排序。建议使用 UTF-8，允许 BOM。自制目录沿用标准数组格式，更新器不管理这里的文件。
+QL 依次读取 `Localization`、`TTTLocalization`、`UMMLocalization`、`Custom` 下的 JSON，各目录内按路径排序。建议使用 UTF-8，允许 BOM。自制目录沿用标准数组格式，更新器不管理这里的文件。
 
 ```json
 [
@@ -300,7 +315,7 @@ pwsh -NoProfile -File QuickLocalization/scripts/build-and-package.ps1
 pwsh -NoProfile -File QuickLocalization/scripts/test-runtime.ps1
 python -X utf8 update_info.py
 python -X utf8 update_info.py --self-test
-python -X utf8 update_info.py --offline-pack QuickLocalization/dist/QuickLocalization-Packs-1.6.0.zip
+python -X utf8 update_info.py --offline-pack QuickLocalization/dist/QuickLocalization-Packs-local.zip
 ```
 
 运行时测试在独立进程中加载游戏程序集，使用临时文件和模拟镜像。它不会启动游戏。发布前仍需在游戏内核对 UMM 布局、实际对话和切换语言后的页面刷新。

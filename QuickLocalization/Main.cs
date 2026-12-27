@@ -216,6 +216,12 @@ namespace QuickLocalization
             RuntimeStringTracker.FlushIfDirtyAsync(force: true);
         }
 
+        internal static void ReloadUmm()
+        {
+            try { UmmLocalization.Reload(_harmony); }
+            catch (Exception ex) { Logger?.Warning($"UMM 菜单汉化加载失败: {ex.Message}"); }
+        }
+
         private static void OnUpdate(UnityModManager.ModEntry modEntry, float dt)
         {
             if (!MainThreadQueue.IsEmpty)
@@ -278,6 +284,7 @@ namespace QuickLocalization
         // 原版词条有时只保存二进制偏移量。连同偏移量保存，并在原 Mod 延迟注入时更新底稿。
         private static void ApplyTranslation(LocalizationPack pack, string key, string translation)
         {
+            if (key.StartsWith(UmmText.Prefix, StringComparison.Ordinal)) return;
             Originals[key] = pack.m_Strings.TryGetValue(key, out var original) ? original : null;
             pack.m_Strings[key] = new LocalizationPack.StringEntry { Text = translation };
         }
@@ -484,9 +491,11 @@ namespace QuickLocalization
                 }
 
                 LoadTtt();
+                if (ModEntry != null) LoadStandard(Path.Combine(ModEntry.Path, "UMMLocalization"));
                 LoadStandard(CustomLocalizationDirectory);
                 RestoreOriginals();
                 LoadedTextsByKey = next;
+                ReloadUmm();
                 LoadedSourcesByKey = sources;
                 _conflicts = conflicts;
                 _cachedTextsLocale = activeLocale;

@@ -313,6 +313,20 @@ namespace QuickLocalization
             FlushIfDirtyAsync(force: false);
         }
 
+        internal static void RecordUmm(UnityModManager.ModInfo info, string source)
+        {
+            if (string.IsNullOrWhiteSpace(source) || source.Length > 4096 || _captured.Count >= MaxCheckedKeys ||
+                TextLanguageDetector.ContainsCjk(source) || !TextLanguageDetector.IsLikelyUntranslatedEnglish(source)) return;
+            string key = UmmText.Prefix + info.Id + "/" + source;
+            if (_captured.ContainsKey(key)) return;
+            _captured[key] = new CapturedUntranslatedEntry
+            {
+                Key = key, SourceText = source, ModId = info.Id, ModDisplayName = info.DisplayName,
+                ModVersion = info.Version, FirstSeenUtc = DateTime.UtcNow
+            };
+            _dirty = true;
+        }
+
         public static void FlushIfDirtyAsync(bool force = false)
         {
             if (!_dirty || string.IsNullOrEmpty(_liveCapturePath)) return;

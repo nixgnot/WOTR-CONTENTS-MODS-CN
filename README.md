@@ -109,6 +109,7 @@
   1. 使用 UMM 或 ModFinder 安装 **QuickLocalization** 后正常启动游戏。
   2. 在游戏内按 `Ctrl+F10` 呼出 UMM 面板，打开 **QuickLocalization**：
      + **汉化包管理**：默认启动时检查更新。点击“检测已装Mod汉化”后可以补全与本机匹配的包。自动及批量更新会跳过有本地修改的包。单包确认覆盖后，同名文件的原件备份为 `.bak`，清单外的自制文件保留。
+     + **UMM 设置汉化**：使用 QL 1.7.0 测试版，更新对应的 TTT 汉化包后，回到 Base、Reworks 或 Flanking 的齿轮菜单查看。只更新汉化包无法让 QL 1.6.0 显示中文菜单。切换为简体中文后生效，修改 TTT 规则仍需重启游戏。
      + **生效译文**：按键、译文或文件路径搜索，核对实际生效的内容和来源。个人补丁可放在 `Mods/QuickLocalization/Custom`，使用标准数组格式。重载时最后应用自制译文，空白项跳过。
      + **未汉化Mod检测与反馈**：扫描已安装的 UMM 与 Owlcat Mod，查看覆盖情况。可在简体中文下开启“记录未汉化文本”，将 Markdown 报告和待译 JSON 模板导出到 `Mods/QuickLocalization/Feedback`。记录默认关闭。
 + **离线/手动安装汉化文本**
@@ -219,1449 +220,1033 @@
 + 特别需要注意的是，TTT对原版做出了大量修改和修复，尤其是**良性BUG**方面。
 + 如果你习惯了原版体系和构建，可能用了TTT会有极大怨言。好在这些修复都是可以关闭的<br>
 + 友情提示，但是由于新增了大量内容，关闭这些修复很容易导致过于滥强<br>
-+ TTT的更新过于庞杂海量，建议有一定英文基础和游戏基础再玩（虽然内容已经汉化但是选项菜单无法汉化，此处提供选项对照）
 
-<table>  
-<tr><th colspan="5">修改列表</th></tr> 
-<tr><td>分类</td><td>Config中选项</td><td>默认</td><td>房规</td><td>效果</td></tr>
-<tr><td rowspan="39">基本修复<br>Base</td>
-   <td>AreaOfEffectDoubleTrigger
-        </td><td>:x:
-        </td><td>:x:
-        </td><td>修复AOE法术释放时额外触发一次</td></tr>
-     <tr><td>BuffInspector
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>BUFF指示器现在更好的显示实际生效的BUFF</td></tr>
-      <tr><td>CoupDeGrace
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>致命一击DC现在基于伤害</td></tr>
-      <tr><td>DamageReductionRework
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防止DR叠加，除非特别声明</td></tr>
-      <tr><td>DamageVulnerability
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>易伤对多类型伤害正确生效</td></tr>
-      <tr><td>DiceReplacementUI
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修改掷骰点数显示</td></tr>
-      <tr><td>DisableAfterCombatDeactivationOfUnlimitedAbilities
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>允许无限使用能力战斗后保持激活</td></tr>
-      <tr><td>DisableCannyDefenseStacking
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防止剑圣和决斗家AC奖励叠加</td></tr>
-      <tr><td>DisableNaturalArmorStacking
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>天生防御加值不再叠加，除非特别说明。“天生防御加值”和“天生防御加值增强”依然正确叠加</td></tr>
-      <tr><td>DisablePolymorphSizeStacking
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>激活变形法术会正确压制非变形法术的尺寸变化效果</td></tr>
-      <tr><td>DisablePolymorphStacking
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防止多个变形效果叠加</td></tr>
-      <tr><td>DisableSizeStacking
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防止多个尺寸变化效果叠加，后获得的效果只会被压制不生效，并不会被移除</td></tr>
-      <tr><td>DisplaySpellbookInTooltips
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修改法术界面显示其法术书来源</td></tr>
-      <tr><td>DynamicItemNaming
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>为装备名称添加上附魔词缀</td></tr>
-      <tr><td>DynamicItemNamingTemporary
-        </td><td>:x:
-        </td><td>:x:
-        </td><td>词缀包括临时附魔</td></tr>
-      <tr><td>FeatSelections
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td><s>改正奖励专长选择，比如战士的额外专长，来允许选择所有指定类型专长</s>原版已修复</td></tr>
-      <tr><td>FixBackgroundModifiers
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>背景给予的技能和攻击加值改为特性加值</td></tr>
-      <tr><td>FixBuffCasterOnSaveLoad
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>读取存档时BUFF施法者能够被正确记录 </td></tr>
-      <tr><td>FixConcealment
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复隐形的隐蔽效果</td></tr>
-      <tr><td>FixCriticalConfirmation
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>允许天然20自动确认重击</td></tr>
-      <tr><td>FixInherentBonuses
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>永久属性奖励能够作为专长前置</td></tr>
-      <tr><td>FixInherentSkillpoints
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>永久智力奖励能够准确获取技能点</td></tr>
-      <tr><td>FixMountedLongspearModifer
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>长矛在骑乘冲锋时获得额外伤害</td></tr>
-      <tr><td>FixMonkAcBonusNames
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复武僧的AC奖励显示</td></tr>
-      <tr><td>FixMythicSpellbookSlotsUI
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复了神话法术书在法术书界面中显示施法属性不足的警告的问题</td></tr>
-      <tr><td>FixPrebuffCasterLevels
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修正敌人自带BUFF的CL</td></tr>
-      <tr><td>FixProgressionDisplay
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>进程不再显示你不会获得的特性</td></tr>
-      <tr><td>FixShadowSpells
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复阴影模拟系列法术，使其正确从幻象学派获益</td></tr>
-      <tr><td>FixSizeShiftLimits
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修正从Fine到Colossal的尺寸比例</td></tr>
-      <tr><td>FixWeaponEnhancmentBonusModifiers
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>武器增强加值和非武器增强价值现在从逻辑上区分开</td></tr>
-      <tr><td>MetamagicStacking
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防止强效超魔的额外骰子受到极效作用</td></tr>
-      <tr><td>MetamagicBolsterDoubleDiping
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防止法术增效超魔多次应用于同一法术</td></tr>
-      <tr><td>MountedActions
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>骑乘移动后不能再进行整轮动作</td></tr>
-      <tr><td>NauseatedDescriptors
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>移除反胃的中毒描述</td></tr>
-      <td>SavingThrowCombatLogBreakdowns
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复战斗日志中豁免检定的细节显示，包括基础属性带来的加值</td></tr>
-      <tr><td>SpellImmunity
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>忽略法术抗力不再无视法术免疫</td></tr>
-      <tr><td>SelectiveMetamagicNonInstantaneous
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复持续时间不是立即的法术也能应用甄选附魔的问题</td></tr>
-      <tr><td>StaggeredDescriptors
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>恍惚不再让移动速度减半，每轮只能在标准动作和移动动作里选一个（2.6.16）</td></tr>
-      <tr><td>SuppressedBuffUI
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>改变被抑制的BUFF的渲染方式</td></tr>
- <tr><td rowspan="3">御衡道途</td>
-          <td>AeonDemythication
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>神话抑制能够正确抑制神话效果了</td></tr>
-      <tr><td>AeonTenthLevelImmunities
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复御衡者免疫效果</td></tr>
-      <tr><td>PowerOfLaw
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>逼迫凝视（秩序之力）对于重投类效果正确生效了</td></tr>
- <tr><td rowspan="1">灵使道途</td>
-          <td>SongOfCourageousDefender
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>固守之歌已经完全重做并能够正确生效了</td></tr>
-  <tr><td>恶魔道途</td>
-      <td>BrimorakAspect
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>爆燃魔相对所有法术都能正确生效了</td></tr>
-  <tr><td rowspan="2">巫妖道途</td>
-      <td>DeathRush
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>死亡冲击不再产生多次伪攻击并触发武器效果</td></tr>
-      <tr><td>SpellbookMerging
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>允许自然魔法师巫妖合书</td></tr>
-  <tr><td>诡计道途</td>
-      <td>UseMagicDevice2
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>神话诡计使用魔法装置2允许诡计大师忽略装备的阵营和职业需求</td></tr>
-  <tr><td>巅峰</td>
-      <td>AlternateCapstones</td><td colspan="3">允许单独开关各个职业巅峰，详见新增内容</td></tr>
-  <tr><td rowspan="8">炼金术士<br>Alchemist</td>
-      <td>Base - DispelingBombs
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>解法炸弹正确驱散单个BUFF而不是全部BUFF</td></tr>
-	<tr><td>Base - MutagenStacking
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>防止诱变剂叠加</td></tr>
-        <tr><td>Archetypes - Grenadier - BrewPotions
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>掷弹兵：移除变体调制药水能力</td></tr>
-        <tr><td>Archetypes - Grenadier - PoisonResistance
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>掷弹兵：移除变体毒素抵抗能力</td></tr>
-         <tr><td>Archetypes - IncenseSynthesizer - ImprovedIncense
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>调香师：修正强化熏香范围扩大后效果</td></tr>
-          <tr><td>Archetypes - IncenseSynthesizer - ThickFog
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>调香师：将浓雾的隐蔽类型改为烟雾性质而不再是幻象性质</td></tr>
-          <tr><td>Archetypes - IncenseSynthesizer - SacredIncense
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>调香师：修复崇圣熏香效果</td></tr>
-          <tr><td>Archetypes - Vivisectionist - Discoveries
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>活体解剖师：移除无效的盗贼天赋选项</td></tr>
-  <tr><td rowspan="2">奥能师<br>Arcanist</td>
-    <td>Base - reparedSpellUI
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>让奥能师的法术书UI更符合记忆施法者</td></tr>
-    <tr><td>Base - EnableMultipleMemorization
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>允许奥能师记忆不同超魔的同个法术</td></tr>
-  <tr><td rowspan="4">野蛮人<br>Barbarian</td>
-        <td>Base - CripplingBlows
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>致残猛击允许狂暴中使用</td></tr>
-        <tr><td>Base - WreckingBlows
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>毁灭猛击允许狂暴中使用</td></tr>
-        <tr><td>Base - AnimalFury
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>野性之怒：变形时也能生效</td></tr>
-        <tr><td>Base - BeastTotem
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复野兽图腾属性加值显示名称</td></tr>
-  <tr><td rowspan="11">血怒者<br>Bloodrager</td>
-    <td>Base - AbyssalBloodrage
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>深渊血怒现在提供AB和伤害加值</td></tr>
-    <td>Base - AbyssalBulk
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>深渊血脉巨化魔躯能力在狂暴结束时不再驱散已有的增大效果</td></tr>
-        <tr><td>Base - ArcaneBloodrage
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>重做奥术血怒UI</td></tr>
-        <tr><td>Base - CastersBane
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>允许奥术血怒巅峰 - 施法者克星</td></tr>
-        <tr><td>Base - DisruptiveBloodrage
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>允许奥术血怒 - 扰法血怒</td></tr>
-        <tr><td>Base - Spellbook
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复法术进程防止某些以施法为前提的早期特性不生效</td></tr>
-        <tr><td>Base - TemporaryHitPoints
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复临时生命值计算</td>
-        <tr><td>Archetypes - Primalist - FixBrokenRagePowers
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>原怒者：允许血怒下使用所有狂暴之力</td></tr>
-        <tr><td>Archetypes - Primalist - RagePowerFeatQualifications
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>原怒者：防止允许学习额外狂暴特技专长</td></tr>
-        <tr><td>Archetypes - ReformedFiend - DamageReduction
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>自新魔士：DR纠正为DR/善良.</td></tr>
-        <tr><td>Archetypes - ReformedFiend - HatredAgainstEvil
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>自新魔士：修复憎恨邪恶奖励</td></tr>
-  <tr><td rowspan="7">骑将<br>Cavalier</td>
-    <td>Base - CavalierMobility
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>骑乘移动时忽略运动检定的护甲惩罚</td></tr>
-        <tr><td>Base - CavalierMountSelection
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>小体型骑将允许选择狼坐骑</td></tr>
-        <tr><td>Base - MightyCharge
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>强劲冲锋现在可以同时选择冲撞和绊摔</td></tr>
-        <tr><td>Base - CavalierMountSelection
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>小体型骑将允许选择狼坐骑</td></tr>
-        <tr><td>Base - OrderOfTheStarCalling
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复星辰骑士团使命感效果</td></tr>
-        <tr><td>Base - SupremeCharge
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>防止至高冲锋伤害重击，使用新的冲锋伤害系统</td></tr>
-        <tr><td>Archetypes - Gendarme - TransfixingCharge
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>防止穿透冲锋伤害重击，使用新的冲锋伤害系统</td></tr>
-  <tr><td>牧师<br>Cleric</td>
-      <td>Base - GloryDomain
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td><s>修复荣耀领域魅力奖励</s>原版已修复</td></tr>
-  <tr><td rowspan="6">战士<br>Fighter</td>
-        <td>Base - AdvancedArmorTraining
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>允许战士选择高级护甲训练，替代护甲训练升级</td></tr>
-        <tr><td>AdvancedWeaponTraining
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复武器训练先决条件</td></tr>
-        <tr><td>TwoHandedWeaponTraining
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复双手武器战士训练没有被正确视为武器训练的问题</td></tr>
-        <tr><td>UnarmedWeaponTraining
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>徒手攻击被正确算作近身武器组</td></tr>
-        <tr><td>WeaponTrainingStacking
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>防止多个武器训练组叠加</td></tr>
-        <tr><td>Archetypes - TwoHandedFighter - AdvancedWeaponTraining
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>双手武器战士：允许选择进阶武器训练专长</td></tr>
-  <tr><td rowspan="1">猎人<br>Hunter</td>
-    <td>Archetypes - DivineHunter - OtherworldlyCompanion
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>神眷猎人：天界和魔界变体不再给予无限辟邪斩类能力</td></tr>
-  <tr><td rowspan="5">魔战士<br>Magus</td>
-    <td>Base - AddMissingArcaneWeaponEffects
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>添加缺少的奥法武器效果：焰爆、霜爆、电爆</td></tr>
-        <tr><td>Base - SpellCombatAbilityVariants
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>使得法术战斗能够对带有进一步选项的法术（如：次元门）适用</td></tr>
-        <tr><td>Base - SpellCombatDisableImmediatly
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>关闭法术战斗时当个回合立刻生效，不需要等待下个回合</td></tr>
-        <tr><td>Base - SpellCombatSpellbookRestrictions
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>防止不在魔战士法术表上的法术适用于法术战斗</td></tr>
-        <tr><td>Archetypes - SwordSaint - PerfectCritical
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>剑圣：完美重击花费2点奥法点数</td></tr>
-  <tr><td rowspan="5">武僧<br>Monk</td>
-        <td>Base - StunningFistVarriants
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>增加缺失的在12、16、20级获得的震慑拳选项</td></tr>
-        <tr><td>Base - StunningFistDescriptors
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复震慑拳描述字段，避免免疫对应效果时生效</td></tr>
-        <tr><td>Archetypes - ZenArcher - PerfectStrike
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>禅宗射手：10级时极意击改为投3个骰子</td></tr>
-        <tr><td>Archetypes - ScaledFist - FixStunningStrike
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>鳞甲之拳：使得震慑拳使用普通版本</td></tr>
-          <tr><td>DraconicFury
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>鳞甲之拳：龙裔怒火替换为Unchained版本 </td></tr>
-  <tr><td rowspan="3">先知<br>Oracle</td>
-        <td>Base - NaturesWhisperMonkStacking</td>
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>启示：自然低语不能再和鳞甲之拳的AC奖励叠加。拥有鳞甲之拳效果时会改回使用敏捷奖励</td></tr>
-        <tr><td>Base - RevelationBurningMagic
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>启示：烈焰魔法机制改为桌面规则</td></tr>
-        <tr><td>Base - RevelationFreezingSpells
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>启示：冻寒法术机制改为桌面规则</td></tr>
-  <tr><td rowspan="3">圣武士<br>Paladin</td>
-        <td>Base - DivineMountTemplate</td>
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复圣骑士坐骑模板，给予应有特性</td></tr>
-	 <tr><td>Base - DivineMountIntelligence
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>神圣坐骑现在至少拥有6点智力</td></tr>
-        <tr><td>Base - SmiteAttackBonus
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>辟邪斩攻击加值不能再和类似能力（辟乱斩、正义烙印）等叠加</td></tr>
-   <tr><td rowspan="2">游侠<br>Ranger</td>
-        <td>Base - FavoredEnemy</td>
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>统一三种恶魔宿敌为异界生物，不能再选择单独种类恶魔（对于已经选择的不会删除，你依然可以继续选择防止出现兼容性问题）</td></tr>
-    <tr><td>Archetypes - EspionageExpert - Trapfinding
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>谍报专家：寻找陷阱特性现在对察觉和巧手生效</td></tr>   
-  <tr><td rowspan="6">游荡者<br>Rogue</td>
-        <td>Base - DispellingAttack
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复职业特性解除正确CL，不会解除DEBUFF</td></tr>
-        <tr><td>Base - RogueTalentSelection
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>游荡者天赋不能重复选择同一个（比如战斗专长）</td></tr>
-        <tr><td>Base - Trapfinding
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>寻找陷阱特性现在对察觉和巧手生效</td></tr>
-        <tr><td>Archetypes - EldritchScoundrel - RogueTalentProgression
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>奥法暴徒：2级游荡者天赋移动到4级</td></tr>
-         <tr><td>Archetypes - EldritchScoundrel - SneakAttackProgression
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>奥法暴徒：移除1级偷袭骰</td></tr>
-         <tr><td>Archetypes - SylvanTrickster - FeyTricks
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>林妖诡术师：妖精诡术现包括所有游荡者天赋</td></tr>
-  <tr><td>萨满<br>Shaman</td>
-        <td>Base - AmelioratingHex
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>救难不再给予完全免疫能力，改为压制效果</td></tr>
-  <tr><td rowspan="5">化形师<br>Shifter</td>
-        <td>Base - ShifterClaws
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>化形师锐爪：与偷袭等效果有更好的互动</td></tr>
-       <tr><td>Archetypes - GriffonheartShifter
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>允许玩家创建人物使用鹫心变体</td></tr>
-       <tr><td>Archetypes - WildEffigy - ArmorPlating
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>荒野塑像：修复多变体叠加时甲片护身问题</td></tr>
-       <tr><td>Archetypes - WildEffigy - HeartOfEarth
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>荒野塑像：修复多变体叠加时大地之心问题</td></tr>
-       <tr><td>Archetypes - WildEffigy - StoneclawStrike
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>荒野塑像：修复多变体叠加时石爪打击问题</td></tr>
-  <tr><td rowspan="2">歌者<br>Skald</td>
-    <td>Base - SpellKenning
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>允许法术认知特性</td></tr>      
-    <tr><td>Archetypes - BattleScion - BattleProwessSelection
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>战歌贵胄：补充缺失的狂暴之力选项</td></tr>
-  <tr><td>杀手<br>Slayer</td>
-    <td>Base - Trapfinding
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>寻找陷阱特性现在对察觉和巧手生效</td></tr>
-  <tr><td rowspan="3">术士<br>Sorcerer</td>
-    <td>Base - DraconicBloodlineDescriptions
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>血承：修正奥术血承描述</td></tr>
-        <tr><td>PatchElementalBloodlineDescriptions
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复升级UI上元素血承的错误</td></tr>
-      <tr><td>Archetypes - Crossblooded - Drawbacks
-            </td><td>:heavy_check_mark:
-            </td><td>:x:
-            </td><td>混血术士：补充混血术士应承受的-2意志豁免惩罚</td></tr>       
-  <tr><td rowspan="2">战斗祭司<br>Warpriest</td>
-        <td>Base - FighterTraining
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>战士训练现在正确的仅用于专长上</td></tr>
-        <tr><td>Base - WarBlessing
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>修复了战争祝福的移动速度</td></tr>
-  <tr><td rowspan="3">巫师<br>Witch</td>
-        <td>Base - AgilityPatron
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>机敏庇护主提供动物之型和变化形体</td></tr>
-        <tr><td>Base - AmelioratingHex
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>救难不再给予完全免疫能力，改为压制效果</td></tr>
-        <tr><td>Base - MajorAmelioratingHex
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>强效救难不再给予完全免疫能力，改为压制效果</td></tr>
-  <tr><td rowspan="2">奥法骑士<br>EldritchKnight</td>
-      <td>DiverseTrainingFighter
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>多重训练被适当地限制为只适用于专长</td></tr>
-      <tr><td>PatchDiverseTrainingArcane
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>多重训练也能正确的影响奥术职业</td></tr>
-  <tr><td>地狱骑士<br>Hellknight</td>
-      <td>PentamicFaith
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>五誓：仅限神爪骑士团，不限信仰神祗</td></tr>
-  <tr><td rowspan="4">博学士<br>Loremaster</td>
-      <td>Prerequisites
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>将前置条件改为更符合桌面规则</td></tr>
-      <tr><td>SpellProgression
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>1级获得施法能力升级（拿可知法术），这个改动不能回溯</td></tr>
-      <tr><td>SpellSecrets
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>允许法术秘闻</td></tr>
-      <tr><td>TricksterTricks
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>从秘闻战斗专长列表中移除诡计道途相关专长</td></tr>
-  <tr><td rowspan="4">冬巫<br>WinterWitch</td>
-      <td>ColdFlesh
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>：寒冰血肉：新特性，增加寒冷抗性</td></tr>
-     <tr><td>UnearthlyCold
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>异界严寒：修复和超魔及伤害加值的互动</td></tr>
-     <tr><td>UnnaturalCold
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>：超然酷寒：新特性，忽略目标一半寒冷抗性</td></tr>
-     <tr><td>WitchProgression
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>：在决定专长前置条件时，冬巫等级能视为女巫等级</td></tr>
-  <tr><td rowspan="75">法术<br>Spells</td>
-      <td>AbsoluteOrder
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>绝对指令：加入胁迫描述</td></tr>
-      <tr><td>AbyssalStorm
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>深渊风暴：不再豁免减半，不会杀死施法者</td></tr>
-      <tr><td>AcidMaw
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>酸液之啮：攻击时不再造成过多伤害实体</td></tr>
-      <tr><td>AnimalGrowth
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>动物异变：对动物同伴正确生效</td></tr>
-      <tr><td>BelieveInYourself
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>自信之心：修正奖励数值</td></tr>
-      <tr><td>BestowCurseGreater
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>高等降咒：修复效果为高级版</td></tr>
-      <tr><td>BlackHole
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>黑洞：现在正确显示持续时间和豁免检定</td></tr>
-      <tr><td>BreakEnchantment
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>破除魔咒：不再影响友军BUFF</td></tr>
-      <tr><td>ChainLightning
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>链状闪电：伤害骰上限为 20 CL</td></tr>
-      <tr><td>Command
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>命令术：修复缺失的描述，符合桌面规则</td></tr>
-      <tr><td>CommandGreater
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>高等命令术：修复缺失的描述，符合桌面规则</td></tr>
-      <tr><td>CorruptMagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>腐化魔法：如同其他驱散，使用单个驱散掷骰</td></tr>
-      <tr><td>CrusadersEdge
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>圣战之刃：只有重击才能触发反胃</td></tr>
-      <tr><td>Crystal Mind
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>清澈心灵：现在正确显示持续时间</td></tr>
-      <tr><td>DeathWard
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>防死结界：压制已经存在的效果</td></tr>
-      <tr><td>DispelMagicGreater
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>高等解除魔法：最多只会驱散 1/4 CL个BUFF</td></tr>
-      <tr><td>EdictOfImpenetrableFortress
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>坚垒法令：现在正确显示持续时间</td></tr>
-      <tr><td>EdictOfInvulnerability
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>无敌法令：现在正确显示持续时间</td></tr>
-      <tr><td>EdictOfNonresistance
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>无阻法令：现在正确显示持续时间和豁免检定。增加心智影响和胁迫描述符</td></tr>
-      <tr><td>EdictOfPerseverance
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>刚毅法令：现在正确显示持续时间。抑制效果更可靠</td></tr>
-      <tr><td>EdictOfPredetermination
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>预定法令：现在正确显示持续时间</td></tr>
-      <tr><td>EdictOfRetaliation
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>报复法令：现在正确显示持续时间</td></tr>
-      <tr><td>EmbodimentOfOrder
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>秩序化身：现在正确显示持续时间</td></tr>
-      <tr><td>EqualForce
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>实力均分：现在正确显示持续时间</td></tr>
-      <tr><td>EyeOfTheSun
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>烈阳之眼：修正伤害</td></tr>
-      <tr><td>FreedomOfMovement
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>行动自如：不再提供对恍惚状态的免疫</td></tr>
-      <tr><td>FreezingNothingness
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>冻结虚无：现在有正确的挣脱DC并造成正确的伤害量</td></tr>
-     <tr><td>FieryBody
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>火焰之躯：不再是变形法术</td></tr>
-      <tr><td>Firebrand
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>火焰烙印：攻击时不再造成过多伤害实例</td></tr>
-      <tr><td>Firebrand
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>飓风之弓：现在使用更好的虚拟体型计算</td></tr>
-      <tr><td>IcyBody
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>寒冰之躯：不再是变形法术</td></tr>
-      <tr><td>IronBody
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>钢铁之躯：不再是变形法术</td></tr>
-      <tr><td>LeadBlades
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>重压之刃：现在使用更好的虚拟体型计算</td></tr>
-      <tr><td>SunMarked
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>太阳印记：攻击时不再造成过多伤害实例</td></tr>
-      <tr><td>FieldOfFlowers
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>繁花原野：修复正确BUFF</td></tr>
-      <tr><td>FixSpellFlags
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>将来自法术的BUFF正确标记，确保能被正确驱散</td></tr>
-      <tr><td>FlameStrike
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>炽焰击：正确豁免减半</td></tr>
-      <tr><td>FriendlyHug
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>友善之拥：修复免疫效果</td></tr>
-      <tr><td>Geniekind
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>巨灵化身：攻击时不再造成过多伤害实例</td></tr>
-      <tr><td>GreaterMagicWeapon
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>高等魔化武器：不再和已有附魔叠加</td></tr>
-      <tr><td>HellfireRay
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>地狱烈焰射线：不再有火焰描述，修复正确的半伤</td></tr>
-      <tr><td>JoyOfLife
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>生命欢愉：正确转换神圣伤害</td></tr>
-      <tr><td>LegendaryProportions
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>伟岸雄姿：只增加1级体型，符合桌面规则</td></tr>
-      <tr><td>LifeBubble
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>维生气泡：现在正确修正为区域效果并有正确的持续时间</td></tr>
-      <tr><td>MagicalVestment
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>魔化防具：实际增强护甲而不是获取modifier.</td></tr>
-      <tr><td>MicroscopicProportions
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>微缩雄姿：获得体型加值，不再是其他</td></tr>
-      <tr><td>MindFog
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>心灵迷雾：不再施加两次减值，之后给予一次10减值</td></tr>
-      <tr><td>NaturesGrasp
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>自然桎梏：修正伤害</td></tr>
-      <tr><td>OdeToMiraculousMagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>奇迹颂诗：正确按照CL决定持续时间</td></tr>
-      <tr><td>PerfectForm
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>完美形态：不再能叠加多次获取多重奖励</td></tr>
-      <tr><td>PowerFromDeath
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>死亡之力：修正持续时间为轮级</td></tr>
-      <tr><td>ProtectionFromAlignmentGreater
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>秩序之盾和混沌护幕：不再错误的给予心智免疫效果</td></tr>
-      <tr><td>ProtectionOfNature
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>自然庇护：掩蔽不再受到真视影响</td></tr>
-      <tr><td>Relativity
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>相对论：现在正确显示持续时间和豁免检定</td></tr>
-      <tr><td>RemoveFear
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>移除恐惧：不再免疫颤栗和恐惧效果</td></tr>
-      <tr><td>RemoveSickness
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>移除恶心：不再免疫不适和反胃效果</td></tr>
-      <tr><td>RepulsiveNature
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>烦扰植被：使用正确的法术DC并修复应用DEBUFF</td></tr>
-      <tr><td>ShadowEvocation
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>阴影塑能：正确应用超魔</td></tr>
-      <tr><td>ShadowEvocationGreater
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>高等阴影塑能：正确应用超魔，修复阴影真实度</td></tr>
-      <tr><td>SongsOfSteel
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>钢铁之歌：修复奖励武器伤害</td></tr>
-      <tr><td>Starlight
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>星光：不再受真视影响</td></tr>
-      <tr><td>SuddenSquall
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>狂风突现：可选目标，拥有DEBUFF效果</td></tr>
-      <tr><td>SunForm
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>太阳形态：修正伤害</td></tr>
-      <tr><td>Supernova
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超新星：修复致盲豁免，修正伤害</td></tr>
-      <tr><td>UnbreakableBond
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>不破联结：正确应用免疫效果</td></tr>
-      <tr><td>UnbreakableHeart
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>绝不动摇：不再完全免疫对应效果，改为压制</td></tr>
-      <tr><td>UncertanityPrinciple
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>行迹难测：现在正确显示持续时间</td></tr>
-      <tr><td>WaterPush
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>水流击退：可选目标，修复伤害和推动距离</td></tr>
-      <tr><td>WaterTorrent
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>洁净激流：可选目标，拥有DEBUFF效果</td></tr>
-      <tr><td>WindsOfFall
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>秋风扫叶：可选目标，拥有DEBUFF效果</td></tr>
-      <tr><td>WintersGrasp
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>凛冬之握：改为桌面规则效果，不再击倒</td></tr>
-      <tr><td>WrackingRay
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>剧痛射线：修复伤害数值</td></tr>
-      <tr><td>VampiricBlade
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>吸血鬼之刃：不再造成过多伤害实体.</td></tr>
-      <tr><td>ZeroState
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>归零：使用单个骰子决定所有驱散效果</td></tr>
-      <tr><td>ZoneOfPredetermination
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>预定之域：现在正确显示持续时间</td></tr>
-  <tr><td rowspan="6">其他特性<br>Features</td>
-        <td>AnimalCompanions - AnimalCompanionProgression
-        </td><td>:x:
-        </td><td>:x:
-        </td><td>修正动物同伴成长匹配桌面数据</td></tr>
-        <td>AnimalCompanions - Modifiers
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修正动物伙伴的额外加值为种族加值而非其他加值，以帮助满足专长前置条件</td></tr>
-     <tr><td>Bloodlines - BloodlineRestrictions
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修正血承限制正确和龙脉术士等互动</td></tr>
-     <tr><td>Features - IncorporealCharm
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>虚化风姿：正确反映魅力的变化</td></tr>
-      <tr><td>MongrolsBlessing
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>混种人的祝福：正确应用负向等级</td></tr>
-      <tr><td>ProfaneAscension
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>亵渎晋升：优先用基础属性来计算最高属性</td></tr>
-  <tr><td rowspan="2">模板<br>Types</td>
-        <td>AlignmentSubtypes
-        </td><td>:x:
-        </td><td>:x:
-        </td><td>Alignment subtypes now correctly apply thier outgoing damage alignments.</td></tr>
-     <tr><td>UndeadType
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>不死生物模板不再额外获得不该有的额外免疫</td></tr>
-  <tr><td rowspan="39">专长<br>Feats</td>
-      <td>AlliedSpellcaster
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>结盟施法者：不再全局生效（测试发现也不会多次叠加）</td></tr>
-      <tr><td>ArcaneStrike
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>奥术打击：防止龙族奥术打击造成过多伤害实例</td></tr>
-      <tr><td>ArmorFocus
-      </td><td>:heavy_check_mark:
-      </td><td>:x:
-      </td><td>护甲专攻：正确将护甲专攻加值纳入护甲加值</td></tr>
-      <tr><td>BolsteredMetamagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超魔 - 增效：可用于黏液之触</td></tr>
-      <tr><td>BrewPotions
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>调制药水：不再被视为战斗专长</td></tr>
-      <tr><td>Cleave
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>顺势斩：正确检查临接目标而不是任意触及目标，对终誓斩同理</td></tr>
-      <tr><td>CraneWing
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>白鹤亮翅：需要空出一只手才有效</td></tr>
-      <tr><td>DestructiveDispel
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>暴力解法：现在使用驱散的有效CL和最高精神属性来计算DC，公式为 10 + 1/2 CL + 最高精神属性</td></tr>
-      <tr><td>DestructiveDispelPrerequisites
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>暴力解法：修改先决条件符合桌面规则</td></tr>
-      <tr><td>DispelSynergy
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>解法余波：修改先决条件符合桌面规则</td></tr>
-      <tr><td>EmpowerMetamagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超魔 - 强效：可用于黏液之触</td></tr>
-      <tr><td>Endurance
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>坚韧：如同同类专长在运动10级后获得额外加值</td></tr>
-      <tr><td>EnergizedWildShapeDamage
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>赋能野性变身：不再造成独立伤害实例</td></tr>
-      <tr><td>EnergizedWildShapePrerequisites
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>赋能野性变身前置：修复对于非德鲁伊但是拥有野性变身能力的职业的前置条件</td></tr>
-      <tr><td>ExtendMetamagic
-      </td><td>:heavy_check_mark:
-      </td><td>:x:
-      </td><td>超魔 - 延时：启用后应该可以延长原本应该能延长，但实际无法延长的法术的持续时间</td></tr>
-      <tr><td>FencingGrace
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>优雅刺击：永远只对单手武器生效</td></tr>
-      <tr><td>FrightfulShape
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>慑人变身：修复对于非德鲁伊但是拥有野性变身能力的职业的前置条件</td></tr>
-      <tr><td>Lunge
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td><s>突刺专长</s>原版已有</td></tr>
-      <tr><td>IndomitableMount
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>不屈坐骑：正确生效</td></tr>
-      <tr><td>MagicalTail
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>魔性之尾：改变给予法术为狂笑和英雄气概</td></tr>
-      <tr><td>MaximizeMetamagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超魔 - 极效：可用于黏液之触</td></tr>
-      <tr><td>MountedCombat
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>骑乘战斗：正确生效</td></tr>
-      <tr><td>NaturalSpell
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>自然施法：修复对于非德鲁伊但是拥有野性变身能力的职业的前置条件</td></tr>
-      <tr><td>PersistantMetamagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超魔 - 顽强：所有有豁免骰的法术均可用</td></tr>
-     <tr><td>RakingClaws
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>裂伤之爪：修复对于非德鲁伊但是拥有野性变身能力的职业的前置条件</td></tr>
-      <tr><td>SelectiveMetamagic
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超魔 - 甄选：不能用于非立即生效法术</td></tr>
-      <tr><td>SelectivePrerequisites
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>超魔 - 甄选：需要10级知识（神秘）作为前置条件</td></tr>
-      <tr><td>ShatterDefenses
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>粉碎防御：需要击中后才会生效</td></tr>
-      <tr><td>ShieldFocus
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>盾牌专攻：正确将盾牌专攻加值纳入护甲加值</td></tr>
-      <tr><td>ShifterRush
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>化形师疾冲：修复对于非德鲁伊但是拥有野性变身能力的职业的前置条件</td></tr>
-      <tr><td>ShiftersEdge
-      </td><td>:heavy_check_mark:
-      </td><td>:x:
-      </td><td>化形师锐爪：更加一致地工作，不再与天武护符产生奇怪的互动</td></tr>
-      <tr><td>SiezeTheMoment
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>抓准时机：攻击丢失不再触发</td></tr>
-      <tr><td>SlashingGrace
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>优雅挥砍：永远只对单手武器生效</td></tr>
-      <tr><td>SpellSpecialization
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>法术专精：任意职业可选<br><b>注：据说会造成无法更换专精的BUG</b></td></tr>
-      <tr><td>SpellBane
-      </td><td>:heavy_check_mark:
-      </td><td>:x:
-      </td><td>破敌施法：御衡者能够启用破敌施法</td></tr>
-      <tr><td>SpiritedCharge
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>奋力冲刺：额外伤害不再重击</td></tr>
-      <tr><td>VitalStrike
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>要害打击：额外伤害不再重击</td></tr>
-      <tr><td>WeaponFinesse
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>武器娴熟：不再把拥有灵巧/优雅的武器都视为娴熟武器</td></tr>
-      <tr><td>VitalStrike
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>要害打击：修复和过肩斩的互动</td></tr>
-  <tr><td rowspan="9">神话能力<br>MythicAbilities</td>
-      <td>AscendantElement
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>巅峰元素：现在可以正确无视免疫</td></tr>
-      <tr><td>BestJokes
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>惊天笑料：现在可以正确复制法术dc和超魔，但不再额外触发灵动魔法</td></tr>
-      <tr><td>BloodlineAscendance
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>巅峰血承：可以选择所有血承</td></tr>
-      <tr><td>CloseToTheAbyss
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>深渊陷堕：修正伤害系数</td></tr>
-      <tr><td>EnduringSpells
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>持久法术：对圣战之刃这类装备增强效果正确生效</td></tr>
-      <tr><td>ExposeVulnerability
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>揭示弱点：不再能重击和触发武器效果</td></tr>
-      <tr><td>MythicCharge
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>神话冲锋：防止触发多次伪攻击并触发武器效果</td></tr>
-      <tr><td>SecondBloodline
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>第二血承：可以选择所有血承</td></tr>
-      <tr><td>SecondBloodragerBloodline
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>第二血怒血承：自新魔士可选</td></tr>
-  <tr><td rowspan="4">神话专长<br>MythicFeats</td>
-      <td>ExpandedArsenal
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>扩充战法：不再能从多个其他学派获得DC和CL</td></tr>
-      <tr><td>ExtraFeat
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>额外专长：只能选择一次</td></tr>
-      <tr><td>ExtraMythicAbility
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>额外神话能力：只能选择一次</td></tr>
-      <tr><td>MythicArmorFocus
-        </td><td>:heavy_check_mark:
-        </td><td>:x:
-        </td><td>修复神话护甲专攻对错误类型护甲触发的问题</td></tr>
-    <tr><td rowspan="4">BOSS和敌人修复<br>Bosses/Enemies</td>
-          <td>Deskari
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>德斯卡瑞：完善UI描述</td></tr>
-        <tr><td>StauntonVane
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>斯陶顿·卫恒拥有正确专长</td></tr>
-	 <tr><td>Anomaly
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>混乱心智正常生效</td></tr>
-        <tr><td>Balors
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>霸烙魔：修复斩首武器</td></tr>
-  <tr><td>圣教军模式<br>Crusade</td>
-    <td>Buildings - TrainingGrounds
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>训练场：修正伤害奖励</td></tr>
-  <tr><td rowspan="32">物品<br>Items</td>
-         <td>Armor - Haramaki
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>盔甲 - 腹卷：正确视为轻型护甲（原版视为无甲）</td></tr>
-        <tr><td>Armor - SingingSteel
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>盔甲 - 歌唱钢：正确生效</td></tr>
-        <tr><td>Equipment - AmuletOfQuickDraw
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>快速应敌护符：不再造成单独伤害实例</td></tr>
-	<tr><td>Equipment - ApprenticeRobe
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>学徒长袍：不再受到法师护甲影响时获得额外1AC </td></tr>
-        <tr><td>Equipment - AspectOfTheAsp
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>蛇相：修复生效 </td></tr>
-        <tr><td>Equipment - BaneOfSpirit
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>灵魂之灾：使用为自由动作</td></tr>
-	 <tr><td>Equipment - BoundOfPossibilityAeon
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>或然之缚（御衡）：加值匹配描述</td></tr>
-	<tr><td>Equipment - BracersOfArchery
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>神射护腕：修复效果</td></tr>
-        <tr><td>Equipment - FixScrollUMDDCs
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>使用魔法卷轴DC：现在等级正确改为 20 + 卷轴 CL </td></tr>
-        <tr><td>Equipment - FlawlessBeltOfPhysicalPerfection8CritIncrease
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>无瑕+8极致体能腰带：重击范围增加修复 </td></tr>
-        <tr><td>Equipment - HalfOfThePair
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>出双入对：效果生效判定优化</td></tr>
-        <tr><td>Equipment - HolySymbolofIomedae
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>艾奥梅黛神圣徽记：可以在存读档或切换区域时保留激活</td></tr>
-        <tr><td>Equipment - MagiciansRing
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>魔术师的戒指：现为 +2 DC</td></tr>
-        <tr><td>Equipment - ManglingFrenzy
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>凌虐狂怒：对血承狂暴也有效果</td></tr>
-        <tr><td>Equipment - MetamagicRods
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>物品 - 超魔权杖（默认关闭）</td></tr>
-        <tr><td>Equipment - NaturalWeaponsFinesse
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>现在所有天生武器都是娴熟武器</td></tr>
-	<tr><td>Equipment - ShapeshiftersHelm
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>变形者头盔：修复和化形师的互动</td></tr>
-        <tr><td>Equipment - StormlordsResolve
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>风暴领主的决意：现在可以立即关闭而不需等待1轮</td></tr>
-	<tr><td>Equipment - QuiverOfRosesThorns
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>玫瑰刺弹药箭筒：修复效果匹配描述</td></tr>
-        <tr><td>Weapons - BladeOfTheMerciful
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>慈悲之刃：防止多次触发伪攻击并过多触发武器特效</td></tr>
-	<tr><td>Weapons - DevastatingBlowFromAbove
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>居高夺命：防止多次触发伪攻击并过多触发武器特效</td></tr>
-        <tr><td>Weapons - EnergyBurst
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>元素附魔：修复各类元素爆附魔（焰爆）伤害计算</td></tr>
-	<tr><td>Weapons - EyeForAnEye
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>以眼还眼：防止多次触发伪攻击并过多触发武器特效</td></tr>
-        <tr><td>Weapons - Finnean
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>菲尼安：防止多次触发伪攻击并过多触发武器特效</td></tr>
-        <tr><td>Weapons - HonorableJudgement
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>高尚裁决：防止多次触发伪攻击并过多触发武器特效</td></tr>
-        <tr><td>Weapons - MusicOfDeath
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>死亡之音：修复效果</td></tr>
-        <tr><td>Weapons - Radiance
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>辉光：正确获得法术抗力</td></tr>
-        <tr><td>Weapons - SaiDamageType
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>十手：可以正确造成钝击伤害</td></tr>
-        <tr><td>Weapons - SoundOfTheVoid
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>虚空之声：修复效果</td></tr>
-        <tr><td>Weapons - TerrifyingTremble
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>惧颤：修复效果</td></tr>
-        <tr><td>Weapons - ThunderingBurst
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>武器附魔 - 鸣爆：修复伤害</td></tr>
-        <tr><td>Weapons - Vorpal
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>武器附魔 - 斩首：正确生效</td></tr>
-  <tr><td>烹饪<br>Cooking</td>
-    <td>ScreamingOmelet
-          </td><td>:heavy_check_mark:
-          </td><td>:x:
-          </td><td>尖叫煎蛋卷：正确获得每级2点生命值</td></tr>
-</table>
+**先看自己玩的流派。** 以下按 Base 2.6.18 的 UMM 菜单整理，点开分类可以查开关和配置键。
 
-<table>
-<tr><th colspan="2">新增内容列表</th></tr> 
-  <tr><td>基础能力</td>
-    <td>单手持用：在加载TableTopTweaks后，许多需要你空出一只手的能力*真的*需要你空出一只手。激活此能力以强制单手握持你的武器，你会因此只能将1倍调整值应用在伤害上而不是1.5倍。</td>
-  </tr>   
-  <tr><td rowspan="7">变体</td>
-      <td>Elemental Master 奥能师 - 元素大师</td></tr>
-  <tr><td>Metamagic Rager 血怒者 - 超魔狂怒者</td></tr>
-  <tr><td>Channeler Of The Unknown 牧师 - 熵化导能师</td></tr>
-  <tr><td>Blade Bound 魔战士 - 剑缚者</td></tr>
-  <tr><td>NatureFang 德鲁伊 - 自然之牙</td></tr>
-  <tr><td>Divine Commander 战斗祭司 - 圣战指挥官</td></tr>
-  <tr><td>Cauldron Witch 巫师 - 炼药巫师</td></tr>
-  <tr><td>巅峰</td>
-      <td>TTT新增，当一个角色在某一职业上达到20级可以选择一个巅峰奖励。部分巅峰只供特定职业选择，另外一些则为通用。<br>
-        原版游戏中已经有不少职业拥有所谓“20级大招”。在TTT中将其与巅峰进行了整合。你可以在选择巅峰时选择原有“20级大招”，但是如此你便不能选择其他巅峰奖励。<br>
-        <b>重要</b>：若角色通过变体更换了职业原本的“20级大招”，那么他也无法选择其他巅峰，这条规则对<b>其他MOD职业</b>同样适用<br>
-      <b>完化身心</b>：通用巅峰。角色属性总值增加8点。可以自由选择加点。<br>
-      <b>伟兽</b>：通用巅峰。拥有动物伙伴可以选择。动物伙伴的力量、敏捷、体质与智慧各增加4。<br>
-      <b>推陈出新</b>：通用巅峰。职业具有至少4个奖励战斗专长可以选择。再获得4个奖励战斗专长。<br>
-      其他职业还各自有不同的巅峰选择，例如法师可以获得额外法术位，在此不再一一列出。
-      </td></tr>  
-  <tr><td rowspan="7">职业特性</td>
-      <td>血承：Aberrant 异怪血承、Destined 命运血承</td></tr>
-  <tr><td>奥能技艺：Familiar 魔宠、Item Crafting 造物精通、Metamagic Knowledge 超魔学识、Quick Study 快速研读 </td></tr>
-  <tr><td>战士进阶防具训练：Armored Confidence 自信着甲、Armored Juggernaut 盔甲主宰、Armor Specialization 重甲掌握、Critical Deflection 重击偏转、Steel Headbutt 钢铁头槌</td></tr>
-  <tr><td>战士进阶武器训练：Defensive Weapon Training 防御式武器训练、 Focused Weapon 专注武器、Trained Grace 庖丁解牛、Trained Throw 精通投掷、Warrior Spirit 勇士之魂"</td> </tr>
-  <tr><td>魔战士奥秘：Broad Study 奥术扩展、Spell Blending 混合奥法 </td></tr>
-  <tr><td>游荡者天赋： Graceful Athlete 灵巧运动、Bleeding Attack 流血攻击、Emboldening Strike 鼓舞攻击</td></tr>    
-  <tr><td>狂暴之力： Greater Animal Fury 高等兽类冲动</td></tr>    
-  <tr><td rowspan="6">法术</td>
-      <td>Cloak of Winds 风之斗篷：敌方远程攻击受到惩罚</td></tr>
-  <tr><td>Long Arm 长臂咒：增加触及</td></tr>
-  <tr><td>Mage's Disjunction <b>法师裂解术</b>：无豁免驱散/过穿戴者意志豁免使得魔法物品失效，逆天</td></tr>
-  <tr><td>Shadow Enchantment 阴影惑控：幻术系模拟惑控</td></tr>
-  <tr><td>Shadow Enchantment Greater 高等阴影惑控：楼上的高级版</td></tr>
-  <tr><td>Stunning Barrier Greater 重型重创壁垒：防御法术</td></tr>
-  <tr><td rowspan="60">专长和职业特性</td>
-      <td>Metamagic (Burning Spell) 超魔（燃烧法术）：火酸法术附加持续伤害</td></tr>
-  <tr><td>Metamagic (Encouraging Spell) 超魔（激励法术）：增加士气加值</td></tr>
-  <tr><td>Metamagic (Flaring Spell) 超魔（闪耀法术）：火光电法术使敌人眩晕</td></tr>
-  <tr><td>Metamagic (Intensified Spell) 超魔（强化法术）：增加伤害骰数量上限</td></tr>
-  <tr><td>Metamagic (Piercing Spell) 超魔（法术穿刺）：降低对方有效法术抗力</td></tr>
-  <tr><td>Metamagic (Rime Spell) 超魔（霜冻法术）：寒冷法术纠缠敌人</td></tr>
-  <tr><td>Metamagic (Solid Shadows) 超魔（真实阴影）：提高阴影真实度</td></tr>
-  <tr><td>Metamagic (Elemental Spell) 超魔（元素魔法）：转变法术伤害类型</td></tr>
-  <tr><td>Ability Focus - Stunning Fist 能力专攻-震慑拳：提高震慑拳DC</td></tr>
-  <tr><td>Animal Ally 动物盟友：获得动物伙伴</td></tr>
-  <tr><td>Celestial Servant 天界仆从：动物伙伴获得天界模板</td></tr>
-  <tr><td>Dervish Dance 致命舞步：当你持有一把弯刀且另一手空置时，你用敏捷取代力量作为伤害调整值。此外你将弯刀视为刺击而非挥砍武器</td></tr>
-  <tr><td>Dispel Focus 解法专攻：尝试解除魔法时，在施法者等级检定上获得+2加值</td></tr>
-  <tr><td>Greater Dispel Focus 高等解法专攻：楼上再+2</td></tr>
-  <tr><td>Erastil's Blessing 猎手祝福：用感知取代敏捷作为用弓进行远程攻击的攻击调整值</td></tr>
-  <tr><td>Expanded Spell Kenning 扩充法术认知：你使用法术认知时，你还可以从德鲁伊或巫师法表中选取法术</td></tr>
-  <tr><td>Extra Arcana 额外魔战士奥秘</td></tr>
-  <tr><td>Extra Arcanist Exploit 额外奥能技艺</td></tr>
-  <tr><td>Extra Discovery 额外医学发现</td></tr>
-  <tr><td>Extra Hex 额外巫术</td></tr>
-  <tr><td>Extra Ki 额外气海池</td></tr>
-  <tr><td>Extra Mercy 额外救赎</td></tr>
-  <tr><td>Extra Reservoir 额外奥能点</td></tr>
-  <tr><td>Extra Revelation 额外启示</td></tr>
-  <tr><td>Extra Rogue Talent 额外游荡者天赋</td></tr>
-  <tr><td>Extra Slayer Talent 额外杀手绝技</td></tr>
-  <tr><td>Graceful Athlete 灵巧运动：敏捷代替力量做运动检定</td></tr>
-  <tr><td>Improved Channel 精通导能：导能DC+2</td></tr>
-  <tr><td><s>Lunge 突刺</s>原版已有</td></tr>
-  <tr><td>Lunging Spell Touch 法术突刺：增加近战接触触及范围</td></tr>
-  <tr><td>Magical Aptitude 奥法本能：知识(神秘)和使用魔法物品上获得加值</td></tr>
-  <tr><td>Mantis Style 螳螂拳：你获得一次震慑拳每日使用次数。当你使用螳螂拳流派架势时，你的震慑拳DC+2</td></tr>
-  <tr><td>Mantis Wisdom 六合拳劲：你可以将你的非武僧等级折半加上你的武僧等级来决定你的震慑拳效果。你使用螳螂拳流派架势时，你的震慑拳攻击骰有+2加值</td></tr>
-  <tr><td>Mantis Torment 螳螂铁刺：使用螳螂拳流派架势时，你的震慑拳DC+2</td></tr>
-  <tr><td>Mounted Skirmisher 骑乘散兵：如果坐骑在本回合移动的距离不超过它1个移动动作，你在本回合内仍然可以进行一次整轮攻击（原版本就可以，适合TTT改动）</td></tr>
-  <tr><td>Nature Soul 自然之魂：知识(自然)和察觉上获得加值</td></tr>
-  <tr><td>Two-Weapon Defense 双武器防御：双持武器提高AC</td></tr>
-  <tr><td>Quick Channel 快速导能：消耗两次导能次数，以移动动作引导能量</td></tr>
-  <tr><td>Quick Draw 快速拔刀：以自由动作切换或拔出武器</td></tr>
-  <tr><td>Quicken Blessing 迅捷祝福：选择你的一项祝福，你可以用迅捷动作开启这项祝福，消耗两次每日祝福次数</td></tr>
-  <tr><td>Riving Strike 奥能收割：给你的武器注入奥术力量时，你的攻击会使敌人豁免降低</td></tr>
-  <tr><td>Scholar 学者：知识(神秘)和知识(世界)上获得加值</td></tr>
-  <tr><td>Self-Sufficient 自给自足：学识(自然)和学识(宗教)上获得加值</td></tr>
-  <tr><td>Shingle Runner 短跑健将：运动和灵巧上获得加值</td></tr>
-  <tr><td>Greater Spell Specialization 高等法术专精：随意牺牲一个同环或更高环的法术位来自发施放你专精的法术</td></tr>
-  <tr><td>Stalwart 坚毅：使用防御式攻击或寓守于攻时，你可以失去其AC加值，代之以获得等量的Dr</td></tr>
-  <tr><td>Improved Stalwart 精通坚毅：从坚毅获得的Dr翻倍但有上限</td></tr>
-  <tr><td>Trick Riding 诡计骑手：增加骑乘战斗可用次数</td></tr>
-  <tr><td>Undersized Mount 灵巧骑术：可以骑同体型生物</td></tr>
-  <tr><td>Varisian Tattoo 瓦里西安纹身：学派CL+1</td></tr>
-  <tr><td>Armor Mastery Feats - Intense Blows 盔甲掌握 - 强力冲击：猛力攻击提高自身CMD</td></tr>
-  <tr><td>Armor Mastery Feats - Knocking Blows 盔甲掌握 - 震撼冲击：猛力攻击降低对方CMD</td></tr>
-  <tr><td>Armor Mastery Feats - Secured Armor 盔甲掌握 - 护心盔甲：概率抵消重击或者偷袭，和护命叠加</td></tr>
-  <tr><td>Armor Mastery Feats - Sprightly Armor 盔甲掌握 - 轻快盔甲：盔甲的增强加值作为加值加到你的先攻检定</td></tr>
-  <tr><td>Defended Movement 谨慎移动：提高对借机攻击AC</td></tr>
-  <tr><td>Stumbling Bash 衰弱盾击：盾击降低对方AC</td></tr>
-  <tr><td>Toppling Bash 倾覆盾击：盾击附带绊摔</td></tr>
-  <tr><td>Tower Shield Specialist 塔盾专家：减少塔盾处罚</td></tr>  
-  <tr><td>Arcane Discoveries 奥术发现（法师）：Alchemical Affinity 炼金亲和、Idealize 理想化、Knowledge Is Power 知识就是力量、Opposition Research 禁制研究、Yuelral's Blessing 约尔拉的赐福</td></tr>   
-  <tr><td>Magic Trick (Fireball) 魔术技法（火球）</td></tr>  	
-  <tr><td rowspan="1">新物品</td>
-     <td>新增超魔对应的超魔权杖（商人购买）</td></tr>  
-  <tr><td rowspan="10">神话专长</td>
-      <td>Cleave (Mythic) 顺势斩（神话）：原版顺势斩效果（TTT砍了原版的顺势斩和终势斩）</td></tr>
-  <tr><td>Critical Focus (Mythic) 重击专攻（神话）：自动确认对非神话对手的重击威胁，护命类需要确认2次</td></tr> 
-  <tr><td>Combat Expertise (Mythic) 寓守于攻（神话）：寓守于攻获得额外两点AC的闪避加值</td></tr> 
-  <tr><td>Combat Reflexes (Mythic) 战斗反射（神话）：每轮可以进行借机攻击的次数没有上限</td></tr> 
-  <tr><td>Intimidating Prowess (Mythic) 威逼（神话）：威吓检定获得等同神话阶层的加值</td></tr> 
-  <tr><td>Manyshot (Mythic) 多重射击（神话）：第一次和第二次攻击中都触发多重射击专长的效果</td></tr> 
-  <tr><td>Shatter Defenses (Mythic) 神话粉碎防御：受到你的粉碎防御影响的敌人对所有攻击视为措手不及</td></tr> 
-  <tr><td>Two-Weapon Defense (Mythic) 双武器防御（神话）：双武器防御额外附加你的武器中增强加值较高者的增强加值作为盾牌AC</td></tr> 
-  <tr><td>Warrior Priest (Mythic) 信仰战士（神话）：你在先攻和专注上获得神话等级一半的加值</td></tr> 
-  <tr><td>Titan Strike 泰坦之力：徒手攻击的伤害骰提升一级。此外，你在你的所有战技检定和震慑拳的DC上附加你的对手的体型比中型大的级数作为加值</td></tr>   
-  <tr><td rowspan="25">神话能力</td>
-      <td>Abundant Blessing 无穷祝福</td></tr>
-  <tr><td>Abundant Bombs 无穷炸弹</td></tr>
-  <tr><td>Abundant Lay On Hands 无穷圣疗</td></tr>
-  <tr><td>Abundant Incense 无穷调香</td></tr>
-  <tr><td>Abundant Fervor 无尽热诚</td></tr>
-  <tr><td>Abundant Spell Kenning 充裕法术认知</td></tr>
-  <tr><td>Armored Might 超凡护甲：提高盔甲AC</td></tr>
-  <tr><td>Armor Master 神话护甲大师(重甲)：完全忽略重甲处罚</td></tr>
-  <tr><td>Enhanced Blessings 强效祝福：祝福的持续时间翻倍</td></tr>
-  <tr><td>Favorite Metamagic 偏好超魔（增加可选种类）</td></tr>
-  <tr><td>Harmonious Mage 奥术调谐：准备对立学派的法术不再需要额外一个法术槽</td></tr>
-  <tr><td>Impossible Blessing 奇迹祝福：获得一项额外祝福，忽略先决条件</td></tr>
-  <tr><td>Impossible Speed 非凡神速：提高移动速度</td></tr>
-  <tr><td>Mounted Maniac 疯狂骑手：骑乘冲锋时对周围30尺的所有敌人尝试打击士气</td></tr>
-  <tr><td>Mythic Spell Combat 神话法术战斗：魔战士可以用任何道途法术书的法术施展法术战斗</td></tr>
-  <tr><td>Precision Critical 精准重击：当你确认一次重击，将所有精准伤害的伤害骰乘二</td></tr>
-  <tr><td>Second Patron 第二庇护主</td></tr>  
-  <tr><td>Maximized Critical 极效重击：每当你进行一次重击时，武器的伤害结果永远是你可以掷出的最大值</td></tr>
-  <tr><td>Adamantine Mind 精金意志</td></tr>
-  <tr><td>Eldritch Breach 冲击魔障：当你尝试进行施法者等级检定来解除效果或克服法术抗力时，掷两次并取较高的结果。</td></tr>
-  <tr><td>Elemental Bond 元素联结：对某个元素的法术增加施法者等级并获得对应抗性</td></tr>
-  <tr><td>Energy Conversion 能量转换：转换法术元素类型</td></tr>
-  <tr><td>Mythic Bond 神话羁绊：加强游侠羁绊效果</td></tr>
-  <tr><td>Arcane Metamastery 奥术超魔熟稔：10轮内自动运用一个不超过2级的超魔</td></tr>
-  <tr><td>Greater Arcane Metamastery 高等奥术超魔熟稔：奥术超魔熟稔允许的超魔等级提升到4</td></tr>
-  <tr><td rowspan="1">背景</td>
-         <td>Lecturer 讲师： 将知识（世界）和沟通加入本职技能列表，并可以用智力取代魅力进行沟通检定</td></tr>         
-  <tr><td rowspan="4">额外种族替换特性</td>
-      <td>矮人：Stoutheart 坚定、Stoic Negotiator 坚毅谈判者</td></tr>
-  <tr><td>精灵： Fierani 菲拉尼、Arcane Focus 奥术专攻、Long Limbed 长跑者、Moon Kissed 月吻者、Vigilance 警觉</td></tr>
-  <tr><td>侏儒： Artisan 艺术家、Keen 敏锐、Fell Magic 凶狠魔法、Utilitarian Magic 实用主义魔法、Inquisitive 好奇、Nosophobia 恐惧症</td></tr>
-  <tr><td>半身人： Bruiser 粗鲁、Blessed 受祝福者、Secretive Survivor 秘密求生者、Underfoot 低位防守</td></tr>
-</table>
++ **骑乘近战**先看「基础规则修复 → 骑乘动作」。开着这项时，坐骑移动后就不能随便打整轮了。想边走边打，可以再看「新增内容 → 专长 → 骑乘散兵」。
++ **法系**先看「基础规则修复」里的超魔、体型和变形，再看「法术」与「神话专长」。甄选不能套在持续生效的法术上，扩充战法也不能靠堆多个学派的专攻抬高同一个学派的DC。
++ **纯职**可以直接看「替代巅峰能力」和自己职业下面的改动。想找新变体、专长、法术和神话能力，跳到[新增内容](#ttt-added)。
++ **道途**在规则修复里能看到一部分。想查爱乌、御衡凝视或诡计大师的整套改动，再看 [TTT 神话扩展](#TabletopTweaks-Reworks)。
+
+按 <kbd>Ctrl</kbd> + <kbd>F10</kbd> 打开 UMM，进入 Tabletop Tweaks Base。改动需重启游戏才生效。表中「默认」按全新安装的配置填写，「房规」是作者标出的自订规则。关掉整组后，组内开关不会生效。「默认关闭后续新增的选项」只影响更新时新出现的项目。
+
+**规则修复（Fixes）**
+
+<details>
+<summary><b>基础规则修复</b> Base Fixes（42）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 能力目标限制 | `AbilityTargeting` | 开 | — | 修复选择目标时忽略能力限制的问题。 |
+| 持续范围效果重复触发 | `AreaOfEffectDoubleTrigger` | 开 | — | 修复持续范围效果在施放时额外结算一轮的问题。 |
+| 状态检视器 | `BuffInspector` | 开 | — | 修正检视器显示的实际生效状态。 |
+| 致命一击 | `CoupDeGrace` | 开 | — | 致命一击的豁免DC改为根据实际伤害计算。 |
+| 伤害减免 | `DamageReductionRework` | 开 | — | 除非另有说明，大多数伤害减免不再叠加。 |
+| 多类型伤害与易伤 | `DamageVulnerability` | 开 | — | 易伤现在能正确作用于包含多种伤害类型的伤害。 |
+| 替代骰显示 | `DiceReplacementUI` | 开 | — | 调整被替换的掷骰结果的显示方式。 |
+| 战后保留无限能力 | `DisableAfterCombatDeactivationOfUnlimitedAbilities` | 开 | — | 已变为无限使用的能力可在战斗结束后保持开启。 |
+| 限制随机应变叠加 | `DisableCannyDefenseStacking` | 开 | — | 剑圣和决斗家的随机应变不再叠加AC加值。 |
+| 限制天生防御叠加 | `DisableNaturalArmorStacking` | 开 | — | 除非明确允许，天生防御加值不再叠加。天生防御与天生防御增强加值仍可叠加。 |
+| 变形压制体型法术 | `DisablePolymorphSizeStacking` | 开 | — | 变形生效期间压制非变形法术造成的体型变化。 |
+| 限制变形叠加 | `DisablePolymorphStacking` | 开 | — | 同一时间只能有一种变形效果生效。 |
+| 限制体型叠加 | `DisableSizeStacking` | 开 | — | 同一时间只能有一种体型效果生效，其余效果受到压制，但不会移除。 |
+| 提示中显示法术书 | `DisplaySpellbookInTooltips` | 开 | — | 在法术提示中显示所属法术书。 |
+| 动态装备名称 | `DynamicItemNaming` | 开 | — | 武器和护甲获得额外附魔时，名称随之改变。 |
+| 显示临时附魔 | `DynamicItemNamingTemporary` | 关 | — | 装备名称中也显示临时附魔的名称。 |
+| 附魔来源明细 | `EnchantmentModifiersBreakdown` | 开 | — | 物品提示中更清楚地列出附魔来源。 |
+| 专长列表 | `FeatSelections` | 开 | — | 战士战斗专长等限定列表现在包含该类型的所有专长。 |
+| 背景加值 | `FixBackgroundModifiers` | 开 | 是 | 背景提供的技能和攻击加值改为特性加值。 |
+| 读档保留施法者 | `FixBuffCasterOnSaveLoad` | 开 | — | 读档后正确记录增益效果的施法者。 |
+| 隐蔽检定 | `FixConcealment` | 开 | — | 修复隐形产生的隐蔽检定。 |
+| 重击确认 | `FixCriticalConfirmation` | 开 | — | 重击确认检定掷出自然20时必定成功。 |
+| 天赋加值与先决条件 | `FixInherentBonuses` | 开 | — | 判断是否满足专长先决条件时计入天赋加值。 |
+| 天赋加值与技能点 | `FixInherentSkillpoints` | 开 | — | 智力的天赋加值也会提供额外技能点。 |
+| 武僧AC名称 | `FixMonkAcBonusNames` | 开 | — | 修正界面中武僧AC加值的名称。 |
+| 骑乘冲锋用矛 | `FixMountedLongspearModifer` | 开 | — | 骑乘冲锋时使用矛类武器可造成额外伤害。 |
+| 神话法术位显示 | `FixMythicSpellbookSlotsUI` | 开 | — | 修复神话法术书错误提示施法属性不足的问题。 |
+| 预施法等级 | `FixPrebuffCasterLevels` | 开 | — | 修正敌人预先获得的增益效果的施法者等级。 |
+| 成长表显示 | `FixProgressionDisplay` | 开 | — | 成长表不再显示角色无法获得的能力。 |
+| 幽影法术 | `FixShadowSpells` | 开 | — | 所有效果均将幽影法术视为幻术学派法术。 |
+| 体型变化上下限 | `FixSizeShiftLimits` | 开 | — | 允许体型在超微型至超巨型的完整范围内变化，主要影响极度缩小效果。 |
+| 武器增强加值 | `FixWeaponEnhancmentBonusModifiers` | 开 | — | 分开处理武器本身与其他来源的增强加值。 |
+| 法术增效重复结算 | `MetamagicBolsterDoubleDiping` | 开 | — | 同一法术只结算一次法术增效。 |
+| 超魔叠加 | `MetamagicStacking` | 开 | — | 法术极效不再将法术强效产生的额外伤害骰取最大值。 |
+| 骑乘动作 | `MountedActions` | 开 | — | 坐骑因移动而不能整轮攻击时，骑手的近战整轮攻击也受限。主手为远程武器或拥有骑乘散兵时例外。 |
+| 反胃描述符 | `NauseatedDescriptors` | 开 | — | 移除反胃的妨碍移动描述符。 |
+| 豁免日志明细 | `SavingThrowCombatLogBreakdowns` | 开 | — | 战斗日志的豁免明细中计入基础属性提供的加值。 |
+| 选择框大小 | `SelectionHitboxFix` | 开 | — | 调整选择框随体型变化的比例，避免选择框过大。 |
+| 法术甄选限制 | `SelectiveMetamagicNonInstantaneous` | 开 | — | 只有持续时间为立即的法术可以应用法术甄选。 |
+| 法术免疫 | `SpellImmunity` | 开 | — | 无视法术抗力不再同时无视所有法术免疫。 |
+| 恍惚描述符 | `StaggeredDescriptors` | 开 | — | 移除恍惚的妨碍移动描述符。 |
+| 被压制的状态 | `SuppressedBuffUI` | 开 | — | 调整受压制状态的显示方式。 |
+
+</details>
+
+<details>
+<summary><b>御衡者</b> Aeon（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 御衡者剥夺神话 | `AeonDemythication` | 开 | — | 修复剥夺神话未能压制神话效果的问题。 |
+| 十阶免疫 | `AeonTenthLevelImmunities` | 开 | — | 对抗混乱敌人时，豁免自动掷出自然20，并无视混乱角色的能量免疫。 |
+| 秩序之力 | `PowerOfLaw` | 开 | — | 修复与重掷效果的交互。 |
+
+</details>
+
+<details>
+<summary><b>灵使</b> Azata（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 固守之歌 | `SongOfCourageousDefender` | 开 | — | 重新实现固守之歌，使其正常生效。 |
+
+</details>
+
+<details>
+<summary><b>恶魔</b> Demon（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 爆燃魔相 | `BrimorakAspect` | 开 | — | 现在能正确作用于所有法术。 |
+
+</details>
+
+<details>
+<summary><b>巫妖</b> Lich（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 死亡冲击 | `DeathRush` | 开 | — | 防止死亡冲击生成多次虚假攻击，导致武器效果重复触发。 |
+| 合并法术书 | `SpellbookMerging` | 开 | — | 自然法师可以与巫妖合并法术书。 |
+
+</details>
+
+<details>
+<summary><b>诡计大师</b> Trickster（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 使用魔法装置2 | `UseMagicDevice2` | 开 | — | 诡计大师的使用魔法装置2可以无视装备的职业和阵营限制。 |
+
+</details>
+
+<details>
+<summary><b>替代巅峰能力</b> Alternate Capstones（27）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 炼金术士 | `Alchemist` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 奥能师 | `Arcanist` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 野蛮人 | `Barbarian` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 吟游诗人 | `Bard` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 血怒者 | `Bloodrager` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 骑将 | `Cavalier` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 牧师 | `Cleric` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 德鲁伊 | `Druid` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 奥法后继者 | `EldritchScion` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 战士 | `Fighter` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 猎人 | `Hunter` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 审判官 | `Inquisitor` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 操念使 | `Kineticist` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 魔战士 | `Magus` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 武僧 | `Monk` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 先知 | `Oracle` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 圣武士 | `Paladin` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 游侠 | `Ranger` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 游荡者 | `Rogue` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 萨满 | `Shaman` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 化形师 | `Shifter` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 歌者 | `Skald` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 杀手 | `Slayer` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 术士 | `Sorcerer` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 战斗祭司 | `Warpriest` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 巫师 | `Witch` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+| 法师 | `Wizard` | 开 | — | 为该职业启用可替换的巅峰能力。 |
+
+</details>
+
+<details>
+<summary><b>炼金术士</b> Alchemist（8）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 解除炸弹 | `DispelingBombs` | 开 | — | 每次只解除一个增益效果。 |
+| 基础职业 · 诱变剂叠加 | `MutagenStacking` | 开 | — | 同一时间只能有一种诱变剂生效。 |
+| 掷弹兵 · 调制药水 | `BrewPotions` | 开 | — | 移除此变体的调制药水能力。 |
+| 掷弹兵 · 毒素抗性 | `PoisonResistance` | 开 | — | 移除此变体的毒素抗性。 |
+| 调香师 · 精通熏香 | `ImprovedIncense` | 开 | — | 修正选取将范围扩大至30尺的科研发现后的加值计算。 |
+| 调香师 · 神圣熏香 | `SacredIncense` | 开 | — | 改为施加真正的恶心和反胃状态。 |
+| 调香师 · 浓雾 | `ThickFog` | 开 | — | 将隐蔽来源由幻术改为雾气。 |
+| 活体解剖师 · 科研发现 | `Discoveries` | 开 | — | 从可选科研发现中移除无效的游荡者天赋。 |
+
+</details>
+
+<details>
+<summary><b>奥能师</b> Arcanist（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 重复准备 | `EnableMultipleMemorization` | 开 | — | 允许以不同超魔组合多次准备同一法术。 |
+| 基础职业 · 准备法术界面 | `PreparedSpellUI` | 开 | — | 奥能师法术书改用准备施法者的界面。 |
+
+</details>
+
+<details>
+<summary><b>野蛮人</b> Barbarian（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 动物之怒 | `AnimalFury` | 开 | — | 变形时也能使用动物之怒。 |
+| 基础职业 · 野兽图腾 | `BeastTotem` | 开 | — | 修正野兽图腾属性加值的显示名称。 |
+| 基础职业 · 致残猛击 | `CripplingBlows` | 开 | — | 狂暴时致残猛击正常生效。 |
+| 基础职业 · 毁灭猛击 | `WreckingBlows` | 开 | — | 狂暴时毁灭猛击正常生效。 |
+
+</details>
+
+<details>
+<summary><b>血怒者</b> Bloodrager（11）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 深渊血怒 | `AbyssalBloodrage` | 开 | — | 修复深渊血怒未提供攻击和伤害加值的问题。 |
+| 基础职业 · 壮硕魔躯 | `AbyssalBulk` | 开 | — | 狂暴结束时不再解除原有的变巨术。 |
+| 基础职业 · 奥术血怒 | `ArcaneBloodrage` | 开 | — | 重新设计奥术血脉血怒者的能力界面。 |
+| 基础职业 · 施法者克星 | `CastersBane` | 开 | — | 启用奥术血脉血怒者的巅峰能力施法者克星。 |
+| 基础职业 · 扰法血怒 | `DisruptiveBloodrage` | 开 | — | 为奥术血脉血怒者启用扰法血怒。 |
+| 基础职业 · 法术书 | `Spellbook` | 开 | — | 修正施法成长，避免过早满足施法相关的先决条件。 |
+| 基础职业 · 临时生命值 | `TemporaryHitPoints` | 开 | — | 拥有无限狂暴时，按血怒者而非野蛮人的资源计算临时生命值。 |
+| 原怒者 · 修复狂暴之力 | `FixBrokenRagePowers` | 开 | — | 使所有狂暴之力都能在血怒时生效。 |
+| 原怒者 · 额外狂暴之力资格 | `RagePowerFeatQualifications` | 开 | — | 原怒者不再满足额外狂暴之力专长的先决条件。 |
+| 自新魔士 · 伤害减免 | `DamageReduction` | 开 | — | 将伤害减免修正为由善良武器克服。 |
+| 自新魔士 · 憎恨邪恶 | `HatredAgainstEvil` | 开 | — | 修正憎恨邪恶的加值。 |
+
+</details>
+
+<details>
+<summary><b>骑将</b> Cavalier（7）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 骑将灵巧 | `CavalierMobility` | 开 | — | 骑乘时进行灵巧检定无视防具检定减值。 |
+| 基础职业 · 坐骑选择 | `CavalierMountSelection` | 开 | — | 小型骑将可选择狼作为坐骑。 |
+| 基础职业 · 强劲冲锋 | `MightyCharge` | 开 | — | 可同时选择摔绊和冲撞。 |
+| 基础职业 · 鸡蛇骑士团挑战 | `OrderOfTheCockatriceChallenge` | 开 | — | 骑手和坐骑同时威胁目标时也能获得加值。 |
+| 基础职业 · 星辰骑士团的召唤 | `OrderOfTheStarCalling` | 开 | — | 加值实际参与计算，不再仅显示在界面上。 |
+| 基础职业 · 至高冲锋 | `SupremeCharge` | 开 | — | 使用新的冲锋伤害机制，至高冲锋的额外伤害不再重击。 |
+| 近卫骑兵 · 穿透冲锋 | `TransfixingCharge` | 开 | — | 使用新的冲锋伤害机制，穿透冲锋的额外伤害不再重击。 |
+
+</details>
+
+<details>
+<summary><b>牧师</b> Cleric（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 荣耀领域 | `GloryDomain` | 开 | — | 荣耀领域不再直接为魅力属性提供无类型加值。 |
+
+</details>
+
+<details>
+<summary><b>战士</b> Fighter（6）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 进阶防具训练 | `AdvancedArmorTraining` | 开 | — | 战士可以用进阶防具训练代替防具训练等级的提升。 |
+| 基础职业 · 进阶武器训练 | `AdvancedWeaponTraining` | 开 | — | 正确检查武器训练的先决条件。 |
+| 基础职业 · 双手武器训练 | `TwoHandedWeaponTraining` | 开 | — | 双手武器战士的武器训练视为正常的武器训练。 |
+| 基础职业 · 徒手武器训练 | `UnarmedWeaponTraining` | 开 | — | 徒手攻击归入近身武器组。 |
+| 基础职业 · 武器训练叠加 | `WeaponTrainingStacking` | 开 | — | 不同武器组的训练加值不再叠加。 |
+| 双手武器战士 · 进阶武器训练 | `AdvancedWeaponTraining` | 开 | — | 双手武器战士可选取进阶武器训练专长。 |
+
+</details>
+
+<details>
+<summary><b>猎人</b> Hunter（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 神性猎手 · 异界伙伴 | `OtherworldlyCompanion` | 开 | — | 修复天界和炼狱模板提供无限次制裁的问题。 |
+
+</details>
+
+<details>
+<summary><b>魔战士</b> Magus（9）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 战士训练 | `FighterTraining` | 开 | — | 战士训练仅用于判定专长资格。 |
+| 基础职业 · 元素爆发附魔叠加 | `FixBurstStacking` | 开 | — | 同一元素的普通附魔和爆发附魔不能同时添加。 |
+| 基础职业 · 法术战斗与法术变体 | `SpellCombatAbilityVariants` | 开 | — | 法术战斗支持任意门等带有多个选项的法术。 |
+| 基础职业 · 立即关闭法术战斗 | `SpellCombatDisableImmediatly` | 开 | — | 关闭法术战斗立即生效，无需等到下一轮。 |
+| 基础职业 · 法术战斗的法术书限制 | `SpellCombatSpellbookRestrictions` | 开 | — | 法术战斗仅限魔战士法术书中的法术。 |
+| 奥法后继者 · 战士训练 | `FighterTraining` | 开 | — | 战士训练仅用于判定专长资格。 |
+| 巫战士 · 法术 | `Spells` | 开 | — | 补齐奖励法术中缺少的诅咒法术。 |
+| 剑圣 · 战士训练 | `FighterTraining` | 开 | — | 战士训练仅用于判定专长资格。 |
+| 剑圣 · 完美重击 | `PerfectCritical` | 开 | — | 完美重击消耗的奥法池点数从1点提高至2点。 |
+
+</details>
+
+<details>
+<summary><b>武僧</b> Monk（5）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 震慑拳描述符 | `StunningFistDescriptors` | 开 | — | 修复自身免疫相应效果时无法发动震慑拳的问题。 |
+| 基础职业 · 震慑拳变体 | `StunningFistVarriants` | 开 | — | 补齐武僧在12、16和20级获得的震慑拳变体。 |
+| 鳞甲之拳 · 龙之怒 | `DraconicFury` | 开 | — | 改用解放武僧的等级成长。 |
+| 鳞甲之拳 · 震慑拳 | `FixStunningStrike` | 开 | — | 改用通用版震慑拳。 |
+| 禅宗射手 · 极意击 | `PerfectStrike` | 开 | — | 禅宗射手达到10级后，极意击由掷2个骰改为掷3个骰。 |
+
+</details>
+
+<details>
+<summary><b>先知</b> Oracle（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 自然低语与武僧AC | `NaturesWhisperMonkStacking` | 开 | — | 自然低语不再与鳞甲之拳的AC加值叠加。拥有鳞甲之拳能力时，计算AC仍用敏捷，不以魅力替代。 |
+| 基础职业 · 启示：燃烧魔法 | `RevelationBurningMagic` | 开 | — | 按桌面规则修正机制与伤害。 |
+| 基础职业 · 启示：冻结法术 | `RevelationFreezingSpells` | 开 | — | 按桌面规则修正生效机制。 |
+
+</details>
+
+<details>
+<summary><b>圣武士</b> Paladin（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 神圣坐骑智力 | `DivineMountIntelligence` | 开 | — | 神圣坐骑的智力至少为6。 |
+| 基础职业 · 神圣坐骑模板 | `DivineMountTemplate` | 开 | — | 补齐圣武士坐骑在9级获得的模板能力。 |
+| 基础职业 · 制裁攻击加值 | `SmiteAttackBonus` | 开 | — | 破邪斩、破乱斩和正义烙印的攻击加值不再叠加。 |
+
+</details>
+
+<details>
+<summary><b>游侠</b> Ranger（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 宿敌 | `FavoredEnemy` | 开 | — | 宿敌（异界生物）涵盖所有恶魔。已有特定恶魔宿敌的角色可继续提升相应选项，效果与选择异界生物相同。其他角色不能再选细分恶魔类别。 |
+| 谍报专家 · 寻找陷阱 | `Trapfinding` | 开 | — | 寻找陷阱为察觉和巧手提供加值。 |
+
+</details>
+
+<details>
+<summary><b>游荡者</b> Rogue（6）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 解除攻击 | `DispellingAttack` | 开 | — | 修正解除检定的施法者等级，并防止误解除减益效果。 |
+| 基础职业 · 游荡者天赋选择 | `RogueTalentSelection` | 开 | — | 同一天赋不能重复选择。 |
+| 基础职业 · 寻找陷阱 | `Trapfinding` | 开 | — | 寻找陷阱为察觉和巧手提供加值。 |
+| 奥法暴徒 · 游荡者天赋成长 | `RogueTalentProgression` | 开 | — | 将2级获得的游荡者天赋移至4级。 |
+| 奥法暴徒 · 偷袭成长 | `SneakAttackProgression` | 开 | — | 移除1级获得的偷袭骰。 |
+| 林妖诡术师 · 妖精诡术 | `FeyTricks` | 开 | — | 妖精诡术包含全部游荡者天赋。 |
+
+</details>
+
+<details>
+<summary><b>萨满</b> Shaman（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 缓解巫术 | `AmelioratingHex` | 开 | — | 压制对应效果，不再提供完全免疫。 |
+
+</details>
+
+<details>
+<summary><b>化形师</b> Shifter（6）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 化形师利爪 | `ShifterClaws` | 开 | — | 修正化形师利爪与偷袭的交互。 |
+| 鹫心化形师 · 战士训练 | `FighterTraining` | 开 | — | 鹫心化形师仅在判断专长先决条件时视为战士。 |
+| 鹫心化形师 · 允许玩家选择 | `PlayerUsable` | 开 | — | 创建角色时可选此变体。 |
+| 荒野塑像 · 甲片护身 | `ArmorPlating` | 开 | — | 修复同时选取多个变体时的交互问题。 |
+| 荒野塑像 · 大地之心 | `HeartOfEarth` | 开 | — | 修复同时选取多个变体时的交互问题。 |
+| 荒野塑像 · 石爪打击 | `StoneclawStrike` | 开 | — | 修复同时选取多个变体时的交互问题。 |
+
+</details>
+
+<details>
+<summary><b>歌者</b> Skald（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 法术认知 | `SpellKenning` | 开 | — | 启用法术认知能力。 |
+| 战歌贵胄 · 战斗技艺选择 | `BattleProwessSelection` | 开 | — | 补齐可选的狂暴之力。 |
+
+</details>
+
+<details>
+<summary><b>杀手</b> Slayer（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 寻找陷阱 | `Trapfinding` | 开 | — | 寻找陷阱为察觉和巧手提供加值。 |
+
+</details>
+
+<details>
+<summary><b>术士</b> Sorcerer（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 龙族血脉说明 | `DraconicBloodlineDescriptions` | 开 | — | 修正血脉奥法说明，使其符合实际效果。 |
+| 基础职业 · 元素血脉说明 | `PatchElementalBloodlineDescriptions` | 开 | — | 在升级界面正确显示血脉奥法的名称和说明。 |
+| 混血术士 · 混血缺陷 | `Drawbacks` | 开 | — | 混血术士的意志豁免承受原本遗漏的-2减值。 |
+
+</details>
+
+<details>
+<summary><b>战斗祭司</b> Warpriest（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 战士训练 | `FighterTraining` | 开 | — | 战斗祭司的战士训练仅用于判定专长资格。 |
+| 基础职业 · 战争祝福 | `WarBlessing` | 开 | — | 修正发动战争祝福所需的动作类型。 |
+
+</details>
+
+<details>
+<summary><b>巫师</b> Witch（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 基础职业 · 敏捷庇护主 | `AgilityPatron` | 开 | — | 16级获得群体动物变形，18级获得形体变化。 |
+| 基础职业 · 缓解巫术 | `AmelioratingHex` | 开 | — | 压制对应效果，不再提供完全免疫。 |
+| 基础职业 · 强效缓解巫术 | `MajorAmelioratingHex` | 开 | — | 压制对应效果，不再提供完全免疫。 |
+
+</details>
+
+<details>
+<summary><b>奥法骑士</b> Eldritch Knight（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 多样训练（战士） | `DiverseTrainingFighter` | 开 | — | 多样训练的战士等级仅适用于专长。 |
+| 多样训练（奥术） | `PatchDiverseTrainingArcane` | 开 | — | 多样训练也计入奥术职业。 |
+
+</details>
+
+<details>
+<summary><b>地狱骑士</b> Hellknight（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 五誓 | `PentamicFaith` | 开 | — | 五誓要求加入神爪骑士团，无需选择神爪作为信仰。 |
+
+</details>
+
+<details>
+<summary><b>博学士</b> Loremaster（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 先决条件 | `Prerequisites` | 开 | — | 按桌面规则收紧进阶先决条件。 |
+| 施法成长 | `SpellProgression` | 开 | — | 1级即获得施法成长，已有角色不追溯补发。 |
+| 法术秘闻 | `SpellSecrets` | 开 | — | 启用法术秘闻。 |
+| 诡计大师诡计 | `TricksterTricks` | 开 | — | 从战斗专长列表中移除诡计大师的诡计。 |
+
+</details>
+
+<details>
+<summary><b>寒冬巫师</b> Winter Witch（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 寒冰血肉 | `ColdFlesh` | 开 | — | 寒冬巫师获得随等级提高的寒冷抗力，巅峰时免疫寒冷。 |
+| 异界严寒 | `UnearthlyCold` | 开 | — | 正确计入超魔效果和额外伤害。 |
+| 超然酷寒 | `UnnaturalCold` | 开 | — | 寒冬巫师可无视目标一半的寒冷抗力。 |
+| 巫师等级成长 | `WitchProgression` | 开 | — | 判断专长先决条件时，寒冬巫师等级计入巫师等级。 |
+
+</details>
+
+<details>
+<summary><b>法术</b> Spells（77）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 绝对指令 | `AbsoluteOrder` | 开 | — | 与命令术一致，添加强迫描述符。 |
+| 深渊风暴 | `AbyssalStorm` | 开 | — | 豁免成功不再使伤害减半，法术也不再杀死施法者。 |
+| 酸液之啮 | `AcidMaw` | 开 | — | 修复攻击时重复触发伤害的问题。 |
+| 动物异变 | `AnimalGrowth` | 开 | — | 修复对动物伙伴不生效的问题。 |
+| 自信之心 | `BelieveInYourself` | 开 | — | 修正自信之心的加值。 |
+| 高等降咒 | `BestowCurseGreater` | 开 | — | 施加高等诅咒而非普通诅咒。 |
+| 黑洞 | `BlackHole` | 开 | — | 修正提示中的持续时间和豁免说明。 |
+| 破除魔咒 | `BreakEnchantment` | 开 | — | 不再解除友方增益。 |
+| 链状闪电 | `ChainLightning` | 开 | — | 计算伤害骰时施法者等级上限为20。 |
+| 命令术 | `Command` | 开 | — | 按桌面规则补齐法术描述符。 |
+| 高等命令术 | `CommandGreater` | 开 | — | 按桌面规则补齐法术描述符。 |
+| 腐化魔法 | `CorruptMagic` | 开 | — | 与其他解除法术一致，对所有增益共用一次解除检定。 |
+| 圣战之刃 | `CrusadersEdge` | 开 | — | 反胃效果仅在重击时触发。 |
+| 清澈心灵 | `CrystalMind` | 开 | — | 修正提示中的持续时间。 |
+| 防死结界 | `DeathWard` | 开 | — | 压制已有的负向等级。 |
+| 高等解除魔法 | `DispelMagicGreater` | 开 | — | 每4个施法者等级仅解除1个增益，不再解除全部增益。 |
+| 回声定位 | `Echolocation` | 开 | — | 不再导致目盲。 |
+| 坚垒法令 | `EdictOfImpenetrableFortress` | 开 | — | 修正提示中的持续时间。 |
+| 无敌法令 | `EdictOfInvulnerability` | 开 | — | 修正提示中的持续时间。 |
+| 无阻法令 | `EdictOfNonresistance` | 开 | — | 修正提示中的持续时间和豁免说明，添加影响心智和强迫描述符。 |
+| 刚毅法令 | `EdictOfPerseverance` | 开 | — | 修正持续时间提示，使压制效果更可靠。 |
+| 预定法令 | `EdictOfPredetermination` | 开 | — | 修正提示中的持续时间。 |
+| 报复法令 | `EdictOfRetaliation` | 开 | — | 修正提示中的持续时间。 |
+| 秩序化身 | `EmbodimentOfOrder` | 开 | — | 修正提示中的持续时间。 |
+| 实力均分 | `EqualForce` | 开 | — | 修正提示中的持续时间。 |
+| 烈阳之眼 | `EyeOfTheSun` | 开 | — | 修正伤害数值。 |
+| 繁花原野 | `FieldOfFlowers` | 开 | — | 施加繁花原野自身的减益，不再误用烦扰植被的效果。 |
+| 火焰之躯 | `FieryBody` | 开 | — | 不再视为变形法术。 |
+| 火焰烙印 | `Firebrand` | 开 | — | 攻击时不再重复触发伤害。 |
+| 法术来源标记 | `FixSpellFlags` | 开 | — | 将法术提供的增益标记为法术效果，使其可被正常解除。 |
+| 炽焰击 | `FlameStrike` | 开 | — | 豁免成功时神圣伤害也减半。 |
+| 行动自如 | `FreedomOfMovement` | 开 | — | 不再免疫恍惚。 |
+| 冻结虚无 | `FreezingNothingness` | 开 | — | 修正挣脱DC和伤害数值。 |
+| 友善之拥 | `FriendlyHug` | 开 | — | 正确施加全部免疫效果。 |
+| 巨灵化身 | `Geniekind` | 开 | — | 攻击时不再重复触发伤害。 |
+| 高等魔化武器 | `GreaterMagicWeapon` | 开 | — | 不再与已有的增强加值叠加。 |
+| 地狱烈焰射线 | `HellfireRay` | 开 | — | 移除火焰描述符，修正伤害折半的计算。 |
+| 飓风之弓 | `HurricaneBow` | 开 | — | 改进武器等效体型的计算。 |
+| 寒冰之躯 | `IcyBody` | 开 | — | 不再视为变形法术。 |
+| 钢铁之躯 | `IronBody` | 开 | — | 不再视为变形法术。 |
+| 生命欢愉 | `JoyOfLife` | 开 | — | 将造成的伤害转为神圣伤害。 |
+| 重压之刃 | `LeadBlades` | 开 | — | 改进武器等效体型的计算。 |
+| 伟岸雄姿 | `LegendaryProportions` | 开 | — | 按桌面规则只增大一个体型级别，而非两个。 |
+| 维生气泡 | `LifeBubble` | 开 | — | 改为范围法术并修正持续时间。 |
+| 魔化防具 | `MagicalVestment` | 开 | — | 直接强化穿戴的防具，不再单独提供加值。 |
+| 微缩雄姿 | `MicroscopicProportions` | 开 | — | 将无类型加值改为体型加值。 |
+| 心灵迷雾 | `MindFog` | 开 | — | 豁免减值为-10，不再重复施加至-20。 |
+| 自然桎梏 | `NaturesGrasp` | 开 | — | 修正伤害数值。 |
+| 奇迹颂诗 | `OdeToMiraculousMagic` | 开 | — | 持续时间由施法者等级决定，不再取决于神话阶层。 |
+| 完美形态 | `PerfectForm` | 开 | — | 不能反复叠加以多次提高属性。 |
+| 死亡之力 | `PowerFromDeath` | 开 | — | 持续时间由每级1分钟改为每级1轮。 |
+| 高等阵营防护 | `ProtectionFromAlignmentGreater` | 开 | — | 秩序护盾和混沌护幕不再免疫所有影响心智的效果。 |
+| 自然庇护 | `ProtectionOfNature` | 开 | — | 真知术不再无视此法术提供的隐蔽。 |
+| 相对论 | `Relativity` | 开 | — | 修正提示中的持续时间和豁免说明。 |
+| 移除恐惧 | `RemoveFear` | 开 | — | 不再免疫战栗和恐惧。 |
+| 移除恶心 | `RemoveSickness` | 开 | — | 不再免疫恶心和反胃。 |
+| 烦扰植被 | `RepulsiveNature` | 开 | — | 修正法术DC，豁免失败时正常施加减益。 |
+| 阴影塑能 | `ShadowEvocation` | 开 | — | 修正可用的超魔专长。 |
+| 高等阴影塑能 | `ShadowEvocationGreater` | 开 | — | 修正可用的超魔专长，幽影真实度改为60%。 |
+| 钢铁之歌 | `SongsOfSteel` | 开 | — | 修正武器额外伤害。 |
+| 星光 | `Starlight` | 开 | — | 不再受真知术影响。 |
+| 臭云术 | `StinkingCloud` | 开 | — | 修复进入云雾时未能正常生效的问题。 |
+| 狂风突现 | `SuddenSquall` | 开 | — | 修复目标选择和减益效果。 |
+| 太阳形态 | `SunForm` | 开 | — | 修正伤害数值。 |
+| 太阳印记 | `SunMarked` | 开 | — | 攻击时不再重复触发伤害。 |
+| 超新星 | `Supernova` | 开 | — | 目盲效果正确进行豁免，并修正伤害数值。 |
+| 不破联结 | `UnbreakableBond` | 开 | — | 正确施加全部免疫效果。 |
+| 绝不动摇 | `UnbreakableHeart` | 开 | — | 改为压制相应效果，不再完全免疫。 |
+| 行迹难测 | `UncertanityPrinciple` | 开 | — | 修正提示中的持续时间。 |
+| 吸血鬼之刃 | `VampiricBlade` | 开 | — | 防止重复触发伤害。 |
+| 水流击退 | `WaterPush` | 开 | — | 修复目标选择、伤害成长和击退距离。 |
+| 洁净激流 | `WaterTorrent` | 开 | — | 修复目标选择和减益效果。 |
+| 秋风扫叶 | `WindsOfFall` | 开 | — | 修复目标选择和减益效果。 |
+| 凛冬之握 | `WintersGrasp` | 开 | — | 按桌面规则不再使目标倒地。 |
+| 剧痛射线 | `WrackingRay` | 开 | — | 修正属性伤害数值。 |
+| 归零 | `ZeroState` | 开 | — | 与其他解除法术一致，对所有增益共用一次解除检定。 |
+| 预定之域 | `ZoneOfPredetermination` | 开 | — | 修正提示中的持续时间。 |
+
+</details>
+
+<details>
+<summary><b>动物伙伴</b> Animal Companions（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 属性调整 | `Modifiers` | 开 | — | 动物伙伴的无类型调整改为种族调整，以便正确判定专长资格。 |
+| 等级成长 | `Progression` | 开 | — | 按桌面规则调整动物伙伴成长数值。 |
+
+</details>
+
+<details>
+<summary><b>血脉</b> Bloodlines（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 血脉限制 | `BloodlineRestrictions` | 开 | — | 修正血脉限制与龙脉术士等职业的交互。 |
+
+</details>
+
+<details>
+<summary><b>生物类型</b> Types（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 阵营亚种 | `AlignmentSubtypes` | 开 | — | 造成的伤害正确带有亚种对应的阵营。 |
+| 不死生物类型 | `UndeadType` | 开 | — | 移除不死生物不应具有的额外免疫。 |
+
+</details>
+
+<details>
+<summary><b>特性</b> Features（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 虚化风姿 | `IncorporealCharm` | 开 | — | 魅力改变时同步更新效果。 |
+| 混种人的祝福 | `MongrolsBlessing` | 开 | — | 正确施加负向等级。 |
+| 亵渎晋升 | `ProfaneAscension` | 开 | — | 先按基础属性值确定最高属性，再以调整后的值打破平局。 |
+
+</details>
+
+<details>
+<summary><b>专长</b> Feats（38）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 结盟施法者 | `AlliedSpellcaster` | 开 | — | 不再无视距离对全场生效。 |
+| 奥术打击 | `ArcaneStrike` | 开 | — | 防止龙族奥术打击重复触发伤害。 |
+| 盔甲专攻 | `ArmorFocus` | 开 | — | 将盔甲专攻的加值计入盔甲加值。 |
+| 法术增效 | `BolsteredMetamagic` | 开 | — | 允许对可保留能量的接触法术应用增效。 |
+| 调制药水 | `BrewPotions` | 开 | — | 不再视为战斗专长。 |
+| 顺势斩 | `Cleave` | 开 | — | 目标必须彼此相邻，仅在触及范围内不够。终势斩也受此限制。 |
+| 白鹤亮翅 | `CraneWing` | 开 | — | 必须空出一只手才能获得加值。 |
+| 暴力解法 | `DestructiveDispel` | 开 | 是 | 通常按10＋有效解除等级的一半＋最高心智属性调整值计算DC，另计额外DC加值。无需解除检定时优先使用效果自身的DC。 |
+| 暴力解法先决条件 | `DestructiveDispelPrerequisites` | 开 | — | 按桌面规则调整先决条件。 |
+| 解法余波 | `DispelSynergy` | 开 | — | 按桌面规则调整先决条件。 |
+| 法术强效 | `EmpowerMetamagic` | 开 | — | 允许对可保留能量的接触法术应用强效。 |
+| 坚韧 | `Endurance` | 开 | 是 | 运动技能达到10级时，运动检定加值提高至+4。 |
+| 赋能野性变身伤害 | `EnergizedWildShapeDamage` | 开 | — | 防止重复触发伤害。 |
+| 赋能野性变身先决条件 | `EnergizedWildShapePrerequisites` | 开 | — | 修正拥有野性变身的非德鲁伊职业的选取条件。 |
+| 法术延时 | `ExtendMetamagic` | 开 | — | 补齐原本应当能应用延时的法术。 |
+| 优雅刺击 | `FencingGrace` | 开 | — | 仅对单手武器生效。 |
+| 慑人变身 | `FrightfulShape` | 开 | — | 修正拥有野性变身的非德鲁伊职业的选取条件。 |
+| 不屈坐骑 | `IndomitableMount` | 开 | — | 修复该专长不生效的问题。 |
+| 突刺 | `Lunge` | 开 | — | 允许作为专长选取。 |
+| 魔性之尾 | `MagicalTail` | 开 | 是 | 第2次和第5次选取时分别获得狂笑术和英雄气概，取代睡眠类法术。 |
+| 法术极效 | `MaximizeMetamagic` | 开 | — | 允许对可保留能量的接触法术应用极效。 |
+| 骑乘战斗 | `MountedCombat` | 开 | — | 修复该专长不生效的问题。 |
+| 自然施法 | `NaturalSpell` | 开 | — | 修正拥有野性变身的非德鲁伊职业的选取条件。 |
+| 法术顽强 | `PersistantMetamagic` | 开 | — | 所有需要豁免的法术均可应用顽强。 |
+| 裂伤之爪 | `RakingClaws` | 开 | — | 修正拥有野性变身的非德鲁伊职业的选取条件。 |
+| 法术甄选 | `SelectiveMetamagic` | 开 | — | 移除非立即法术的甄选资格。 |
+| 法术甄选先决条件 | `SelectivePrerequisites` | 开 | — | 需要知识（神秘）达到10级。 |
+| 粉碎防御 | `ShatterDefenses` | 开 | — | 须先命中战栗目标一次，才能使其陷入措手不及。 |
+| 盾牌专攻 | `ShieldFocus` | 开 | — | 盾牌专攻的加值计入防具加值。 |
+| 化形师疾冲 | `ShifterRush` | 开 | — | 修正拥有野性变身的非德鲁伊职业的选取条件。 |
+| 化形师锐爪 | `ShiftersEdge` | 开 | — | 修正化形师锐爪与天生武器护符的交互。 |
+| 抓准时机 | `SiezeTheMoment` | 开 | — | 攻击未命中时不再触发。 |
+| 优雅挥砍 | `SlashingGrace` | 开 | — | 仅对单手武器生效。 |
+| 破敌施法 | `SpellBane` | 开 | — | 御衡破敌可使用破敌施法。 |
+| 法术专精 | `SpellSpecialization` | 开 | — | 所有职业均可选择法术专精。 |
+| 奋力冲刺 | `SpiritedCharge` | 开 | — | 额外伤害不再重击。 |
+| 要害打击 | `VitalStrike` | 开 | — | 修正与过肩斩的交互。 |
+| 武器娴熟 | `WeaponFinesse` | 开 | — | 优雅刺击和优雅挥砍不再让对应武器自动视为娴熟武器。 |
+
+</details>
+
+<details>
+<summary><b>神话能力</b> Mythic Abilities（8）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 巅峰元素 | `AscendantElement` | 开 | — | 恢复无视对应元素免疫的效果。 |
+| 惊天笑料 | `BestJokes` | 开 | — | 正确复制法术DC和超魔，不再额外触发一次灵动魔法。 |
+| 巅峰血承 | `BloodlineAscendance` | 开 | — | 所有血脉均可选取，包括变异血脉。 |
+| 深渊陷堕 | `CloseToTheAbyss` | 开 | — | 魔法抵刺的伤害倍率从0.5倍改为1.5倍。 |
+| 持久法术 | `EnduringSpells` | 开 | — | 对圣战之刃等强化装备的效果也生效。 |
+| 揭示弱点 | `ExposeVulnerability` | 开 | — | 不再重击或触发额外的武器效果。 |
+| 第二血承 | `SecondBloodline` | 开 | — | 可选所有血脉，包括变异血脉。 |
+| 第二血怒血承 | `SecondBloodragerBloodline` | 开 | — | 自新魔士也满足选取条件。 |
+
+</details>
+
+<details>
+<summary><b>神话专长</b> Mythic Feats（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 扩充战法 | `ExpandedArsenal` | 开 | — | 同一学派只能各获得一次法术专攻和学派掌握的收益，不能叠加多个学派的加值提高DC或施法者等级。 |
+| 额外专长 | `ExtraFeat` | 开 | — | 只能选取一次。 |
+| 额外神话能力 | `ExtraMythicAbility` | 开 | — | 只能选取一次。 |
+| 神话盔甲专攻 | `MythicArmorFocus` | 开 | — | 修复穿戴错误类型的盔甲也能触发的问题。 |
+
+</details>
+
+<details>
+<summary><b>单位</b> Units（6）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 首领 · 德斯卡瑞 | `Deskari` | 开 | — | 在检视界面显示更多隐藏能力，便于理解战斗机制。 |
+| 首领 · 斯陶顿·卫恩 | `StauntonVane` | 开 | — | 以正确的战士专长替换随机默认专长。 |
+| 敌人 · 反常 | `Anomaly` | 开 | — | 修复混乱心智的效果。 |
+| 敌人 · 霸烙魔 | `Balors` | 开 | — | 正确装备斩首武器。 |
+| 敌人 · 食肉晶簇 | `CarnivorousCrystals` | 开 | — | 通过次声嗡鸣的豁免后正确获得免疫。 |
+| 敌人 · 饕餮虫 | `Vescavors` | 开 | — | 通过胡言乱语的豁免后正确获得免疫。 |
+
+</details>
+
+<details>
+<summary><b>圣教军</b> Crusade（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 建筑 · 训练场 | `TrainingGrounds` | 开 | — | 修正训练场提供的伤害加值。 |
+
+</details>
+
+<details>
+<summary><b>物品</b> Items（34）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 盔甲 · 腹卷 | `Haramaki` | 开 | — | 腹卷视为轻甲。 |
+| 盔甲 · 歌唱钢 | `SingingSteel` | 开 | — | 修复歌唱钢的效果。 |
+| 烹饪 · 尖叫煎蛋卷（仅配置） | `ScreamingOmelet` | 开 | — | 每级生命值加成由1点改为2点。 |
+| 装备 · 快速应敌护符 | `AmuletOfQuickDraw` | 开 | — | 额外伤害不再单独结算，并可随攻击重击。 |
+| 装备 · 学徒长袍 | `ApprenticeRobe` | 开 | — | 受到法师护甲影响时，长袍最多额外提供+1 AC。 |
+| 装备 · 蛇相 | `AspectOfTheAsp` | 开 | — | 射线法术也能获得额外伤害。 |
+| 装备 · 灵魂之灾 | `BaneOfSpirit` | 开 | — | 改为自由动作发动。 |
+| 装备 · 或然之缚（御衡者） | `BoundOfPossibilityAeon` | 开 | — | 修正加值的来源名称。 |
+| 装备 · 神射护腕 | `BracersOfArchery` | 开 | — | 实际提供说明中列出的加值。 |
+| 装备 · 卷轴使用魔法装置DC | `FixScrollUMDDCs` | 开 | — | DC为20＋卷轴施法者等级，不再按法术环级计算。 |
+| 装备 · 完美体能腰带+8 | `FlawlessBeltOfPhysicalPerfection8CritIncrease` | 开 | — | 重击威胁范围始终扩大1点。 |
+| 装备 · 出双入对 | `HalfOfThePair` | 开 | — | 随双方距离变化及时更新加值。 |
+| 装备 · 艾奥梅黛神圣徽记 | `HolySymbolofIomedae` | 开 | — | 存读档或切换区域后保持开启。 |
+| 装备 · 魔术师的戒指 | `MagiciansRing` | 开 | — | DC加值由+1提高至+2。 |
+| 装备 · 凌虐狂怒 | `ManglingFrenzy` | 开 | — | 血怒时也能生效。 |
+| 装备 · 超魔权杖 | `MetamagicRods` | 开 | — | 默认关闭超魔权杖。 |
+| 装备 · 玫瑰刺弹药箭筒 | `QuiverOfRosesThorns` | 开 | — | 按物品说明提供速度加值。 |
+| 装备 · 变形者头盔 | `ShapeshiftersHelm` | 开 | — | 正确作用于化形师的野性变身。 |
+| 装备 · 风暴领主的决意 | `StormlordsResolve` | 开 | — | 可立即关闭，无需等待一轮。 |
+| 武器 · 慈悲之刃 | `BladeOfTheMerciful` | 开 | — | 防止虚假攻击导致武器效果重复触发。 |
+| 武器 · 居高夺命 | `DevastatingBlowFromAbove` | 开 | — | 防止虚假攻击导致武器效果重复触发。 |
+| 武器 · 元素爆发特效 | `ElementalBurst` | 开 | — | 修正爆发附魔的视觉效果。 |
+| 武器 · 能量爆发 | `EnergyBurst` | 开 | — | 修正焰爆等附魔的重击倍率计算。 |
+| 武器 · 以眼还眼 | `EyeForAnEye` | 开 | — | 防止虚假攻击导致武器效果重复触发。 |
+| 武器 · 菲尼安 | `Finnean` | 开 | — | 防止虚假攻击导致武器效果重复触发。 |
+| 武器 · 荣誉审判 | `HonorableJudgement` | 开 | — | 防止虚假攻击导致武器效果重复触发。 |
+| 武器 · 死亡之音 | `MusicOfDeath` | 开 | — | 对措手不及的目标正确造成额外伤害。 |
+| 武器 · 天生武器娴熟 | `NaturalWeaponsFinesse` | 开 | — | 所有天生武器均可使用武器娴熟。 |
+| 武器 · 辉光 | `Radiance` | 开 | — | 正确提供法术抗力，不再误给法术穿透。 |
+| 武器 · 十手伤害类型 | `SaiDamageType` | 开 | — | 十手造成钝击伤害。 |
+| 武器 · 虚空之声 | `SoundOfTheVoid` | 开 | — | 正确移除法术抗力。 |
+| 武器 · 恐怖震波 | `TerrifyingTremble` | 开 | — | 补上击杀效果。持用者击杀敌人时，对10尺内所有敌人造成等同于自身运动技能等级的音波伤害。通过DC 30的反射豁免可使伤害减半。 |
+| 武器 · 鸣爆 | `ThunderingBurst` | 开 | — | 按说明将伤害骰由d8改为d10。 |
+| 武器 · 斩首 | `Vorpal` | 开 | — | 修复斩首效果。 |
+
+</details>
+
+<a id="ttt-added"></a>
+
+**新增内容（Added Content）**
+
++ 想让单手武器一直单手拿，进「基础能力」找单手持用。空出副手能满足部分能力的要求，但力量调整值只按1倍计入伤害。
++ 战士的进阶防具训练和进阶武器训练各有一栏。职业专属的奥能技艺、魔战士奥秘、狂暴之力、游荡者天赋、奥术发现和巫术也分开列出。
+
+<details>
+<summary><b>职业变体</b> Archetypes（8）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 剑缚（TTT） | `BladeBound` | 开 | — | 魔战士与拥有自我意识的黑刃结为伙伴。双方都渴求奥术力量，但随着黑刃的自我意识增强，它会逐渐显露真正的目的，甚至反过来左右持用者。 |
+| 炼药巫师 | `CauldronWitchArchetype` | 开 | — | 启用原版中未完成的变体。 |
+| 无名引路人 | `ChannelerOfTheUnknown` | 开 | — | 堕落牧师可选择独有领域，将任意法术转化为领域法术，并引导能量伤害一切目标。 |
+| 圣战指挥官 | `DivineCommander` | 开 | — | 战斗祭司以祝福和部分奖励专长换取神圣坐骑与骑将的战术家能力。 |
+| 元素大师 | `ElementalMasterArchetype` | 开 | — | 启用原版中未完成的变体。 |
+| 圣兽 | `HolyBeast` | 开 | — | 化形师获得对抗异界生物的加值，利爪能力也随之改变。 |
+| 超魔狂怒者 | `MetamagicRager` | 开 | — | 血怒者可消耗血怒轮数为法术应用超魔。 |
+| 自然之牙 | `NatureFang` | 开 | — | 德鲁伊放弃野性变身，改为获得研究目标和杀手绝技。 |
+
+</details>
+
+<details>
+<summary><b>基础能力</b> Base Abilities（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 单手持用 | `OneHandedToggle` | 开 | — | 开启后强制以单手持用单手武器。 |
+
+</details>
+
+<details>
+<summary><b>血脉</b> Bloodlines（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 异怪血承 | `AberrantBloodline` | 开 | — | 为血怒者和术士添加异怪血脉。 |
+| 命运血承 | `DestinedBloodline` | 开 | — | 为血怒者和术士添加命运血脉。 |
+
+</details>
+
+<details>
+<summary><b>奥能技艺</b> Arcanist Exploits（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 魔宠 | `Familiar` | 开 | — | 奥能师可如同法师的奥术联结一样获得魔宠，增强自身的技能与感官。 |
+| 物品制造 | `ItemCrafting` | 开 | — | 奥能师可额外选择一个满足先决条件的物品制造专长。 |
+| 超魔学识 | `MetamagicKnowledge` | 开 | — | 奥能师可额外选择一个满足先决条件的超魔专长。 |
+| 快速研读 | `QuickStudy` | 开 | — | 消耗1点奥能源泉，以引发借机攻击的整轮动作，将一个已准备的法术换为另一个同环法术。 |
+
+</details>
+
+<details>
+<summary><b>专长</b> Feats（57）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 能力专攻 — 震慑拳 | `AbilityFocusStunningFist` | 开 | — | 震慑拳的豁免DC提高2点。 |
+| 诅咒巫术 | `AccursedHex` | 开 | — | 若目标成功豁免每日对同一目标限用一次的巫术，可在你的下一回合结束前对其再用一次该巫术。 |
+| 动物盟友 | `AnimalAlly` | 开 | — | 获得随等级成长的动物伙伴，有效德鲁伊等级为角色等级-3。 |
+| 天界仆从 | `CelestialServant` | 开 | — | 动物伙伴、魔宠或坐骑获得天界模板并成为魔法兽。对动物生效的能力和法术仍可将其视为动物。 |
+| 连环挑战 | `ChainChallenge` | 开 | — | 挑战目标死亡或昏迷后，可用自由动作挑战30尺内最近的目标。 |
+| 狂舞 | `DervishDance` | 开 | — | 单手持用弯刀时，可用敏捷调整值代替力量调整值进行近战攻击和伤害掷骰。 |
+| 解法专攻 | `DispelFocus` | 开 | — | 基于施法者等级的解除检定获得+2加值。 |
+| 高等解法专攻 | `DispelFocusGreater` | 开 | — | 基于施法者等级的解除检定获得+2加值，与解法专攻叠加。 |
+| 猎手祝福 | `ErastilsBlessing` | 开 | — | 用弓进行远程攻击检定时可以感知代替敏捷。 |
+| 扩充法术认知 | `ExpandedSpellKenning` | 开 | 是 | 使用法术认知时，也可选择德鲁伊或巫师法术。 |
+| 额外魔战士奥秘 | `ExtraArcana` | 开 | — | 额外获得一项满足先决条件的魔战士奥秘。 |
+| 额外奥能技艺 | `ExtraArcanistExploit` | 开 | — | 额外获得一项满足先决条件的奥能技艺。 |
+| 额外科研发现 | `ExtraDiscovery` | 开 | — | 额外获得一项满足先决条件的科研发现。 |
+| 额外巫术 | `ExtraHex` | 开 | — | 额外获得一项满足先决条件的巫术。 |
+| 额外气海池 | `ExtraKi` | 开 | — | 气海池增加2点。 |
+| 额外救赎 | `ExtraMercy` | 开 | — | 额外选择一项满足条件的救赎，圣疗治疗目标时一并生效。 |
+| 额外奥能源泉 | `ExtraReservoir` | 开 | — | 奥能源泉的当前点数和上限各增加3点。 |
+| 额外启示 | `ExtraRevelation` | 开 | — | 额外获得一项满足先决条件的启示。 |
+| 额外游荡者天赋 | `ExtraRogueTalent` | 开 | — | 额外获得一项满足先决条件的游荡者天赋。 |
+| 额外杀手绝技 | `ExtraSlayerTalent` | 开 | — | 额外获得一项满足先决条件的杀手绝技。 |
+| 优雅健将 | `GracefulAthlete` | 开 | — | 运动检定改用敏捷调整值代替力量加值。 |
+| 精通导能 | `ImprovedChannel` | 开 | — | 引导能量的豁免DC提高2点。 |
+| 精通天生防御 | `ImprovedNaturalArmor` | 开 | — | AC的天生防御加值提高1点。 |
+| 精通天生武器 | `ImprovedNaturalAttack` | 开 | — | 选择一种天生攻击，其伤害如同体型增大一级。 |
+| 法术突刺 | `LungingSpellTouch` | 开 | — | 本回合攻击前决定是否发动。法术近战接触攻击的触及距离增加5尺，持续至本回合结束。AC承受-2减值，持续至下回合。 |
+| 魔法天赋 | `MagicalAptitude` | 开 | — | 知识（神秘）和使用魔法装置检定获得+2加值。技能达到10级时，对应加值提高至+4。 |
+| 魔术技法（火球） | `MagicTrickFireball` | 开 | — | 集束炸弹取代普通火球。每2个施法者等级投出一颗半径10尺、造成2d6点火焰伤害的小火球。每个目标只对总伤害进行一次反射豁免。 |
+| 螳螂拳 | `MantisStyle` | 开 | — | 震慑拳每日多用1次。使用此架势时，震慑拳的效果DC提高2点。 |
+| 螳螂铁刺 | `MantisTorment` | 开 | — | 使用螳螂拳时，消耗2次震慑拳发动徒手攻击。命中且目标豁免失败时，目标目眩并恍惚至你下回合开始，随后陷入疲乏。 |
+| 六合拳劲 | `MantisWisdom` | 开 | — | 判定震慑拳可施加的效果时，其他职业等级的一半计入武僧等级。使用螳螂拳时，发动震慑拳的徒手攻击检定获得+2加值。 |
+| 超魔（燃烧法术） | `MetamagicBurningSpell` | 开 | — | 受到法术强酸或火焰伤害的生物在其下回合开始时，再受到法术实际环级两倍的对应类型伤害。 |
+| 超魔（元素法术） | `MetamagicElementalSpell` | 开 | — | 将全部或一半法术伤害转为所选能量类型，其余伤害保持原类型。 |
+| 超魔（激励法术） | `MetamagicEncouragingSpell` | 开 | — | 法术给予的士气加值提高1点。 |
+| 超魔（闪耀法术） | `MetamagicFlaringSpell` | 开 | — | 仅适用于电击、火焰或光明法术。受到法术火焰或电击伤害的生物目眩，轮数等于法术实际环级。 |
+| 超魔（强化法术） | `MetamagicIntensifiedSpell` | 开 | — | 计算伤害骰的施法者等级上限提高5级，仍需实际达到相应等级。其他数值和伤害不随等级变化的法术不受影响。 |
+| 超魔（穿刺法术） | `MetamagicPiercingSpell` | 开 | — | 对抗目标的法术抗力时，视其抗力降低5点。 |
+| 超魔（霜冻法术） | `MetamagicRimeSpell` | 开 | — | 受到法术寒冷伤害的生物纠缠，轮数等于法术原始环级。 |
+| 超魔（实体幽影） | `MetamagicSolidShadows` | 开 | — | 幽影法术的真实度提高20个百分点。 |
+| 骑乘散兵 | `MountedSkirmisher` | 开 | — | 须开启「规则修复 → 基础规则修复 → 骑乘动作」才会加入此专长。坐骑移动不超过其速度时，你仍可整轮攻击。 |
+| 突变变身 | `MutatedShape` | 开 | — | 野性变身时额外获得一次主要挥击攻击。 |
+| 自然之魂 | `NatureSoul` | 开 | — | 学识（自然）和察觉检定获得+2加值。技能达到10级时，对应加值提高至+4。 |
+| 快速导能 | `QuickChannel` | 开 | — | 消耗2次每日使用次数，以移动动作引导能量。 |
+| 快速拔刀 | `QuickDraw` | 开 | — | 拔出武器改为自由动作。 |
+| 迅捷祝福 | `QuickenBlessing` | 开 | — | 选择一项原需标准动作的祝福。消耗2次每日使用次数，即可以迅捷动作发动其次级或高级效果。 |
+| 奥能收割 | `RivingStrike` | 开 | — | 以奥术打击强化的武器造成伤害后，目标对抗法术与类法术能力的豁免承受-2减值，持续1轮。 |
+| 学者 | `Scholar` | 开 | — | 知识（神秘）和知识（世界）检定获得+2加值。技能达到10级时，对应加值提高至+4。 |
+| 自给自足 | `Self-Sufficient` | 开 | — | 学识（自然）和学识（宗教）检定获得+2加值。技能达到10级时，对应加值提高至+4。 |
+| 穹顶跑者 | `ShingleRunner` | 开 | — | 运动和灵巧检定获得+2加值。技能达到10级时，对应加值提高至+4。 |
+| 高等法术专精 | `SpellSpecializationGreater` | 开 | — | 牺牲同环或更高环的已准备法术，自发施放专精法术。法术仍按原环级计算。 |
+| 分裂巫术 | `SplitHex` | 开 | — | 使用单体巫术后，可以自由动作再次施放该巫术。 |
+| 分裂巫术自动选敌 | `SplitHexAutomatic` | 关 | — | 自动选择分裂巫术的第二个目标。 |
+| 坚毅 | `Stalwart` | 开 | — | 防御式攻击或使用寓守于攻时，可将获得的AC闪避加值换成等量伤害减免，最高5/—，持续至你下回合开始。 |
+| 街头智慧 | `StreetSmarts` | 开 | — | 知识（世界）和察觉检定获得+2加值。技能达到10级时，对应加值提高至+4。 |
+| 骑乘技巧 | `TrickRiding` | 开 | — | 每轮可用骑乘战斗检定抵消坐骑受到的命中两次。 |
+| 双武器防御 | `TwoWeaponDefense` | 开 | — | 使用双头武器或两把武器时，AC获得+1盾牌加值，防御式攻击时提高至+2。天生武器和徒手击打不计。 |
+| 小型坐骑 | `UndersizedMount` | 开 | — | 可以骑乘与自身体型相同的生物。 |
+| 瓦瑞西安刺青 | `VarisianTattoo` | 开 | — | 选择一个已有法术专攻的学派。施放该学派法术时施法者等级提高1级。 |
+
+</details>
+
+<details>
+<summary><b>盔甲掌握专长</b> Armor Mastery Feats（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 强力冲击 | `IntenseBlows` | 开 | — | 穿重甲使用猛力攻击时，CMD获得+1加值，持续至你下回合开始。基础攻击加值每满4点，加值再提高1点。 |
+| 震撼冲击 | `KnockingBlows` | 开 | — | 穿重甲用猛力攻击命中体型最多比你大一级的生物后，其对抗位移或击倒战技的CMD承受-4减值，持续至你下回合开始。 |
+| 护心盔甲 | `SecuredArmor` | 开 | — | 穿中甲或重甲时，有25%概率将受到的重击或偷袭视为普通命中。 |
+| 轻快盔甲 | `SprightlyArmor` | 开 | — | 穿轻甲时，将盔甲的增强加值加到先攻检定上。 |
+
+</details>
+
+<details>
+<summary><b>盾牌掌握专长</b> Shield Mastery Feats（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 谨慎移动 | `DefendedMovement` | 开 | — | 对抗借机攻击时AC获得+2加值。 |
+| 衰弱盾击 | `StumblingBash` | 开 | — | 盾击命中的生物AC承受-2减值，持续至你下一回合结束。 |
+| 倾覆盾击 | `TopplingBash` | 开 | — | 盾击命中后可以迅捷动作尝试摔绊，检定承受-5减值，不引发借机攻击。 |
+| 塔盾专家 | `TowerShieldSpecialist` | 开 | — | 塔盾的防具检定减值减少3点。防具训练也能调整塔盾的防具检定减值和最大敏捷加值。 |
+
+</details>
+
+<details>
+<summary><b>战士进阶防具训练</b> Fighter Advanced Armor Training（6）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 自信着甲 | `ArmoredConfidence` | 开 | — | 穿轻、中、重甲时威吓检定分别获得+1、+2、+3加值。战士7级起每4级再提高1点，19级时额外提升共4点。 |
+| 盔甲主宰 | `ArmoredJuggernaut` | 开 | — | 穿重甲时获得伤害减免1/—。7级时中甲、重甲分别为1/—、2/—。11级时轻甲、中甲、重甲分别为1/—、2/—、3/—。 |
+| 盔甲专精 | `ArmorSpecialization` | 开 | — | 选择一种擅长的盔甲类别，盔甲加值提高战士等级的四分之一。轻、中、重甲上限分别为+3、+4、+5。此提升不影响依赖基础盔甲加值的效果。 |
+| 重击偏转 | `CriticalDeflection` | 开 | — | 穿甲或持盾时，对抗重击确认的AC获得+2加值。战士7级起每4级再提高1点，19级最高+6。 |
+| 专长 | `Feats` | 开 | — | 启用进阶防具训练系列战斗专长。 |
+| 钢铁头槌 | `SteelHeadbutt` | 开 | — | 穿中甲或重甲时，整轮攻击可用基础攻击加值-5额外头槌一次。伤害分别为1d3或1d4（小型生物为1d2或1d3），加一半力量调整值。沿用盔甲材质和增强加值。 |
+
+</details>
+
+<details>
+<summary><b>战士进阶武器训练</b> Fighter Advanced Weapon Training（5）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 防御式武器训练 | `DefensiveWeaponTraining` | 开 | — | AC获得+1盾牌加值，另加武器增强加值的一半。对应武器训练达到+4时，基础盾牌加值提高至+2。无法移动或无助时失效。 |
+| 专注武器 | `FocusedWeapon` | 开 | — | 选择已专攻且受过训练的武器，按战士等级套用战斗祭司圣洁武器伤害。起始1d6，6、10、15、20级依次为1d8、1d10、2d6、2d8。 |
+| 庖丁解牛 | `TrainedGrace` | 开 | — | 需要武器娴熟。近战使用敏捷攻击、力量伤害时，武器训练的伤害加值翻倍。 |
+| 流星飞掷 | `TrainedThrow` | 开 | — | 投掷武器使用敏捷攻击、力量伤害时，武器训练的伤害加值翻倍。 |
+| 勇士之魂 | `WarriorSpirit` | 开 | — | 每日灵能点数为1＋最高武器训练加值。消耗1点，为受训武器赋予等同于武器训练加值的增强加值，与原有加值叠加至最高+5。也可换取一种等价特殊能力。持续1分钟。 |
+
+</details>
+
+<details>
+<summary><b>魔战士奥秘</b> Magus Arcana（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 拓展学习 | `BroadStudy` | 开 | — | 选定另一施法职业，其法术可用于法术打击和法术战斗。含姿势成分的奥术仍有正常的奥术施法失败率。 |
+| 法术混合 | `SpellBlending` | 开 | — | 将一道可施放环级的法师法术按原环级加入魔战士法术书。也可选择两道，但都须低于可施放的最高环级。 |
+
+</details>
+
+<details>
+<summary><b>狂暴之力</b> Rage Powers（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 高等兽类冲动 | `GreaterAnimalFury` | 开 | — | 动物之怒的啮咬伤害视为体型大一级。 |
+
+</details>
+
+<details>
+<summary><b>游荡者天赋</b> Rogue Talents（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 流血攻击 | `BleedingAttack` | 开 | — | 偷袭活物时可使其流血，每个偷袭骰每轮额外造成1点伤害。 |
+| 激励打击 | `EmboldeningStrike` | 开 | — | 近战偷袭命中后，每2个偷袭骰使豁免获得+1环境加值（至少+1），持续1轮。 |
+
+</details>
+
+<details>
+<summary><b>法师奥术发现</b> Wizard Arcane Discoveries（5）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 炼金亲和 | `AlchemicalAffinity` | 开 | — | 施放同时属于法师和炼金术士列表的法术时，施法者等级和豁免DC各提高1点。 |
+| 理想化 | `Idealize` | 开 | — | 变化学派法术给予的属性增强加值额外提高2点，20级时改为提高4点。 |
+| 知识就是力量 | `KnowledgeIsPower` | 开 | — | 战技检定和CMD加上智力调整值。 |
+| 对立研究 | `OppositionResearch` | 开 | — | 选择一个法师对立学派，准备该学派法术只需1个对应环级的法术位。 |
+| 约拉尔的赐福 | `YuelralsBlessing` | 开 | — | 施放同时属于法师和德鲁伊列表的法术时，施法者等级和豁免DC各提高1点。 |
+
+</details>
+
+<details>
+<summary><b>巫术</b> Hexes（5）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 魔釜 | `Cauldron` | 开 | — | 获得调制药水作为奖励专长，调制药水的技能检定获得+4加值。 |
+| 凶兆 | `DireProphecy` | 开 | — | 诅咒期间，目标的AC、攻击、豁免、属性和技能检定承受-4减值。 |
+| 冰冢 | `IceTomb` | 开 | — | 豁免失败的目标陷入麻痹和昏迷。冰封期间无需进食或呼吸。 |
+| 报偿 | `Retribution` | 开 | — | 诅咒60尺内的生物。每当它在近战中伤害其他生物，立即受到该伤害的一半（向下取整）。 |
+| 凋零 | `Withering` | 开 | — | 目标衰老至下一年龄段。巫师获得1d10＋巫师等级点临时生命值及+2体质增强加值，持续小时数等于智力调整值。 |
+
+</details>
+
+<details>
+<summary><b>种族</b> Races（4）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 矮人替代种族特性 | `DwarfAlternateTraits` | 开 | — | 增加可供选择的替代种族特性。 |
+| 精灵替代种族特性 | `ElfAlternateTraits` | 开 | — | 增加可供选择的替代种族特性。 |
+| 侏儒替代种族特性 | `GnomeAlternateTraits` | 开 | — | 增加可供选择的替代种族特性。 |
+| 半身人替代种族特性 | `HalflingAlternateTraits` | 开 | — | 增加可供选择的替代种族特性。 |
+
+</details>
+
+<details>
+<summary><b>背景</b> Backgrounds（2）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 讲师 | `Lecturer` | 开 | 是 | 知识（世界）和沟通成为本职技能，沟通检定可以智力代替魅力。 |
+| 研究者 | `Researcher` | 开 | 是 | 知识（神秘）和使用魔法装置成为本职技能，使用魔法装置检定可以智力代替魅力。 |
+
+</details>
+
+<details>
+<summary><b>法术</b> Spells（12）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 诅咒瞪视 | `AccursedGlare` | 开 | — | 受诅咒者进行攻击检定或豁免时掷两次取低。 |
+| 岁月抵抗 | `AgeResistance` | 开 | — | 忽略衰老对身体属性的不利影响。 |
+| 风之衣 | `CloakOfWinds` | 开 | — | 强风环绕受术者，对其进行的远程攻击检定承受-4减值。 |
+| 苦痛刑罚 | `InflictPain` | 开 | — | 目标的攻击、技能和属性检定承受-4减值。意志豁免成功则持续时间缩短为1轮。 |
+| 长臂咒 | `LongArm` | 开 | — | 双臂暂时伸长，触及距离增加5尺。 |
+| 法师裂解术 | `MagesDisjunction` | 开 | — | 解除范围内的法术和类法术效果，永久魔法物品若意志豁免失败，在持续期间变成普通物品。你携带或接触的物品不受影响。 |
+| 时之沙 | `SandsOfTime` | 开 | — | 使目标暂时衰老至下一年龄段。 |
+| 阴影惑控 | `ShadowEnchantment` | 开 | — | 模拟2环及以下的异能者、术士或法师惑控法术。意志豁免识破后，伤害和效果强度降至20%，无法按比例减弱的效果仅有20%概率生效。仍可进行原法术允许的豁免和法术抗力检定，DC按3环计算。 |
+| 高等阴影惑控 | `ShadowEnchantmentGreater` | 开 | — | 如同阴影惑控，可模拟至多5环的惑控法术，识破后仍有60%效果。 |
+| 法咒 | `SpellCurse` | 开 | — | 扰乱目标身上的法术能量，使其反噬目标。 |
+| 高等反震屏障 | `StunningBarrierGreater` | 开 | — | 如同反震屏障，AC和豁免获得+2加值，震慑的生物数量达到施法者等级时才会解除。 |
+| 蛛丝球 | `WebBolt` | 开 | — | 射出一团蛛网。目标豁免失败时受到仅覆盖其自身所占空间的蛛网术影响。 |
+
+</details>
+
+<details>
+<summary><b>神话能力</b> Mythic Abilities（27）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 无穷祝福 | `AbundantBlessing` | 开 | 是 | 每日额外祝福次数等于神话阶层。此版本未将该能力单独加入可选列表，见强效祝福。 |
+| 无穷炸弹 | `AbundantBombs` | 开 | 是 | 每日额外炸弹数量等于神话阶层的两倍。 |
+| 无穷挑战 | `AbundantChallenge` | 开 | 是 | 每日额外挑战次数等于神话阶层的一半。 |
+| 无穷热诚 | `AbundantFervor` | 开 | 是 | 每日额外热诚次数等于神话阶层。 |
+| 无穷熏香 | `AbundantIncense` | 开 | 是 | 熏香烟雾的额外使用轮数等于神话阶层。 |
+| 无穷圣疗 | `AbundantLayOnHands` | 开 | 是 | 每日额外圣疗次数等于神话阶层。 |
+| 充裕法术认知 | `AbundantSpellKenning` | 开 | 是 | 每日额外法术认知次数等于神话阶层的三分之一。 |
+| 精金意志 | `AdamantineMind` | 开 | — | 对抗影响心智效果的豁免加上神话阶层。成功时，攻击者须通过同DC的意志豁免，否则震慑1轮。 |
+| 奥术超魔熟稔 | `ArcaneMetamastery` | 开 | — | 选择一项已知、提高不超过2环的超魔专长。接下来10轮可对奥术应用该超魔，无需提高法术位或延长施法时间。 |
+| 装甲之力 | `ArmoredMight` | 开 | — | 盔甲提供的盔甲加值提高50%，提升上限为神话阶层的一半＋1。 |
+| 护具宗师 | `ArmorMaster` | 开 | — | 所选类别的盔甲及所有盾牌不再产生防具检定减值和奥术施法失败率，且无视该类盔甲的最大敏捷加值限制。 |
+| 护具宗师（房规） | `ArmorMasterHomebrew` | 开 | 是 | 替代版本。每阶使盔甲检定减值减少1点、最大敏捷加值提高1点，盔甲和盾牌的奥术施法失败率降低5个百分点。 |
+| 冲击魔障 | `EldritchBreach` | 开 | — | 解除效果或克服法术抗力的施法者等级检定掷两次取高。 |
+| 元素联结 | `ElementalBond` | 开 | — | 施放描述符与所选位面相符的法术时，施法者等级加上神话阶层。 |
+| 能量转换 | `EnergyConversion` | 开 | 是 | 施放强酸、寒冷、电击或火焰法术时，可在这四种能量类型之间转换。 |
+| 强效祝福 | `EnhancedBlessings` | 开 | 是 | 祝福持续时间翻倍，每日额外使用次数等于神话阶层。 |
+| 额外神话专长 | `ExtraMythicFeat` | 开 | 是 | 额外获得一项神话专长，只能选取一次。 |
+| 奇迹祝福 | `ImpossibleBlessing` | 开 | 是 | 无视先决条件，额外获得一项祝福。 |
+| 非凡神速 | `ImpossibleSpeed` | 开 | — | 基础陆地速度提高30尺，每个神话阶层再提高5尺。 |
+| 极效重击 | `MaximizedCritical` | 开 | — | 重击时武器伤害骰取最大值。 |
+| 狂骑 | `MountedManiac` | 开 | — | 骑乘冲锋时可威吓目标30尺内的所有敌人以挫败士气，检定加上神话阶层。 |
+| 神话战旗 | `MythicBanner` | 开 | 是 | 60尺内所有盟友的AC获得+2士气加值，对抗重击确认时再加神话阶层的一半。 |
+| 神话羁绊 | `MythicBond` | 开 | — | 选择同伴羁绊的游侠可以迅捷动作分享完整宿敌加值，而非一半。 |
+| 神话法术战斗 | `MythicSpellCombat` | 开 | 是 | 魔战士可以对神话职业法术书中的法术使用法术战斗和法术打击。 |
+| 精准重击 | `PrecisionCritical` | 开 | — | 重击时偷袭等额外精准伤害骰翻倍，不随武器重击倍率继续增加。 |
+| 第二骑士团 | `SecondOrder` | 开 | 是 | 选择第二个骑士团并获得其全部收益。 |
+| 第二庇护主 | `SecondPatron` | 开 | 是 | 选择第二位庇护主并获得其全部收益。 |
+
+</details>
+
+<details>
+<summary><b>神话专长</b> Mythic Feats（12）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 反应巫术 | `BewitchingReflex` | 开 | 是 | 先攻检定后第一次施放巫术可以使用迅捷动作。 |
+| 神话诅咒巫术 | `MythicAccursedHex` | 开 | — | 用诅咒巫术再次对同一目标施放巫术时，目标的豁免掷两次取低。 |
+| 神话顺势斩 | `MythicCleave` | 开 | — | 顺势斩和终势斩可攻击触及范围内的敌人，无需相邻。 |
+| 神话寓守于攻 | `MythicCombatExpertise` | 开 | — | 使用寓守于攻时AC额外获得+2闪避加值。 |
+| 神话战斗反射 | `MythicCombatReflexes` | 开 | — | 每轮借机攻击次数不受限制。 |
+| 神话重击专攻 | `MythicCriticalFocus` | 开 | — | 对非神话对手自动确认重击。目标用护命等效果抵消重击时掷两次取较差结果。 |
+| 神话威吓 | `MythicIntimidatingProwess` | 开 | — | 威吓检定加上神话阶层。 |
+| 神话多重射击 | `MythicManyshot` | 开 | — | 用弓整轮攻击并使用多重射击时，前两次攻击各射两箭。 |
+| 神话粉碎防御 | `MythicShatterDefenses` | 开 | — | 受粉碎防御影响的目标对所有人的攻击都措手不及。 |
+| 神话双武器防御 | `MythicTwoWeaponDefense` | 开 | — | 双武器防御的盾牌加值再加上两把武器中较高的增强加值。 |
+| 神话战斗牧师 | `MythicWarriorPriest` | 开 | — | 先攻和专注检定加上神话阶层的一半。 |
+| 泰坦之击 | `TitanStrike` | 开 | — | 徒手伤害视为体型大一级。目标每比你大一级，冲撞、拖拽、擒抱、闯越、击破和摔绊检定及震慑拳DC各提高1点。 |
+
+</details>
 
 -------------------------------------------
 ### [TabletopTweaks-Reworks](https://github.com/Vek17/TabletopTweaks-Reworks)
@@ -1673,217 +1258,115 @@
 + **TTT**的扩展附件，主要集中在**神话道途**的修改
 + 对神话能力、神话专长、道途均有修改，也导致很多人不习惯
 + 玩灵使的注意，1.4.6起爱乌长到超大型或更大也能骑了
-<table>
-<tr><th colspan="5">修改列表</th></tr> 
-<tr><td>分类</td><td>Config中选项</td><td>默认</td><td>房规</td><td>效果</td></tr>  
-    <tr><td>专长<br>Feats</td>
-      <td>BolsterSpell
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>超魔 - 增效：法术等级变为I+2.</td></tr>  
-    <tr><td  rowspan="4">神话能力<br>MythicAbilities</td>
-      <td>AbundantCasting
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>充裕施法：额外法术位减半</td></tr>  
-      <td>DimensionalRetribution
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>次元反击：使其如魔猫飞扑版生效，自动传送并攻击对手</td></tr>  
-      <td>ElementalBarrage
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>元素狂潮：重做元素狂潮，改为施法者能力（原作也已修改），且队友可以触发</td></tr>  
-      <td>GreaterEnduringSpells
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>高等持久法术：对10分钟以上法术才能生效</td></tr>            
-    <tr><td  rowspan="3">神话专长<br>MythicFeats</td>
-      <td>MythicSneakAttack
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>神话偷袭：改为增大偷袭骰，而不是增加</td></tr>  
-      <td>SchoolMastery
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>学派掌控：改为 CL + 2</td></tr>  
-      <td>MythicImprovedCritical
-        </td><td>:heavy_check_mark:
-        </td><td>:heavy_check_mark:
-        </td><td>神话精通重击：改为重击附加额外伤害</td></tr>  
-    <tr><td rowspan="10">御衡道途<br>MythicReworks - Aeon</td>
-      <td>AeonBaneIcon
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>御衡破敌：修改图标</td></tr>  
-      <td> AeonBaneAction
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>御衡破敌：改为自由动作</td></tr>  
-      <td> AeonBaneSpellResistance
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>御衡破敌：加入神话等级进入抗力计算</td></tr>  
-      <td>AeonBaneUses
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>御衡破敌：使用次数随 2x 神话阶层 + 角色等级增加</td></tr>  
-      <td>AeonGazeActionSystem
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>逼迫凝视：如审判官审判一般可多次运用，并用迅捷动作释放</td></tr>  
-      <td>AeonGazeIcons
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>逼迫凝视：修改图标</td></tr>  
-      <td>AeonGreaterBaneActionBoost
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>高等御衡破敌：可用移动动作释放迅捷法术</td></tr>  
-      <td>AeonGreaterBaneDamage
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>高等御衡破敌：伤害加入主武器，不再是单独实例</td></tr>  
-      <td>AeonImprovedBaneDispelLimit
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>精通御衡破敌：使用同高等解法规则，CL为角色等级+神话阶层</td></tr>  
-      <td>PatchAeonGreaterBaneDispel
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>高等御衡破敌：修复攻击解除魔法效果</td></tr>                  
-    <tr><td rowspan="9">灵使道途<br>MythicReworks - Azata</td>
-      <td>AzataPerformanceResource
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>灵使外观</td></tr>  
-      <td>AzataSpellList
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>灵使法术书默认包含所有剧情分支灵使法术</td></tr>  
-      <td>AzataSongActions
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>灵使之歌：从标准动作改为移动动作</td></tr>  
-      <td>AzataSongToggles
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>灵使之歌：可在非战斗时使用</td></tr>  
-      <td>FavorableMagic
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>卓越魔法：对于重投类效果正确生效（削弱4骰）</td></tr>  
-      <td>ZippyMagic
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>灵动魔法：忽略部分有害效果，只对法术有效</td></tr>  
-      <td>IncredibleMight
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>惊世神力：从士气加值改为神话加值</td></tr>  
-      <td>LifeBondingFriendship
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>同生共死：次数现在基于神话阶层</td></tr>  
-      <td>SupersonicSpeed
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>超音速：可与加速叠加</td></tr>  
-    <tr><td rowspan="5">巫妖道途<br>MythicReworks - Lich</td>
-      <td>DeadlyMagic
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>夺命魔法：可以使用等于神话阶层的轮数</td></tr>  
-      <td>DecayingTouch
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>腐烂之触：完全重写减少BUG</td></tr>  
-      <td>EclipseChill
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>噬星之寒：DC为 10 + 1/2 角色等级 + 神话阶层 + 最高属性加值. 可以使用等于神话阶层的轮数</td></tr>  
-      <td>FearControl
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>操纵恐惧：DC为 10 + 1/2 角色等级 + 神话阶层 + 最高属性加值</td></tr>  
-      <td>TainedSneakAttack
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>污染偷袭：对法术有效，DC为 10 + 1/2 角色等级 + 神话阶层 + 最高属性加值</td></tr>  
-    <tr><td rowspan="18">诡术道途<br>MythicReworks - Trickster</td>
-      <td>BoundOfPossibility
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>或然之缚（诡术）：任何技能鉴定双骰取高</td></tr>  
-      <td>Progression
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>进程：改变获取神话诡计的进度</td></tr>  
-      <td>TricksterKnowledgeArcana2
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>学识（神秘）2：增加允许的附魔类型</td></tr>  
-      <td>TricksterKnowledgeArcana3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>学识（神秘）3：增加允许的附魔类型</td></tr>  
-      <td>TricksterLoreNature3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>学识（自然）3：重建掉落表，增加大量物品</td></tr>  
-      <td>TricksterLoreReligion2/3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>学识（宗教）2/3：领域能力使用角色等级作为有效牧师等级，神话阶层作为感知修正，允许学习领域痴迷，领域法术单独成书而不再作为类法术能力</td></tr>  
-      <td>TricksterMobility3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>运动3：对所有攻击骰，包括法术攻击骰生效</td></tr>  
-      <td>TricksterPerception1
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>察觉1：获得侦测潜行和掩蔽的掷骰重投</td></tr>  
-      <td>TricksterPerception2
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>察觉2：不再解锁相关专长，改为获得护命重投，无视重击和偷袭免疫，+2 重击范围</td></tr>  
-      <td>TricksterPerception3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>察觉3：队友获得神话轨迹察觉效果</td></tr>  
-      <td>TricksterPersuasion2
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>沟通2：造成恍惚1轮，DC为 10 + 沟通等级，打击士气使目标攻击和伤害骰将受到1 + 你的神话阶层一半的惩罚</td></tr>  
-      <td>TricksterPersuasion3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>沟通3：打击士气使敌人有50%概率攻击最近目标来替代正常行动，并减少其AC和豁免受到1 + 你的神话阶层一半的惩罚</td></tr>  
-      <td>TricksterStealth1
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>潜行1：隐形不能再被预言类法术比如真知等发现</td></tr>  
-      <td>TricksterStealth2
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>潜行2：隐形不能再被预言类法术比如真知等发现</td></tr>  
-      <td>TricksterStealthAbilityName
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>修复潜行能力名称</td></tr>  
-      <td>TricksterTrickery3
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>巧手3：巧手现在变为迅捷动作并可在触及范围内使用</td></tr>  
-      <td>TricksterUseMagicDevice2
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>使用魔法装置2：除了原本效果还会获得专长，超魔-超正常法术</td></tr>  
-      <td>UpdateIcons
-          </td><td>:heavy_check_mark:
-          </td><td>:heavy_check_mark:
-          </td><td>升级图标</td></tr>  
-</table>
+
+**房规（Homebrew） · Reworks 1.4.6**
+
++ 这部分是独立扩展。即使安装了 Base，也得另装 Reworks 才会有下面这页。
++ **施法职业**先看神话能力。充裕施法系列按低、中、高环分别多给4、3、2次，高等持久法术要求增益至少持续8分钟。靠延时把轮级法术变成全天增益的，记得重新算施法者等级。
++ **重击流**先看神话专长和诡计大师。精通重击（神话）改为额外伤害骰，察觉2阶也不再解锁整套专长。
++ 道途调整都在最后一栏，依次为御衡者、灵使、巫妖和诡计大师。英文菜单将神话能力拼作 Mythic Abiltiies。表里的充裕施法、高等持久法术、精通重击（神话）和沟通2阶按 [1.4.6 实现](https://github.com/Vek17/TabletopTweaks-Reworks/tree/v1.4.6) 填写，这些选项的英文说明仍沿用旧数值。
+
+<details>
+<summary><b>战斗祭司</b> Warpriest（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 螳螂狂信徒 · 致命迷魂 | `DeadlyFascination` | 开 | 是 | 3级起改为炫目刀法。用锯齿刀击杀敌人时，30尺内其他敌人若意志豁免失败则目眩2轮。DC为10＋职业等级的一半＋敏捷调整值。双持锯齿刀和开启赤红帷幕各使DC提高2点。 |
+
+</details>
+
+<details>
+<summary><b>专长</b> Feats（1）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 法术增效 | `BolsterSpell` | 开 | 是 | 增效超魔所需的法术位由提高1环改为提高2环。 |
+
+</details>
+
+<details>
+<summary><b>神话能力</b> Mythic Abiltiies（7）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 充裕施法 | `AbundantCasting` | 开 | 是 | 充裕、精通充裕和高等充裕施法分别使1至3环、4至6环、7至9环的每环每日施法次数增加4、3、2次。神话法术书不受影响。 |
+| 大法师护甲 | `ArchmageArmor` | 开 | 是 | 须学会法师护甲才能选取。通过物品施放法师护甲不再触发。 |
+| 次元反击 | `DimensionalRetribution` | 开 | 是 | 仿照魔猫飞扑，自动传送到对手身边并发动借机攻击。 |
+| 元素狂潮 | `ElementalBarrage` | 开 | 是 | 用法术造成元素伤害后标记目标，3轮内再受另一种元素伤害时消耗标记，每个神话阶层额外造成1d6点神力伤害。 |
+| 高等持久法术 | `GreaterEnduringSpells` | 开 | 是 | 对盟友施放的增益法术持续时间达到8分钟且不足24小时时，延长至24小时。 |
+| 施法者强击 | `SpellCastersOnslaught` | 开 | 是 | 施法后1轮内，武器攻击检定加上神话阶层的一半，并根据法术描述符附加元素或神力伤害。 |
+| 不绝连击 | `UnrelentingAssault` | 开 | 是 | 每轮至少进行一次近战攻击时，近战武器伤害加值累积+4，最高+20。 |
+
+</details>
+
+<details>
+<summary><b>神话专长</b> Mythic Feats（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 精通重击（神话） | `MythicImprovedCritical` | 开 | 是 | 所选武器重击倍率为×2时额外造成3d10点伤害，倍率每高一级再加3d10点。×4时共额外造成9d10点。 |
+| 神话偷袭 | `MythicSneakAttack` | 开 | 是 | 提高偷袭伤害骰的大小（如d6变为d8），不再增加骰数。 |
+| 学派掌控 | `SchoolMastery` | 开 | 是 | 所选学派的施法者等级加值由+1提高至+2。 |
+
+</details>
+
+<details>
+<summary><b>神话道途调整</b> Mythic Reworks（50）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 御衡者 · 御衡破敌动作 | `AeonBaneAction` | 开 | 是 | 发动御衡破敌由迅捷动作改为自由动作。 |
+| 御衡者 · 御衡破敌状态名称 | `AeonBaneBuffNames` | 开 | 是 | 调整状态名称，使界面更易辨认。 |
+| 御衡者 · 御衡破敌伤害 | `AeonBaneDamage` | 开 | 是 | 修正伤害计算和显示，改善与审判官破敌的叠加。 |
+| 御衡者 · 御衡破敌图标 | `AeonBaneIcon` | 开 | 是 | 更换御衡破敌的图标。 |
+| 御衡者 · 御衡破敌法术解除 | `AeonBaneSpellDispel` | 开 | 是 | 所有法术效果均可触发解除，不再限于有攻击检定的法术。 |
+| 御衡者 · 御衡破敌法术穿透 | `AeonBaneSpellResistance` | 开 | 是 | 克服法术抗力的检定加上神话阶层。 |
+| 御衡者 · 御衡破敌轮数 | `AeonBaneUses` | 开 | 是 | 每日可用轮数为角色等级＋神话阶层的两倍。 |
+| 御衡者 · 御衡凝视动作 | `AeonGazeActionSystem` | 开 | 是 | 与审判官的审判类似，以迅捷动作同时启动多项凝视，只消耗一份资源。 |
+| 御衡者 · 御衡凝视图标 | `AeonGazeIcons` | 开 | 是 | 显示所有凝视状态及相应图标。 |
+| 御衡者 · 高等破敌施法动作 | `AeonGreaterBaneActionBoost` | 开 | 是 | 可用移动动作施放原需迅捷动作的法术。 |
+| 御衡者 · 高等破敌伤害 | `AeonGreaterBaneDamage` | 开 | 是 | 伤害并入主武器攻击，不再单独结算。 |
+| 御衡者 · 精通破敌伤害 | `AeonImprovedBaneDamage` | 开 | 是 | 修正伤害计算和界面显示。 |
+| 御衡者 · 精通破敌解除上限 | `AeonImprovedBaneDispelLimit` | 开 | 是 | 按高等解除魔法的规则，每4个施法者等级解除1个增益。施法者等级为角色等级＋神话阶层。 |
+| 御衡者 · 高等破敌解除 | `PatchAeonGreaterBaneDispel` | 开 | 是 | 首次命中必定自动解除。 |
+| 灵使 · 爱乌成长 | `AivuUpgrades` | 开 | 是 | 参考桌面规则中浩劫龙的数据，增强爱乌的属性和能力。 |
+| 灵使 · 灵使表演轮数 | `AzataPerformanceResource` | 开 | 是 | 每日可用轮数为角色等级＋神话阶层。 |
+| 灵使 · 灵使歌曲动作 | `AzataSongActions` | 开 | 是 | 开始演唱由标准动作改为移动动作。 |
+| 灵使 · 灵使歌曲图标 | `AzataSongIcons` | 开 | 是 | 每首歌使用独立图标。 |
+| 灵使 · 非战斗演唱 | `AzataSongToggles` | 开 | 是 | 战斗外也可以开始演唱。 |
+| 灵使 · 灵使法术列表 | `AzataSpellList` | 开 | 是 | 默认包含所有分支的法术。 |
+| 灵使 · 卓越魔法 | `FavorableMagic` | 开 | 是 | 适用于法术、类法术能力和超自然能力。 |
+| 灵使 · 惊世神力 | `IncredibleMight` | 开 | 是 | 士气加值改为神话加值。 |
+| 灵使 · 同生共死 | `LifeBondingFriendship` | 开 | 是 | 同伴在濒死后可共同承受的攻击次数改为按灵使的神话阶层计算，不再依赖魅力。 |
+| 灵使 · 虹彩箭 | `RainbowArrows` | 开 | 是 | 除伤害外，意志豁免失败的敌人还会随机受到一种减益，持续3轮。 |
+| 灵使 · 钢铁之歌 | `SongsOfSteel` | 开 | 是 | 改为群体增益，每个施法者等级持续10分钟。 |
+| 灵使 · 超音速 | `SupersonicSpeed` | 开 | 是 | 除加速术外，再获得一次额外攻击。 |
+| 灵使 · 灵动魔法 | `ZippyMagic` | 开 | 是 | 适用于法术、类法术能力和超自然能力。施加增益时可手动关闭。 |
+| 巫妖 · 夺命魔法 | `DeadlyMagic` | 开 | 是 | 每日可用轮数为3＋神话阶层的一半。 |
+| 巫妖 · 腐烂之触 | `DecayingTouch` | 开 | 是 | 重写伤害结算，修复伤害施加异常。 |
+| 巫妖 · 噬星之寒 | `EclipseChill` | 开 | 是 | 每日可用轮数为3＋神话阶层的一半。DC为10＋角色等级的一半＋神话阶层＋最高属性调整值。 |
+| 巫妖 · 操纵恐惧 | `FearControl` | 开 | 是 | DC为10＋角色等级的一半＋神话阶层＋最高属性调整值。 |
+| 巫妖 · 污秽偷袭 | `TainedSneakAttack` | 开 | 是 | 法术也可触发。DC为10＋角色等级的一半＋神话阶层＋最高属性调整值。 |
+| 诡计大师 · 或然之缚 | `BoundOfPossibility` | 开 | 是 | 穿戴此披风的诡计大师进行技能检定时掷两次取高。 |
+| 诡计大师 · 诡计成长 | `Progression` | 开 | 是 | 调整获得各阶诡计的顺序。 |
+| 诡计大师 · 知识（神秘）2阶 | `TricksterKnowledgeArcana2` | 开 | 是 | 更新并强化可添加的附魔列表。 |
+| 诡计大师 · 知识（神秘）3阶 | `TricksterKnowledgeArcana3` | 开 | 是 | 更新并强化可添加的附魔列表。 |
+| 诡计大师 · 学识（自然）3阶 | `TricksterLoreNature3` | 开 | 是 | 重做战利品列表，增加可获得的物品种类。 |
+| 诡计大师 · 学识（宗教）2、3阶 | `TricksterLoreReligion2/3` | 开 | 是 | 领域能力以角色等级为牧师等级，以神话阶层为感知调整值。可选领域痴迷，领域法术改用独立法术书，不再作为类法术能力。 |
+| 诡计大师 · 灵巧3阶 | `TricksterMobility3` | 开 | 是 | 对所有攻击检定生效，包括法术攻击检定。 |
+| 诡计大师 · 察觉1阶 | `TricksterPerception1` | 开 | 是 | 常驻识破隐形，自动侦测潜行的生物，并重掷隐蔽检定。 |
+| 诡计大师 · 察觉2阶 | `TricksterPerception2` | 开 | 是 | 不再解锁专长。无视重击与偷袭免疫，重掷护命检定，重击威胁范围扩大2点，不受精通重击等效果倍增。 |
+| 诡计大师 · 察觉3阶 | `TricksterPerception3` | 开 | 是 | 60尺内所有盟友共享你的察觉诡计。 |
+| 诡计大师 · 沟通2阶 | `TricksterPersuasion2` | 开 | 是 | 挫败士气后，目标须通过DC为10＋沟通技能等级的意志豁免，否则恍惚1轮。其攻击和伤害检定另承受1＋神话阶层一半的减值。 |
+| 诡计大师 · 沟通3阶 | `TricksterPersuasion3` | 开 | 是 | 挫败士气后，目标每轮有50%概率攻击最近的目标。AC和法术抗力降低神话阶层点，豁免降低1＋神话阶层的一半。 |
+| 诡计大师 · 隐匿1阶 | `TricksterStealth1` | 开 | 是 | 真知术、识破隐形和思维感知等预言魔法无法看破此隐形。 |
+| 诡计大师 · 隐匿2阶 | `TricksterStealth2` | 开 | 是 | 真知术、识破隐形和思维感知等预言魔法无法看破此隐形。 |
+| 诡计大师 · 隐匿能力名称 | `TricksterStealthAbilityName` | 开 | 是 | 修复隐匿能力的命名。 |
+| 诡计大师 · 巧手3阶 | `TricksterTrickery3` | 开 | 是 | 为1阶和2阶巧手诡计附加瞬发和及远。 |
+| 诡计大师 · 使用魔法装置2阶 | `TricksterUseMagicDevice2` | 开 | 是 | 除无限使用魔杖外，还获得完全正常超魔。 |
+| 诡计大师 · 更新图标 | `UpdateIcons` | 开 | 是 | 换用独立的新图标。 |
+
+</details>
 
 
 -------------------------------------------
@@ -1894,18 +1377,30 @@
 > *修改内容：* 夹击规则<br>
 > *新增内容：* 相关专长<br>
 + **TTT**的新扩展附件，主要集中在**夹击规则**的修改
-+ 恢复了桌面规则对夹击角度的要求，同时增加了相关专长
-<table>
-<tr><th colspan="3">修改列表</th></tr> 
-<tr><td>分类</td><td>名称</td><td>效果</td></tr>  
-    <tr><td rowspan="3">专长<br>Feats</td>
-      <td>Improved Outflank
-        </td><td>精通包抄：降低夹击所需角度</td></tr>  
-      <tr><td>Gang Up
-        </td><td>一拥而上：至少两个盟友与敌人邻接时视同形成夹击</td></tr>  
-      <tr><td>Pack Flanking
-        </td><td>兽群围猎 ：与动物伙伴威胁同一个对手视同形成夹击</td></tr>  
-</table>
++ 以前两个人围着同一个怪站在同一边也能夹击。装上这个扩展后，绕到敌人另一边才有意义。以下按 **0.2.1** 整理。
+
+**夹击设置（Flanking Settings）**
+
+| 选项 | 默认 | 效果 |
+|---|:---:|---|
+| 禁用所有夹击机制（Disable All Flanking Mechanics） | 关 | 关闭扩展的夹击改动和新增专长，沿用原版判定。 |
+| 给予敌人一拥而上（Give Enemies Gang Up） | 开 | 下项开启时，敌人按威胁人数判定，至少3人威胁同一目标即可夹击，无需检查角度。 |
+| 敌人也使用新的夹击规则（Apply New Flanking rules to Enemies） | 开 | 关闭后敌人按原来的两人威胁判定。想让敌人也看站位，保持这一项开启并关闭上一项。 |
+| 夹击角度（Flanking Angle） | 130° | 以目标为顶点，计算两名攻击者之间的夹角。可设为0°至180°。 |
+| 精通包抄的夹击角度（Improved Outflank Flanking Angle） | 80° | 适用精通包抄时的最低夹角，上限为普通夹击角度。 |
+
+**新增专长（Added Feats）**
+
+<details>
+<summary><b>新增专长</b> Added Feats（3）</summary>
+
+| 选项 | 配置键 | 默认 | 房规 | 开启后的效果 |
+|---|---|:---:|:---:|---|
+| 一拥而上 | `GangUp` | 开 | — | 至少两名盟友威胁同一对手时，无论你站在哪里，都视为夹击该对手。 |
+| 精通包抄 | `ImprovedOutflank` | 开 | — | 与同样拥有此专长的盟友共同威胁目标时，最低夹角默认降至80°。拥有独行战术时不要求盟友也有该专长。 |
+| 兽群围猎 | `PackFlanking` | 开 | — | 你和动物伙伴均有此专长且共同威胁同一对手时，无论站位如何，双方均视为夹击该对手。 |
+
+</details>
 
 -------------------------------------------
 ### [WrathMods-MultipleArchetypes](https://github.com/Vek17/WrathMods-MultipleArchetypes)
@@ -5272,7 +4767,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 ### [RandomReinforcementsperEncounter](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/839)
 > *前置：* 无<br>
-> *中文：* UMM菜单选项无法汉化<br>
+> *中文：* 尚无对应的 UMM 菜单汉化包<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 开战时在敌人附近刷出随机援军，回合制和即时制都能用
 + 自动计算队伍的平均 CR，生成匹配队伍等级的随机敌人

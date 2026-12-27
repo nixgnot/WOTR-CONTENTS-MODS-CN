@@ -1,0 +1,20 @@
+{
+  "LocalizedStrings": [
+    {"Key": "UMM/TabletopTweaks-Flanking/Homebrew", "zhCN": "房规"},
+    {"Key": "UMM/TabletopTweaks-Flanking/SOME SETTINGS WILL NOT BE UPDATED UNTIL YOU RESTART YOUR GAME.", "zhCN": "部分设置需要重启游戏才能生效。"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Flanking Settings", "zhCN": "夹击设置"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Added Feats", "zhCN": "新增专长"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Disable All Flanking Mechanics", "zhCN": "禁用所有夹击机制"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Give Enemies Gang Up (Flanking when 2 or more allies are threatening regardless of positioning)", "zhCN": "给予敌人一拥而上（敌方共需3人威胁同一目标，无视站位）"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Apply New Flanking rules to Enemies", "zhCN": "敌人也使用新的夹击规则"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Flanking Angle", "zhCN": "夹击角度"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Improved Outflank Flanking Angle", "zhCN": "精通包抄的夹击角度"},
+    {"Key": "UMM/TabletopTweaks-Flanking/New Settings Off By Default", "zhCN": "默认关闭后续新增的选项"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Improved Outflank", "zhCN": "精通包抄"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Whenever you and an ally who also has this feat are threatening the same foe, you are considered to be flanking if you are at least perpendicular with your ally.", "zhCN": "与同样拥有此专长的盟友共同威胁目标时，最低夹角默认降至80°。拥有独行战术时不要求盟友也有该专长。"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Gang Up", "zhCN": "一拥而上"},
+    {"Key": "UMM/TabletopTweaks-Flanking/You are considered to be flanking an opponent if at least two of your allies are threatening that opponent, regardless of your actual positioning.", "zhCN": "至少两名盟友威胁同一对手时，无论你站在哪里，都视为夹击该对手。"},
+    {"Key": "UMM/TabletopTweaks-Flanking/Pack Flanking", "zhCN": "兽群围猎"},
+    {"Key": "UMM/TabletopTweaks-Flanking/When you and your companion creature have this feat, and you both threaten the same opponent, you are both considered to be flanking that opponent regardless of your actual positioning.", "zhCN": "你和动物伙伴均有此专长且共同威胁同一对手时，无论站位如何，双方均视为夹击该对手。"}
+  ]
+}

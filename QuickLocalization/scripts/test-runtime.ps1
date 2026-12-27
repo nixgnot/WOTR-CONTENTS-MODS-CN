@@ -162,6 +162,9 @@ try {
     foreach ($errorItem in [QuickLocalization.Main]::Exceptions) { Write-Host $errorItem.InnerException }
     Assert-Equal ([QuickLocalization.Main]::Exceptions.Count) 0 'Repository translation errors'
     Assert-Equal ([QuickLocalization.Main]::SuccessLoadCount + [QuickLocalization.Main]::SkippedMissingModCount) ([QuickLocalization.Main]::AllTextCount) 'Unaccounted files'
+    $menuKey = 'UMM/TabletopTweaks-Base/Fixes'
+    Assert-Equal ([QuickLocalization.Main]::LoadedTextsByKey[$menuKey]) '规则修复' 'UMM sidecar loaded'
+    Assert-Equal $pack.GetText($menuKey, $false) '' 'Menu text stays outside the game localization pack'
     $count = [QuickLocalization.Main]::LoadedTextsByKey.Count
     if ($count -lt 9000) { throw "Unexpectedly few translations ($count)" }
     Write-Host "Loaded $count keys. Missing TTT targets skipped:" ([QuickLocalization.Main]::SkippedMissingModCount)
