@@ -47,9 +47,12 @@ namespace QuickLocalization
                         Patch(harmony, method, "Grid" + i);
                 }
             }
-            // TTT draws its checkboxes directly via GUIStyle.Draw.
-            var ui = AccessTools.TypeByName("TabletopTweaks.Core.UMMTools.Private.UI");
-            if (ui != null) Patch(harmony, AccessTools.Method(ui, "LabelContent", new[] { typeof(string) }), nameof(Title));
+            // TTT and ModKit draw checkboxes directly via GUIStyle.Draw.
+            foreach (var typeName in new[] { "TabletopTweaks.Core.UMMTools.Private.UI", "ModKit.Private.UI" })
+            {
+                var ui = AccessTools.TypeByName(typeName);
+                if (ui != null) Patch(harmony, AccessTools.Method(ui, "LabelContent", new[] { typeof(string) }), nameof(Title));
+            }
         }
 
         private static void Patch(Harmony harmony, MethodInfo method, string prefix, string finalizer = null)

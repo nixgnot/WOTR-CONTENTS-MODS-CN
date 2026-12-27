@@ -1,0 +1,276 @@
+{
+  "LocalizedStrings": [
+    {
+      "Key": "UMM/IsekaiMod/Added Content",
+      "zhCN": "新增内容"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Settings",
+      "zhCN": "设置"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Select your preferred settings and restart your game.",
+      "zhCN": "选择设置后请重启游戏。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/New Settings Off By Default",
+      "zhCN": "默认关闭后续新增的选项"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Homebrew",
+      "zhCN": "房规"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Appearance",
+      "zhCN": "外观"
+    },
+    {
+      "Key": "UMM/IsekaiMod/: when an update adds a setting to the groups below, it starts switched off instead of on. Settings you have already set are unchanged. Restart.",
+      "zhCN": "：更新后，下列分组的新选项默认关闭，已设置的项目不受影响。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai",
+      "zhCN": "异世界"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Other",
+      "zhCN": "其他"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Set the Isekai Protagonist's default clothes. ",
+      "zhCN": "设置异世界主角的默认服装。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Remember to restart!",
+      "zhCN": "请记得重启游戏！"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Any setting can be changed on an existing save: nothing a character already has is removed. Restart the game after changing a setting unless its text says otherwise.",
+      "zhCN": "可随时在已有存档上调整设置。角色已获得的内容不会被移除。除非另有说明，更改后请重启游戏。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Exclude Companions and Mercenaries from having the Isekai Protagonist Class. Companions who already have Isekai levels keep them. Applies at once.",
+      "zhCN": "禁止队友和佣兵选择异世界主角职业。已获得的职业等级保留。立即生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Allow Main Character to take Otherworld Retinue Prestige Class. Off: levels already taken are kept. Applies at once.",
+      "zhCN": "允许主角选择异界随从进阶职业。关闭后保留已取得的等级。立即生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Restrict Exceptional Feats to the Isekai Protagonist Class. Applies to new picks; feats already taken are kept. Has no effect when the Isekai Protagonist class is not offered, and a Trickster main character ignores it, since Trickster ignores feat prerequisites. Restart.",
+      "zhCN": "超凡专长仅限异世界主角选取。已选专长保留。未启用该职业时无限制。诡计大师主角无视专长先决条件，也不受此限制。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Restrict Mythic Overpowered Abilities to the Isekai Protagonist Class. Applies to new picks; picks already made are kept. Restart.",
+      "zhCN": "神话超模力量仅限异世界主角选取。仅影响后续选择，已有能力保留。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Restrict Mythic Special Powers to the Isekai Protagonist Class. Applies to new picks; picks already made are kept. Restart.",
+      "zhCN": "神话特殊能力仅限异世界主角选取。仅影响后续选择，已有能力保留。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Mythic Overpowered Abilities no longer restricted to one. Off: extra picks already made are kept. Restart.",
+      "zhCN": "允许选取多项神话超模力量。关闭后保留已选的额外能力。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Mythic Special Powers no longer restricted to one. Off: extra picks already made are kept. Restart.",
+      "zhCN": "允许选取多项神话特殊能力。关闭后保留已选的额外能力。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Merge the Isekai Protagonist spell list with the other mods' spell lists. Off: spells already known are kept; only new picks use the smaller list. Restart.",
+      "zhCN": "将其他模组的法术列表并入异世界主角的法术列表。关闭后保留已知法术，只有后续选法术时列表会缩小。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai Protagonist Spells Known Multiplier: multiplies the number of spells known at every level. 1 = like a sorcerer (37 spells known at level 20), 2 = twice that (the default, matching the doubled spells per day), 6 = knows most of the spell list by level 20. Applies to future level-ups only: levels already taken are not recalculated, and spells already known are kept. Restart.",
+      "zhCN": "异世界主角每级已知法术数量的倍率。1倍与术士相同（20级时37道），默认2倍，与每日施法次数的增幅相同。6倍在20级时能学会大部分法术。只影响后续升级，不重算已有等级，不移除已知法术。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/x spells known",
+      "zhCN": "倍已知法术"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Native Level Uncapping (Levels 21 to 40) for characters whose first class is Isekai Protagonist. Every other character, companions included, stays capped at 20. Off: no new levels past 20; levels and features already gained are kept. Applies at once.",
+      "zhCN": "为首个职业是异世界主角的角色开放21至40级。其他角色（含队友）仍以20级为上限。关闭后无法继续升至20级以上，已有等级和能力保留。立即生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Dynamic Cosmic Threat Scaling for Enemies: from level 10, enemies gain +2 to attack, AC and saves, and 2 more every 5 levels (+4 at 15, +6 at 20, up to +14 at 40), times the multiplier. Enemies also gain +1 to attack, AC and saves per mythic rank of the main character. Only when an Isekai Protagonist is in the party; never in army battles or the coliseum. Off: an enemy loses the bonus the next time it joins a fight.",
+      "zhCN": "启用动态宇宙威胁。10级起敌人的攻击、AC和豁免获得+2，每5级再提高2点（15级+4，20级+6，40级最高+14），再乘以下方倍率。主角每有1个神话阶层，敌人还会额外获得+1。须有异世界主角在队，不影响军团战和竞技场。关闭后，敌人下次参战时失去加值。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Cosmic Threat Difficulty Multiplier (multiplies the enemy attack, AC and save bonus; lowering it takes effect the next time an enemy joins a fight)",
+      "zhCN": "宇宙威胁难度倍率（调整敌人攻击、AC和豁免加值。降低后，敌人下次参战时生效）"
+    },
+    {
+      "Key": "UMM/IsekaiMod/x",
+      "zhCN": "倍"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Rampant Cheating: with more than one Isekai Protagonist in the party, each enemy gains +4 attack, AC and saves, +100 temporary hit points and an extra attack for that fight. Cosmic Retribution: for every 3 cheats in the party (Cosmic bottles drunk, Forbidden Cheats, and 10 per extra protagonist), each enemy gains +2 attack, AC and saves and +100 temporary hit points (times the multiplier, at most 50 stacks), and from 5 stacks True Seeing, Freedom of Movement and an extra attack. Only when an Isekai Protagonist is in the party. Off: no new curses; a curse already on an enemy ends with its fight.",
+      "zhCN": "启用肆意作弊。队中有多名异世界主角时，敌人在本场战斗中获得攻击、AC和豁免+4，另加100点临时生命值和一次攻击。宇宙惩戒按全队每3点作弊值叠加一次（宇宙药瓶、禁忌作弊及每位额外主角的10点）。每层攻击、AC和豁免+2，另加100点临时生命值，受倍率影响，最多50层。5层起额外获得真知术、行动自如和一次攻击。须有异世界主角在队。关闭后不再施加新诅咒，已有诅咒持续至战斗结束。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Rival Reincarnator Encounters: one in ten enemies of CR at least your level becomes a Rival worth 100 Cosmic Coins, once. Only when an Isekai Protagonist is in the party; never story bosses, summons or army battles. Off: no new Rivals; existing Rivals still pay. Applies to fights that start after the change.",
+      "zhCN": "启用转生者宿敌遭遇。挑战等级不低于你的等级的敌人有10%概率成为宿敌，每名宿敌可一次性获得100枚宇宙币。须有异世界主角在队，不影响剧情首领、召唤物和军团战。关闭后不再生成宿敌，已有宿敌仍提供奖励。下场战斗生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Dimensional Reinforcements: a story boss below 50% HP calls a small wave of demons suited to the chapter, once. Only when an Isekai Protagonist is in the party; never plot-critical or yielding bosses. Off: no new waves; a wave already called leaves when its fight ends. Applies at once.",
+      "zhCN": "启用次元援军。剧情首领生命值低于50%时，可召来一小队符合当前章节的恶魔，每场限一次。须有异世界主角在队，关键剧情首领和会投降的首领除外。关闭后不再增援，已到场的援军在战斗结束后离开。立即生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Constellations and Cosmic Sponsorships. Turning this off takes effect at once: every Cosmic Coin source stops, the Cosmic Sponsorship Store closes and the broadcasts go quiet; coins, relics and features already earned are kept. If the game was started with it off, turning it on restores the coins and the store at once; the broadcasts, the paid dialogue answers and the sponsor badges need a restart.",
+      "zhCN": "启用星座与宇宙赞助。关闭后立即停止发放宇宙币，关闭赞助商店并暂停广播，已获得的宇宙币、遗物和能力保留。若启动游戏时未启用，重新开启后宇宙币和商店立即恢复，广播、付费对话和赞助者徽章需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable the Constellation Chat Overlay: a live broadcast panel that stays on screen, with the History button and the archive window on it. Off: broadcasts are still archived but nothing is drawn.",
+      "zhCN": "显示星座聊天浮窗，包含实时广播、历史按钮和存档窗口。关闭后仍会保存广播记录。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Constellation Chat Message Duration",
+      "zhCN": "星座聊天消息停留时间"
+    },
+    {
+      "Key": "UMM/IsekaiMod/seconds",
+      "zhCN": "秒"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Constellation Chat Position (0 = Top Right, 1 = Top Left, 2 = Bottom Right)",
+      "zhCN": "星座聊天位置（0为右上，1为左上，2为右下）"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Constellation Chat Messages On Screen (how tall the live panel is; it keeps a longer backlog you can scroll back through)",
+      "zhCN": "星座聊天显示条数（决定面板高度，滚动可查看更早的消息）"
+    },
+    {
+      "Key": "UMM/IsekaiMod/messages",
+      "zhCN": "条消息"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Constellation Chat Arrival Pace (the gap between the lines of one broadcast, so they arrive like a live chat; 0 posts the whole broadcast at once)",
+      "zhCN": "星座聊天发送间隔（同一条广播逐行显示的间隔，设为0则一次显示全文）"
+    },
+    {
+      "Key": "UMM/IsekaiMod/tenths of a second",
+      "zhCN": "十分之一秒"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Enable Dimensional Arena (Planar Coliseum). Off: the Otherworldly Emissary leaves, the coliseum entrances, map tiles and trials are hidden, and the loop no longer asks for the arenas; rewards and progress already earned are kept. Applies at once, except the barren anomalies an Isekai Protagonist receives at level 1, which follow the setting the game was started with.",
+      "zhCN": "启用次元竞技场（位面竞技场）。关闭后异界使者离开，入口、地图区域和试炼隐藏，循环不再要求完成竞技场。已有奖励及进度保留。立即生效，但异世界主角1级获得的荒芜异常仍按启动游戏时的设置决定。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/I own Pathfinder: Kingmaker. Use this when your Kingmaker saves are not found: it counts Kingmaker as detected, so the Sylvan Fey Alliance quest can start in Act 3 and the Treaty of the Stolen Lands is offered. Off: detection uses the Kingmaker save folder only; a Sylvan quest already started can still be finished, and rewards already earned are kept. Applies at once.",
+      "zhCN": "我拥有《开拓者：拥王者》。找不到存档时可勾选，视为已检测到游戏，以便在第三章开启林地妖精同盟任务并获得失窃之地条约。关闭后仅检测存档目录。已开始的任务仍可完成，已有奖励保留。立即生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disabling a spellbook applies only to characters who take that archetype while the setting is on: they never get the book, even if the setting is turned off later. Characters who already have the archetype keep their spellbook either way. Restart.",
+      "zhCN": "禁用法术书只影响在禁用期间取得相应变体的角色。这些角色以后即使重新打开法术书选项也不会获得该法术书。已拥有变体的角色始终保留原有法术书。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable Spellbook",
+      "zhCN": "禁用法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable Martial God Spellbook.",
+      "zhCN": "禁用武神法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable God Emperor Spellbook.",
+      "zhCN": "禁用神皇法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable Hero Spellbook.",
+      "zhCN": "禁用英雄法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable Mastermind Spellbook.",
+      "zhCN": "禁用心灵大师法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable Overlord Spellbook.",
+      "zhCN": "禁用霸王法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Disable Shadow Monarch Spellbook.",
+      "zhCN": "禁用暗影君王法术书"
+    },
+    {
+      "Key": "UMM/IsekaiMod/New Settings Off By Default: when an update adds a setting to the groups below, it starts switched off instead of on. Settings you have already set are unchanged. Restart.",
+      "zhCN": "默认关闭后续新增的选项：更新后，下列分组的新选项默认关闭，已设置的项目不受影响。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/<b>New Settings Off By Default</b>: when an update adds a setting to the groups below, it starts switched off instead of on. Settings you have already set are unchanged. Restart.",
+      "zhCN": "<b>默认关闭后续新增的选项</b>：更新后，下列分组的新选项默认关闭，已设置的项目不受影响。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Set the Isekai Protagonist's default clothes. Remember to restart!",
+      "zhCN": "设置异世界主角的默认服装。请记得重启游戏！"
+    },
+    {
+      "Key": "UMM/IsekaiMod/<b>Set the Isekai Protagonist's default clothes. </b>Remember to restart!",
+      "zhCN": "<b>设置异世界主角的默认服装。</b>请记得重启游戏！"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai Backgrounds",
+      "zhCN": "异世界背景"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Offers the Isekai backgrounds at character creation. Off: they are no longer offered; a character who has one keeps it. Restart the game after changing.",
+      "zhCN": "创建角色时可选异世界背景。关闭后保留已有背景。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai Deities",
+      "zhCN": "异世界神祇"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Offers the Isekai gods in the deity selection. Off: they are no longer offered and the deity list is left as it is without the mod; a character who follows one keeps that deity. Restart the game after changing.",
+      "zhCN": "在信仰列表中加入异世界神祇。关闭后恢复原有列表，已选信仰保留。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai Dialogue",
+      "zhCN": "异世界对话"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Shows the extra Isekai Protagonist answers in vanilla conversations. Off: those answers are hidden; choices already made stay made. Takes effect the next time a conversation opens.",
+      "zhCN": "在原版对话中加入异世界主角的专属回答。关闭后隐藏这些选项，不会撤销已做出的选择。下次打开对话时生效。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai Heritages",
+      "zhCN": "异世界血统"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Offers the Isekai heritages at character creation. Off: they are no longer offered; a character who has one keeps it and all its bonuses. Restart the game after changing.",
+      "zhCN": "创建角色时可选异世界血统。关闭后保留已有血统及其加值。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Isekai Protagonist",
+      "zhCN": "异世界主角"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Offers the Isekai Protagonist class and its prestige classes. Off: new characters cannot take them; a character who already has Isekai levels keeps them, keeps every feature and can still level the class. Restart the game after changing.",
+      "zhCN": "启用异世界主角及其进阶职业。关闭后新角色无法选取，已有等级和能力保留，仍可继续升级。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Exceptional Feats",
+      "zhCN": "超凡专长"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Offers the Exceptional feats in feat selection. Off: they are no longer offered; feats already taken are kept. Restart the game after changing.",
+      "zhCN": "允许选取超凡专长。关闭后保留已选专长。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Mythic Class Feature",
+      "zhCN": "神话道途特性"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Offers Blessing of the Mythic (mythic traits from other paths) in the Overpowered Ability, Special Power and mythic ability selections. Only offered while the Isekai Protagonist class is offered too. Off: it is no longer offered; picks already made are kept. Restart the game after changing.",
+      "zhCN": "允许从超模力量、特殊能力和神话能力中选择神话赐福，取得其他道途的特性。须同时启用异世界主角职业。关闭后保留已选能力。需重启。"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Relax Legacy Choices",
+      "zhCN": "放宽传承限制"
+    },
+    {
+      "Key": "UMM/IsekaiMod/Do not restrict what Legacy choices are available as a second choice by archetype. Off: the restriction applies to new picks only; Legacies already taken are kept. Restart the game after changing.",
+      "zhCN": "选择第二项传承时不受变体限制。关闭后只限制后续选择，已有传承保留。需重启。"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+[
+  {
+    "Key": "randomequipment.settings.randomequipment.settings.title",
+    "ProcessTemplates": false,
+    "enGB": "Random Equipment",
+    "zhCN": "随机装备（Random Equipment）"
+  },
+  {
+    "Key": "randomequipment.settings.logging-sub-header",
+    "ProcessTemplates": false,
+    "enGB": "Logging",
+    "zhCN": "日志"
+  },
+  {
+    "Key": "randomequipment.settings.download-sub-header",
+    "ProcessTemplates": false,
+    "enGB": "Auto Update Loot List",
+    "zhCN": "自动更新战利品列表"
+  },
+  {
+    "Key": "randomequipment.settings.deault-sub-header",
+    "ProcessTemplates": false,
+    "enGB": "Defaults",
+    "zhCN": "默认设置"
+  },
+  {
+    "Key": "randomequipment.settings.standard-sub-header",
+    "ProcessTemplates": false,
+    "enGB": "Standard Containers",
+    "zhCN": "普通容器"
+  },
+  {
+    "Key": "randomequipment.settings.hidden-sub-header",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Containers",
+    "zhCN": "隐藏容器"
+  },
+  {
+    "Key": "randomequipment.settings.locked-sub-header",
+    "ProcessTemplates": false,
+    "enGB": "Locked Containers",
+    "zhCN": "上锁容器"
+  },
+  {
+    "Key": "randomequipment.settings.chance-standard-label",
+    "ProcessTemplates": false,
+    "enGB": "Standard Chance of Random Loot",
+    "zhCN": "普通容器随机装备概率"
+  },
+  {
+    "Key": "randomequipment.settings.chance-hidden-label",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Chance of Random Loot",
+    "zhCN": "隐藏容器随机装备概率"
+  },
+  {
+    "Key": "randomequipment.settings.chance-locked-label",
+    "ProcessTemplates": false,
+    "enGB": "Locked Chance of Random Loot",
+    "zhCN": "上锁容器随机装备概率"
+  },
+  {
+    "Key": "randomequipment.settings.usables-standard-label",
+    "ProcessTemplates": false,
+    "enGB": "Standard Chance of Random Usables",
+    "zhCN": "普通容器随机消耗品概率"
+  },
+  {
+    "Key": "randomequipment.settings.usables-hidden-label",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Chance of Random Usables",
+    "zhCN": "隐藏容器随机消耗品概率"
+  },
+  {
+    "Key": "randomequipment.settings.usables-locked-label",
+    "ProcessTemplates": false,
+    "enGB": "Locked Chance of Random Usables",
+    "zhCN": "上锁容器随机消耗品概率"
+  },
+  {
+    "Key": "randomequipment.settings.min-mod-standard-label",
+    "ProcessTemplates": false,
+    "enGB": "Standard Minimum Level Modifier",
+    "zhCN": "普通容器最低等级调整值"
+  },
+  {
+    "Key": "randomequipment.settings.min-mod-hidden-label",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Minimum Level Modifier",
+    "zhCN": "隐藏容器最低等级调整值"
+  },
+  {
+    "Key": "randomequipment.settings.min-mod-locked-label",
+    "ProcessTemplates": false,
+    "enGB": "Locked Minimum Level Modifier",
+    "zhCN": "上锁容器最低等级调整值"
+  },
+  {
+    "Key": "randomequipment.settings.max-mod-standard-label",
+    "ProcessTemplates": false,
+    "enGB": "Standard Maximum Level Modifier",
+    "zhCN": "普通容器最高等级调整值"
+  },
+  {
+    "Key": "randomequipment.settings.max-mod-hidden-label",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Maximum Level Modifier",
+    "zhCN": "隐藏容器最高等级调整值"
+  },
+  {
+    "Key": "randomequipment.settings.max-mod-locked-label",
+    "ProcessTemplates": false,
+    "enGB": "Locked Maximum Level Modifier",
+    "zhCN": "上锁容器最高等级调整值"
+  },
+  {
+    "Key": "randomequipment.settings.shift-standard-label",
+    "ProcessTemplates": false,
+    "enGB": "Standard Random Modifier Curve Shift",
+    "zhCN": "普通容器等级分布偏移"
+  },
+  {
+    "Key": "randomequipment.settings.shift-hidden-label",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Random Modifier Curve Shift",
+    "zhCN": "隐藏容器等级分布偏移"
+  },
+  {
+    "Key": "randomequipment.settings.shift-locked-label",
+    "ProcessTemplates": false,
+    "enGB": "Locked Random Modifier Curve Shift",
+    "zhCN": "上锁容器等级分布偏移"
+  },
+  {
+    "Key": "randomequipment.settings.scale-standard-label",
+    "ProcessTemplates": false,
+    "enGB": "Standard Random Curve Scale",
+    "zhCN": "普通容器等级分布宽度"
+  },
+  {
+    "Key": "randomequipment.settings.scale-hidden-label",
+    "ProcessTemplates": false,
+    "enGB": "Hidden Random Curve Scale",
+    "zhCN": "隐藏容器等级分布宽度"
+  },
+  {
+    "Key": "randomequipment.settings.scale-locked-label",
+    "ProcessTemplates": false,
+    "enGB": "Locked Random Curve Scale",
+    "zhCN": "上锁容器等级分布宽度"
+  },
+  {
+    "Key": "randomequipment.settings.chance-standard-description",
+    "ProcessTemplates": false,
+    "enGB": "Percent chance that a standard loot container contains random loot. The random loot will be based off your level. The main random item will be only given once and never given as a random award again",
+    "zhCN": "普通容器出现随机装备的概率。装备根据角色等级决定。同一件主要随机装备只会作为随机奖励出现一次。"
+  },
+  {
+    "Key": "randomequipment.settings.chance-hidden-description",
+    "ProcessTemplates": false,
+    "enGB": "Percent chance that a hidden loot container contains random loot. The random loot will be based off your level. The main random item will be only given once and never given as a random award again",
+    "zhCN": "隐藏容器出现随机装备的概率。装备根据角色等级决定。同一件主要随机装备只会作为随机奖励出现一次。"
+  },
+  {
+    "Key": "randomequipment.settings.chance-locked-description",
+    "ProcessTemplates": false,
+    "enGB": "Percent chance that a locked loot container contains random loot. The random loot will be based off your level. The main random item will be only given once and never given as a random award again",
+    "zhCN": "上锁容器出现随机装备的概率。装备根据角色等级决定。同一件主要随机装备只会作为随机奖励出现一次。"
+  },
+  {
+    "Key": "randomequipment.settings.usables-standard-description",
+    "ProcessTemplates": false,
+    "enGB": "Chance of a random usable items to be added to the chest in addition to the main random item.",
+    "zhCN": "除主要随机装备外，容器内额外出现随机消耗品的概率。"
+  },
+  {
+    "Key": "randomequipment.settings.usables-hidden-description",
+    "ProcessTemplates": false,
+    "enGB": "Chance of a random usable items to be added to the chest in addition to the main random item.",
+    "zhCN": "除主要随机装备外，容器内额外出现随机消耗品的概率。"
+  },
+  {
+    "Key": "randomequipment.settings.usables-locked-description",
+    "ProcessTemplates": false,
+    "enGB": "Chance of a random usable items to be added to the chest in addition to the main random item.",
+    "zhCN": "除主要随机装备外，容器内额外出现随机消耗品的概率。"
+  },
+  {
+    "Key": "randomequipment.settings.min-mod-standard-description",
+    "ProcessTemplates": false,
+    "enGB": "Sometimes your more or less lucky in the quality of the items found. This is the minimum level modifier that could be applied. A random modifier will be selected between the min and the max on each container. Results in the middle of the two modifiers are much more likely than the ends.",
+    "zhCN": "装备等级调整值的下限。每个容器在上下限之间随机取值，接近中间的数值更常见。"
+  },
+  {
+    "Key": "randomequipment.settings.min-mod-hidden-description",
+    "ProcessTemplates": false,
+    "enGB": "Sometimes your more or less lucky in the quality of the items found. This is the minimum level modifier that could be applied. A random modifier will be selected between the min and the max on each container. Results in the middle of the two modifiers are much more likely than the ends.",
+    "zhCN": "装备等级调整值的下限。每个容器在上下限之间随机取值，接近中间的数值更常见。"
+  },
+  {
+    "Key": "randomequipment.settings.min-mod-locked-description",
+    "ProcessTemplates": false,
+    "enGB": "Sometimes your more or less lucky in the quality of the items found. This is the minimum level modifier that could be applied. A random modifier will be selected between the min and the max on each container. Results in the middle of the two modifiers are much more likely than the ends.",
+    "zhCN": "装备等级调整值的下限。每个容器在上下限之间随机取值，接近中间的数值更常见。"
+  },
+  {
+    "Key": "randomequipment.settings.max-mod-standard-description",
+    "ProcessTemplates": false,
+    "enGB": "Sometimes your more or less lucky in the quality of the items found. This is the maximum level modifier that could be applied. A random modifier will be selected between the min and the max on each container. Results in the middle of the two modifiers are much more likely than the ends.",
+    "zhCN": "装备等级调整值的上限。每个容器在上下限之间随机取值，接近中间的数值更常见。"
+  },
+  {
+    "Key": "randomequipment.settings.max-mod-hidden-description",
+    "ProcessTemplates": false,
+    "enGB": "Sometimes your more or less lucky in the quality of the items found. This is the maximum level modifier that could be applied. A random modifier will be selected between the min and the max on each container. Results in the middle of the two modifiers are much more likely than the ends.",
+    "zhCN": "装备等级调整值的上限。每个容器在上下限之间随机取值，接近中间的数值更常见。"
+  },
+  {
+    "Key": "randomequipment.settings.max-mod-locked-description",
+    "ProcessTemplates": false,
+    "enGB": "Sometimes your more or less lucky in the quality of the items found. This is the maximum level modifier that could be applied. A random modifier will be selected between the min and the max on each container. Results in the middle of the two modifiers are much more likely than the ends.",
+    "zhCN": "装备等级调整值的上限。每个容器在上下限之间随机取值，接近中间的数值更常见。"
+  },
+  {
+    "Key": "randomequipment.settings.shift-standard-description",
+    "ProcessTemplates": false,
+    "enGB": "While the default random distribution curve makes the middle numbers much more likely to be picked than the min or max this will adjust where the peak of the curve is. Setting this number to negative will make the lower end of numbers more likely and the higher numbers less likely. Positive will have the reverse effect. Setting this too extreme could make the numbers at the other end of the range impossible to be choosen.",
+    "zhCN": "调整最常出现的等级。负值偏向低等级，正值偏向高等级。偏移过大时，另一端的等级可能完全不会出现。"
+  },
+  {
+    "Key": "randomequipment.settings.shift-hidden-description",
+    "ProcessTemplates": false,
+    "enGB": "While the default random distribution curve makes the middle numbers much more likely to be picked than the min or max this will adjust where the peak of the curve is. Setting this number to negative will make the lower end of numbers more likely and the higher numbers less likely. Positive will have the reverse effect. Setting this too extreme could make the numbers at the other end of the range impossible to be choosen.",
+    "zhCN": "调整最常出现的等级。负值偏向低等级，正值偏向高等级。偏移过大时，另一端的等级可能完全不会出现。"
+  },
+  {
+    "Key": "randomequipment.settings.shift-locked-description",
+    "ProcessTemplates": false,
+    "enGB": "While the default random distribution curve makes the middle numbers much more likely to be picked than the min or max this will adjust where the peak of the curve is. Setting this number to negative will make the lower end of numbers more likely and the higher numbers less likely. Positive will have the reverse effect. Setting this too extreme could make the numbers at the other end of the range impossible to be choosen.",
+    "zhCN": "调整最常出现的等级。负值偏向低等级，正值偏向高等级。偏移过大时，另一端的等级可能完全不会出现。"
+  },
+  {
+    "Key": "randomequipment.settings.scale-standard-description",
+    "ProcessTemplates": false,
+    "enGB": "As stated above, the ends of the min-max range are much less likely than the middle. This setting will adjust the peak of the curve. A positive value will flatten the curve increasing the end of the range chances. A negative setting will increase the peak making the middle numbers even more likely to be picked.",
+    "zhCN": "调整等级分布的集中程度。正值让曲线更平坦，两端的等级更常见。负值使结果更集中在中间。"
+  },
+  {
+    "Key": "randomequipment.settings.scale-hidden-description",
+    "ProcessTemplates": false,
+    "enGB": "As stated above, the ends of the min-max range are much less likely than the middle. This setting will adjust the peak of the curve. A positive value will flatten the curve increasing the end of the range chances. A negative setting will increase the peak making the middle numbers even more likely to be picked.",
+    "zhCN": "调整等级分布的集中程度。正值让曲线更平坦，两端的等级更常见。负值使结果更集中在中间。"
+  },
+  {
+    "Key": "randomequipment.settings.scale-locked-description",
+    "ProcessTemplates": false,
+    "enGB": "As stated above, the ends of the min-max range are much less likely than the middle. This setting will adjust the peak of the curve. A positive value will flatten the curve increasing the end of the range chances. A negative setting will increase the peak making the middle numbers even more likely to be picked.",
+    "zhCN": "调整等级分布的集中程度。正值让曲线更平坦，两端的等级更常见。负值使结果更集中在中间。"
+  },
+  {
+    "Key": "randomequipment.settings.combat-logging-label",
+    "ProcessTemplates": false,
+    "enGB": "Show rolls in the combat history",
+    "zhCN": "在战斗日志中显示掷骰结果"
+  },
+  {
+    "Key": "randomequipment.settings.combat-logging-description",
+    "ProcessTemplates": false,
+    "enGB": "This will show the chance of their being loot in the container and the roll you got in the combat history log when you interact with the container.",
+    "zhCN": "与容器互动时，在战斗日志中显示出现随机战利品的概率和本次掷骰结果。"
+  },
+  {
+    "Key": "randomequipment.settings.verbose-logging-label",
+    "ProcessTemplates": false,
+    "enGB": "Verbose logging",
+    "zhCN": "详细日志"
+  },
+  {
+    "Key": "randomequipment.settings.verbose-logging-description",
+    "ProcessTemplates": false,
+    "enGB": "Logs all mod activity to the Player.log file",
+    "zhCN": "将模组的所有活动记录到 Player.log。"
+  },
+  {
+    "Key": "randomequipment.settings.autoupdate-label",
+    "ProcessTemplates": false,
+    "enGB": "Update the loot list upon game start up.",
+    "zhCN": "启动游戏时更新战利品列表"
+  },
+  {
+    "Key": "randomequipment.settings.autoupdate-description",
+    "ProcessTemplates": false,
+    "enGB": "The list of all possible random loot items will update when the game starts up to ensure the latest changes are in effect.",
+    "zhCN": "游戏启动时更新可随机获得的物品列表，使最新调整生效。"
+  },
+  {
+    "Key": "randomequipment.settings.download-button",
+    "ProcessTemplates": false,
+    "enGB": "Download latest loot list.",
+    "zhCN": "下载最新战利品列表"
+  },
+  {
+    "Key": "randomequipment.settings.download-button-text",
+    "ProcessTemplates": false,
+    "enGB": "Download",
+    "zhCN": "下载"
+  }
+]

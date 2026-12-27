@@ -1,0 +1,98 @@
+[
+  {
+    "Key": "title-mmm",
+    "ProcessTemplates": false,
+    "enGB": "Mythic Magic Mayhem",
+    "zhCN": "神话魔法狂潮（Mythic Magic Mayhem）"
+  },
+  {
+    "Key": "button-desc-mmm",
+    "ProcessTemplates": false,
+    "enGB": "Restart the game to apply changes!",
+    "zhCN": "更改设置后请重启游戏。"
+  },
+  {
+    "Key": "button-text-mmm",
+    "ProcessTemplates": false,
+    "enGB": "Do Not Turn Any Chosen Features Off",
+    "zhCN": "请勿关闭角色已经选取的能力"
+  },
+  {
+    "Key": "toggle-desc-mmm1",
+    "ProcessTemplates": false,
+    "enGB": "Lich Spell",
+    "zhCN": "巫妖法术"
+  },
+  {
+    "Key": "toggle-desc-mmm2",
+    "ProcessTemplates": false,
+    "enGB": "Lich Mount",
+    "zhCN": "巫妖坐骑"
+  },
+  {
+    "Key": "toggle-desc-mmm3",
+    "ProcessTemplates": false,
+    "enGB": "Lich Companion Feat",
+    "zhCN": "巫妖伙伴专长"
+  },
+  {
+    "Key": "toggle-desc-mmm4",
+    "ProcessTemplates": false,
+    "enGB": "Lich Fortitude",
+    "zhCN": "巫妖强韧"
+  },
+  {
+    "Key": "toggle-desc-mmm5",
+    "ProcessTemplates": false,
+    "enGB": "Angel Spell",
+    "zhCN": "天使法术"
+  },
+  {
+    "Key": "toggle-desc-mmm6",
+    "ProcessTemplates": false,
+    "enGB": "Angel Halo",
+    "zhCN": "天使光环"
+  },
+  {
+    "Key": "toggle-desc-mmm9",
+    "ProcessTemplates": false,
+    "enGB": "Azata Spell",
+    "zhCN": "灵使法术"
+  },
+  {
+    "Key": "toggle-desc-mmm10",
+    "ProcessTemplates": false,
+    "enGB": "Azata Superpower",
+    "zhCN": "灵使超能力"
+  },
+  {
+    "Key": "toggle-desc-mmm11",
+    "ProcessTemplates": false,
+    "enGB": "Aeon Spell",
+    "zhCN": "御衡者法术"
+  },
+  {
+    "Key": "toggle-desc-mmm12",
+    "ProcessTemplates": false,
+    "enGB": "Demon Spell",
+    "zhCN": "恶魔法术"
+  },
+  {
+    "Key": "toggle-desc-mmm13",
+    "ProcessTemplates": false,
+    "enGB": "Trickster Spell",
+    "zhCN": "诡计大师法术"
+  },
+  {
+    "Key": "toggle-desc-mmm7",
+    "ProcessTemplates": false,
+    "enGB": "Mergable Spellbooks",
+    "zhCN": "允许合并法术书"
+  },
+  {
+    "Key": "toggle-desc-mmm8",
+    "ProcessTemplates": false,
+    "enGB": "Restore Owlcat Merger",
+    "zhCN": "恢复原版合书规则"
+  }
+]

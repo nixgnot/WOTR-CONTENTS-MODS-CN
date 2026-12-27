@@ -39,8 +39,8 @@
 
 #### 安装和升级
 
-1. 安装 Unity Mod Manager（UMM），退出游戏。在 UMM 中安装 `QuickLocalization-1.7.0.zip`。本体包含 DLL、`Info.json` 和 `config.json`。手改过镜像配置的玩家请先备份 `config.json`。
-2. 使用离线译文时，将 `QuickLocalization-Packs-1.7.0.zip` 解压到临时目录，按需要将其中的 `QuickLocalization` 合并到游戏的 `Mods` 目录。只需安装对应原 Mod 的子目录，特别是带有修正性质的包。保留已有的自制文件，逐一比较同名文件后再决定是否替换。解压工具直接覆盖文件时，QL 无法拦截。
+1. 安装 Unity Mod Manager（UMM），退出游戏。在 UMM 中安装 `QuickLocalization-1.7.1.zip`。本体包含 DLL、`Info.json` 和 `config.json`。手改过镜像配置的玩家请先备份 `config.json`。
+2. 使用离线译文时，将 `QuickLocalization-Packs-1.7.1.zip` 解压到临时目录，按需要将其中的 `QuickLocalization` 合并到游戏的 `Mods` 目录。只需安装对应原 Mod 的子目录，特别是带有修正性质的包。保留已有的自制文件，逐一比较同名文件后再决定是否替换。解压工具直接覆盖文件时，QL 无法拦截。
 3. 确认路径是 `Mods/QuickLocalization/QuickLocalization.dll`，译文位于同级的 `Localization` 和 `TTTLocalization` 子目录。避免多套一层 QuickLocalization。
 4. 进入游戏，选简体中文，按 `Ctrl+F10` 展开 QuickLocalization。查看顶部文件数、词条数和“设置与日志”。手动放入译文后点“重载汉化文本”，必要时重新打开游戏中的页面。
 
@@ -52,11 +52,14 @@
 - 同步时按清单检查 SHA256，校验不通过会尝试下一镜像。单包全部文件通过后才写入。清单外的自制文件会保留。只有已成功同步、之后没有改动且上游已移除的旧文件，才会被清理。
 - 需要回退时，退出游戏，先备份当前文件，再将对应备份还原到原文件名。不要把旧版本以 `.json` 为后缀留在加载目录内。
 
-#### UMM 设置菜单（QL 1.7.0）
+#### ModMenu 和 UMM 设置菜单（QL 1.7.1）
+
+- **游戏选项 → 模组**。更新 ModMenu 包可补齐存档模组记录、依赖提示和启停按钮。要看战斗减负、随机装备、进阶职业扩展、神话法术重制的设置中文，还要更新各自的包。这些翻译使用普通游戏文本键。
+- **UMM 齿轮**。本次新增 Expanded Content、Levelable Aivu、Mythic Arcanist、IsekaiMod、Spars Sorcerous Sundries 的设置译文。前两者的 ModKit 自绘复选框需要 1.7.1。
 
 选择简体中文，更新对应的 TTT 汉化包，按 `Ctrl+F10` 打开 Base、Reworks 或 Flanking 的设置。更改译文后可重载，修改 TTT 规则后仍需重启游戏。1.6.0 不支持菜单汉化。
 
-菜单译文跟随对应的在线包下载。自制译文可放在 `Mods/QuickLocalization/UMMLocalization` 或 `Custom`，使用 UTF-8 的 JSON 数组。键由 `UMM/`、原 Mod 的 Id、斜线和界面原文组成。不同 Mod 的同名选项互不影响。
+UMM 菜单译文跟随对应的在线包下载。自制译文可放在 `Mods/QuickLocalization/UMMLocalization` 或 `Custom`，使用 UTF-8 的 JSON 数组。键由 `UMM/`、原 Mod 的 Id、斜线和界面原文组成。不同 Mod 的同名选项互不影响。
 
 ```json
 [
@@ -315,7 +318,7 @@ pwsh -NoProfile -File QuickLocalization/scripts/build-and-package.ps1
 pwsh -NoProfile -File QuickLocalization/scripts/test-runtime.ps1
 python -X utf8 update_info.py
 python -X utf8 update_info.py --self-test
-python -X utf8 update_info.py --offline-pack QuickLocalization/dist/QuickLocalization-Packs-1.7.0.zip
+python -X utf8 update_info.py --offline-pack QuickLocalization/dist/QuickLocalization-Packs-1.7.1.zip
 ```
 
 运行时测试在独立进程中加载游戏程序集，使用临时文件和模拟镜像。它不会启动游戏。发布前仍需在游戏内核对 UMM 布局、实际对话和切换语言后的页面刷新。

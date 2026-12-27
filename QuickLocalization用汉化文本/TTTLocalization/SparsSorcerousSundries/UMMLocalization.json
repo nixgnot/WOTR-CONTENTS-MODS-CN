@@ -1,0 +1,80 @@
+{
+  "LocalizedStrings": [
+    {
+      "Key": "UMM/SparsSorcerousSundries/Added Content",
+      "zhCN": "新增内容"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/SETTINGS WILL NOT BE UPDATED UNTIL YOU RESTART YOUR GAME.",
+      "zhCN": "重启游戏后设置才会生效。"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/New Settings Off By Default",
+      "zhCN": "默认关闭后续新增的选项"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Vendor Cost Multiplier",
+      "zhCN": "商店价格倍率"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Multiplier",
+      "zhCN": "倍率"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Kingmaker Items",
+      "zhCN": "拥王者物品"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Custom Items",
+      "zhCN": "自制物品"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Quest Rewards",
+      "zhCN": "任务奖励"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Gilmores Goods",
+      "zhCN": "吉尔摩的商品"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Homebrew",
+      "zhCN": "房规"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Kingmaker Vendor Items",
+      "zhCN": "拥王者商品"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Adds Kingmaker items to various vendors throughout the acts.",
+      "zhCN": "让各章的多名商人出售《拥王者》中的物品。"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Custom Loot Items",
+      "zhCN": "自制战利品"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Adds custom items to various vendors throughout the acts.",
+      "zhCN": "让各章的多名商人出售自制物品。"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Custom Vendor Items",
+      "zhCN": "自制商品"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Enable New Quest Rewards",
+      "zhCN": "新任务奖励"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Improves various quest item rewards throughout the acts.",
+      "zhCN": "改善各章部分任务的物品奖励。"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Enable Gilmores Store",
+      "zhCN": "吉尔摩商店"
+    },
+    {
+      "Key": "UMM/SparsSorcerousSundries/Adds a new vendor to act 4 selling various powerfull artifacts.WIP Currently Heraxa",
+      "zhCN": "在第四章加入出售多种强力神器的商人。此功能尚在制作中，目前由赫拉克萨出售。"
+    }
+  ]
+}

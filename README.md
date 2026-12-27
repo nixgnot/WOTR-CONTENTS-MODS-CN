@@ -50,7 +50,7 @@
 ### MOD安装须知
 + 特别注意。目前绝大多数内容扩充MOD都可以随时在游戏中途新增并**正常添加内容**。
 + 但是绝对不要在游戏**中途移除内容扩充MOD**，通常这都会由于新增特性的丢失导致**存档无法载入**。如果遇到这种情况，**通常加回MOD可以解决**。
-+ 绝大多数内容扩充MOD会提供**MOD选项**，可以用于单独开启或者关闭某一项特性。通常这个选项在UMM中，如果前置有**ModMenu**，则在游戏选项中的MOD页面。
++ **MOD选项在哪里？** 按 `Ctrl+F10` 打开 UMM，点 MOD 旁的齿轮。装了 [ModMenu](#ModMenu) 的还要看游戏「选项 → 模组」，有些 MOD 两边都有入口。比如随机装备，普通、隐藏和上锁容器的掉落概率就在游戏选项里调。
 + 一般来说，修改性质的选项（比如TTT对专长的相关修改），都可以随时开关（但都需要**重启游戏才能生效**）。但是新增内容（比如增加专长）一旦已经有人物使用后关闭，很可能同样导致**存档无法载入**。**一般重新启用选项可以解决**。
 
 ### ModFinder工具
@@ -84,7 +84,7 @@
 ### 前置MOD
 目前正义之怒所需主要前置MOD有两个：
 1. [TabletopTweaks-Core](https://github.com/Vek17/TabletopTweaks-Core)（**核心必备**，绝大部分MOD的基础框架，本身不会进行任何改动。）
-2. [ModMenu](https://github.com/CasDragon/ModMenu)（**非必备**，一部分MOD使用的基础框架。会在游戏中选项里添加一个新的页面来进行MOD功能调整。）
+2. [ModMenu](https://github.com/CasDragon/ModMenu)（**非必备**，部分MOD的前置，在游戏选项里添加「模组」页面。[菜单汉化说明](#ModMenu)）
 
 ### 汉化文件及其他说明
 + 本文档上方会收集一些个人提供的**MOD汉化或汉化修正文件**，不定时更新。
@@ -93,6 +93,11 @@
 + 对于**非UMM安装**的MOD，替换C:\Users\你的用户文件夹\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The Righteous\Modifications\对应mod名称\Localization\中同名文件。
 + 列表中标明**QL汉化**的MOD为**QuickLocalization用汉化**，请参考QuickLocalization说明
 + 大部分MOD是对原规则的还原，对于较为复杂的职业、专长详情会标明<i>参阅PF文档</i>，可在上述Pathfinder v2.02简体文档中查看，但实际MOD中并不一定完全效果相同。
+
+-------------------------------------------
+### [ModMenu](https://github.com/CasDragon/ModMenu)
++ 在游戏「选项 → 模组」里集中调整各个MOD的设置。读档时还能查看存档用过哪些模组，哪些没装、哪些没开。
++ **自带中文**，用[QL补充汉化](QuickLocalization用汉化文本/Localization/ModMenu)可补齐存档模组列表、依赖警告和启停按钮。各MOD的设置说明由各自提供，记得一起更新对应的汉化包。
 
 -------------------------------------------
 ### MOD外挂汉化工具QuickLocalization
@@ -109,7 +114,7 @@
   1. 使用 UMM 或 ModFinder 安装 **QuickLocalization** 后正常启动游戏。
   2. 在游戏内按 `Ctrl+F10` 呼出 UMM 面板，打开 **QuickLocalization**：
      + **汉化包管理**：默认启动时检查更新。点击“检测已装Mod汉化”后可以补全与本机匹配的包。自动及批量更新会跳过有本地修改的包。单包确认覆盖后，同名文件的原件备份为 `.bak`，清单外的自制文件保留。
-     + **UMM 设置汉化**：升级到 QL 1.7.0，更新对应的 TTT 汉化包后，回到 Base、Reworks 或 Flanking 的齿轮菜单查看。只更新汉化包无法让 QL 1.6.0 显示中文菜单。切换为简体中文后生效，修改 TTT 规则仍需重启游戏。
+     + **UMM 设置汉化**：升级到 QL 1.7.1，选择简体中文，更新对应汉化包后打开齿轮菜单。除 TTT 的 Base、Reworks、Flanking 外，这次还补了 Expanded Content、Levelable Aivu、Mythic Arcanist、IsekaiMod 和 Spars Sorcerous Sundries 的设置。修改 TTT 规则后仍需重启游戏。
      + **生效译文**：按键、译文或文件路径搜索，核对实际生效的内容和来源。个人补丁可放在 `Mods/QuickLocalization/Custom`，使用标准数组格式。重载时最后应用自制译文，空白项跳过。
      + **未汉化Mod检测与反馈**：扫描已安装的 UMM 与 Owlcat Mod，查看覆盖情况。可在简体中文下开启“记录未汉化文本”，将 Markdown 报告和待译 JSON 模板导出到 `Mods/QuickLocalization/Feedback`。记录默认关闭。
 + **离线/手动安装汉化文本**
@@ -170,18 +175,18 @@
 | [KineticArchetypes](#KineticArchetypes) | 念力变体 | 自带 | :heavy_check_mark: | :v::heart_eyes::v: | :file_folder::file_folder: |||
 | [MinosPlayerRace](#MinosPlayerRace) | 牛头人种族 | QL汉化 | :heavy_check_mark: | :+1: | :file_folder: |||
 | [WoTRHolyVindicator](#WoTRHolyVindicator) | 神圣辩护者 | 临时汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
-| [PrestigePlus](#PrestigePlus) | 进阶职业扩展 | 自带 | :heavy_check_mark: | :v::heart_eyes::v: | :file_folder::file_folder::file_folder: |||
+| [PrestigePlus](#PrestigePlus) | 进阶职业扩展 | 自带＋QL菜单 | :heavy_check_mark: | :v::heart_eyes::v: | :file_folder::file_folder::file_folder: |||
 | [TransfiguredCasterArchetypes](#TransfiguredCasterArchetypes) | 施法者变体 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [HomebrewWarlock](#HomebrewWarlock) | 3.5e邪术师 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [AutomaticBonusProgression](#AutomaticBonusProgression) | 自动增长加值 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [WOTR_MAKING_FRIENDS](#WOTR_MAKING_FRIENDS) | 召唤师 | QL汉化 | :heavy_check_mark: | :+1: | :file_folder: |🛠️||
 | [PathofWar](#PathofWar) | 战争之路 | ql汉化 | :heavy_check_mark: | :+1: | :file_folder: |🛠️||
-| [RandomEquipment](#RandomEquipment) | 随机装备 | 暂无 | :heavy_check_mark: | :+1::+1: | :file_folder: |🛠️||
+| [RandomEquipment](#RandomEquipment) | 随机装备 | QL菜单 | :heavy_check_mark: | :+1::+1: | :file_folder: |🛠️||
 | [MythicSpellFlexibility](#MythicSpellFlexibility) | 灵活神话法术 |  | :heavy_check_mark: | :+1:| :file_folder: |🛠️||
 | [SpellSlotFreedom](#SpellSlotFreedom) | 灵活法术位 |  | :heavy_check_mark: | :+1:| :file_folder: |🛠️||
 | [MagicArmory](#MagicArmory) | 魔法军械库 | QL汉化 | :heavy_check_mark: | :+1:| :file_folder: |||
 | [LevelableAivu](#LevelableAivu) | 自定义爱乌 | QL汉化 | :heavy_check_mark: | :+1::+1:| :file_folder: |🛠️||
-| [Mythic-Magic-Mayhem](#Mythic-Magic-Mayhem) | 神话法术重制 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder::file_folder: |🛠️🛠️||
+| [Mythic-Magic-Mayhem](#Mythic-Magic-Mayhem) | 神话法术重制 | 自带＋QL菜单 | :heavy_check_mark: | :+1::+1::+1:| :file_folder::file_folder: |🛠️🛠️||
 | [OnePearl](#OnePearl) | 珍珠合一 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder: |🛠️🛠️||
 | [deceiverbuff](#deceiverbuff) | 魔法诈欺师加强 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder: |🛠️🛠️||
 | [FinessableSabers](#FinessableSabers) | FinessableSabers | QL汉化 | :heavy_check_mark: | :+1:| :file_folder: |🛠️||
@@ -3482,11 +3487,12 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 -------------------------------------------   
 ### [PrestigePlus](https://github.com/YLMstring/Prestige-Plus)
 > *前置：* ModMenu、TabletopTweaks-Core。影舞者专长另需MicroscopicContentExpansion，戍乡人专长另需TabletopTweaks-Base和ExpandedContent，德丝娜的流星飞刃另需CharacterOptionsPlus<br>
-> *中文：* **自带中文**<br>
+> *中文：* 自带中文＋[QL菜单汉化](QuickLocalization用汉化文本/Localization/PrestigePlus)<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 进阶职业<br>
 **特别注意！！！**
 如果出现了【伤害加值在重击时不能加倍】的问题，请注意在Modmenu选项中关闭重击削弱选项！
+3.8.1 版的「泰坦猛士」和「骑士团」共用了同一个说明文本。看到两处相同的说明时，前一个开关管泰坦猛士，后一个管骑士团。
 <table>
  <tr><th colspan="3">新增内容列表<br></th></tr> 
   <tr><td rowspan="45">变体</i></td>
@@ -4179,12 +4185,20 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 </table>   
 
 -------------------------------------------  
+### [Combat Relief](https://github.com/alterasc/CombatRelief)
+> *前置：* ModMenu 1.3.2及以上<br>
+> *中文：* [QL菜单汉化](QuickLocalization用汉化文本/Localization/AlterAsc.CombatRelief)<br>
+> *安装方式：* **UMM**<br>
++ 想跳过圣教军战斗，又不想把整个圣教军交给电脑？先在圣教军设置里开启自动进行战术战斗，再到「选项 → 模组 → 战斗减负」开启自动获胜。
++ 避开随机遭遇、休息不增加腐化、技能检定取10或取20也可以单独调整。
+
+-------------------------------------------
 ### [RandomEquipment](https://github.com/thehambeard/RandomEquipment)
 > *前置：* ModMenu 1.3.2及以上<br>
-> *中文：* **暂无**<br>
+> *中文：* [QL菜单汉化](QuickLocalization用汉化文本/Localization/RandomEquipment)<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 随机装备<br>
-+ 允许装备随机掉落
++ 允许装备随机掉落。打开「选项 → 模组 → 随机装备」，普通、隐藏、上锁三种容器可以分别调整装备和消耗品的掉落概率。想让费劲撬开的箱子更值钱，就单独调上锁容器。
 
 ------------------------------------------- 
 ### [MythicSpellFlexibility](https://github.com/alterasc/MythicSpellFlexibility)
@@ -4235,7 +4249,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 -------------------------------------------
 ### [Mythic-Magic-Mayhem](https://github.com/YLMstring/Mythic-Magic-Mayhem) 
 > *前置：* ModMenu、[SpellbookMerge](https://github.com/vikigenius/SpellbookMerge/tree/master)<br>
-> *中文：* **自带**<br>
+> *中文：* 自带中文＋[QL菜单汉化](QuickLocalization用汉化文本/Localization/MythicMagicMayhem)<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 神话法术系统重制<br>
 重制了神话道途法术系统，允许所有道途任意合书

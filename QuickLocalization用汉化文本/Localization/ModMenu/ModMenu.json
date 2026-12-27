@@ -1,0 +1,122 @@
+[
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.NoMods",
+    "ProcessTemplates": false,
+    "enGB": "No mods recorded for this save file.",
+    "zhCN": "此存档没有记录模组。"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.WithOtherMods",
+    "ProcessTemplates": false,
+    "enGB": "This save file has {0} registered mods. Out of them {1} are enabled, {2} are missing or disabled and {3} are of unknown type.",
+    "zhCN": "此存档记录了{0}个模组，其中{1}个已启用，{2}个缺失或已停用，{3}个类型未知。"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.WithDisabledMods",
+    "ProcessTemplates": false,
+    "enGB": "This save file has {0} registered mods, but only {1} of them are enabled and {2} are missing or disabled.",
+    "zhCN": "此存档记录了{0}个模组，其中{1}个已启用，{2}个缺失或已停用。"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.WithoutDisabledMods",
+    "ProcessTemplates": false,
+    "enGB": "All {0} registered mods are enabled!",
+    "zhCN": "此存档记录的{0}个模组均已启用。"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.NoDep",
+    "ProcessTemplates": false,
+    "enGB": "This save file has {0} registered mods claiming no save dependency.",
+    "zhCN": "此存档记录了{0}个声明不会产生存档依赖的模组。"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.NoDepAdd",
+    "ProcessTemplates": false,
+    "enGB": "Additionally this save file has {0} registered mods claiming no save dependency.",
+    "zhCN": "此外，此存档还记录了{0}个声明不会产生存档依赖的模组。"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.TooltipTitleNoDep",
+    "ProcessTemplates": false,
+    "enGB": "Recorded mods claiming no save dependency",
+    "zhCN": "声明不会产生存档依赖的模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.TooltipTitleDep",
+    "ProcessTemplates": false,
+    "enGB": "Recorded mods",
+    "zhCN": "存档记录的模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ShowModListTooltipHintName",
+    "ProcessTemplates": false,
+    "enGB": "Show recorded mods",
+    "zhCN": "查看存档记录的模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.TooltipUMM",
+    "ProcessTemplates": false,
+    "enGB": "UMM mods",
+    "zhCN": "UMM 模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.TooltipOMM",
+    "ProcessTemplates": false,
+    "enGB": "Owlcat Modifications",
+    "zhCN": "Owlcat 官方管理器模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.TooltipOther",
+    "ProcessTemplates": false,
+    "enGB": "Other mods???",
+    "zhCN": "其他类型的模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ButtonDisableExtra",
+    "ProcessTemplates": false,
+    "enGB": "Disable extra mods ({0})",
+    "zhCN": "停用多余的模组（{0}）"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ButtonDisableExtraDeactivated",
+    "ProcessTemplates": false,
+    "enGB": "Disable extra mods",
+    "zhCN": "停用多余的模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ButtonEnableMissing",
+    "ProcessTemplates": false,
+    "enGB": "Enable missing mods ({0})",
+    "zhCN": "启用缺少的模组（{0}）"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ButtonEnableMissingDeactivated",
+    "ProcessTemplates": false,
+    "enGB": "Enable missing mods",
+    "zhCN": "启用缺少的模组"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ButtonProсeed",
+    "ProcessTemplates": false,
+    "enGB": "Proceed",
+    "zhCN": "继续"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.ButtonCancel",
+    "ProcessTemplates": false,
+    "enGB": "Cancel",
+    "zhCN": "取消"
+  },
+  {
+    "Key": "ModsMenu.SaveSlotModRecordView.WarningText",
+    "ProcessTemplates": false,
+    "enGB": " ATTENTION! \nAlmost every existing mod does NOT support enabling or disabling when the game is launched. In other words, you almost certainly will need to restart the game after proceeding. ModMenu does not hold any responsibility for correct operation of any mods that will be enabled or disabled - it blindly changes the state of mods in accordance to how it was recorded in the save file back when you created it. ModMenu will not know if any of those mods are not compatible with the current version of the game.\nProceed at your own discretion.",
+    "zhCN": "注意！\n绝大多数模组不支持在游戏运行时启用或停用。继续操作后，通常需要重启游戏。\nModMenu 只会按照创建存档时的记录调整模组的启用状态，无法判断这些模组是否兼容当前游戏版本，也无法保证它们在切换后正常运行。\n请自行判断是否继续。"
+  },
+  {
+    "Key": "ModsMenuNewDefaultButtonMessage",
+    "ProcessTemplates": false,
+    "enGB": "Revert all settings of the mod {0} to their default values?",
+    "zhCN": "要将模组“{0}”的所有设置恢复为默认值吗？"
+  }
+]

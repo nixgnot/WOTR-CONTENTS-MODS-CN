@@ -165,6 +165,10 @@ try {
     $menuKey = 'UMM/TabletopTweaks-Base/Fixes'
     Assert-Equal ([QuickLocalization.Main]::LoadedTextsByKey[$menuKey]) '规则修复' 'UMM sidecar loaded'
     Assert-Equal $pack.GetText($menuKey, $false) '' 'Menu text stays outside the game localization pack'
+    Assert-Equal ([QuickLocalization.Main]::LoadedTextsByKey['UMM/LevelableAivu/Settings']) '设置' 'ModKit menu loaded'
+    # ModMenu 2.0.14 spells Proceed with a Cyrillic letter.
+    Assert-Equal $pack.GetText("ModsMenu.SaveSlotModRecordView.ButtonPro$([char]0x441)eed", $false) '继续' 'ModMenu proceed button'
+    Assert-Equal ($pack.GetText('ModsMenu.SaveSlotModRecordView.WithOtherMods', $false) -f 6,3,2,1) '此存档记录了6个模组，其中3个已启用，2个缺失或已停用，1个类型未知。' 'ModMenu save counts'
     $count = [QuickLocalization.Main]::LoadedTextsByKey.Count
     if ($count -lt 9000) { throw "Unexpectedly few translations ($count)" }
     Write-Host "Loaded $count keys. Missing TTT targets skipped:" ([QuickLocalization.Main]::SkippedMissingModCount)

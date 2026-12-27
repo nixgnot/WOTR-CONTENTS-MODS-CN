@@ -1,0 +1,980 @@
+{
+  "LocalizedStrings": [
+    {
+      "Key": "UMM/ExpandedContent/Added Content",
+      "zhCN": "新增内容"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Select your preferred settings and restart your game.",
+      "zhCN": "选择设置后请重启游戏。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/New Settings Off By Default",
+      "zhCN": "默认关闭后续新增的选项"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Racial Archetypes",
+      "zhCN": "种族限定变体"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Classes",
+      "zhCN": "职业"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Archetypes",
+      "zhCN": "职业变体"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Domains",
+      "zhCN": "领域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Deities",
+      "zhCN": "神祇"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Feats",
+      "zhCN": "专长"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Backgrounds",
+      "zhCN": "背景"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Miscellaneous",
+      "zhCN": "杂项"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Retired Features",
+      "zhCN": "旧版内容"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Homebrew",
+      "zhCN": "房规"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Cavalier Of The Paw Archetype",
+      "zhCN": "犬爪骑将"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Cavalier of the Paw archetype regardless of race.",
+      "zhCN": "所有种族都可以选择犬爪骑将变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Cruoromancer Archetype",
+      "zhCN": "融血师"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Cruoromancer archetype regardless of race.",
+      "zhCN": "所有种族都可以选择融血师变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Imitator Archetype",
+      "zhCN": "步武客"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Imitator archetype regardless of race.",
+      "zhCN": "所有种族都可以选择步武客变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Master Of All Archetype",
+      "zhCN": "万事通"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Master of All archetype regardless of race.",
+      "zhCN": "所有种族都可以选择万事通变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Nine Tailed Heir Archetype",
+      "zhCN": "九尾术士"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Nine-Tailed Heir archetype regardless of race.",
+      "zhCN": "所有种族都可以选择九尾术士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Phantasmal Mage Archetype",
+      "zhCN": "魅影魔法师"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Phatasmal Mage Arcanist archetype regardless of race.",
+      "zhCN": "所有种族都可以选择魅影魔法师变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Purifier Archetype",
+      "zhCN": "净化师"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Purifier archetype regardless of race.",
+      "zhCN": "所有种族都可以选择净化师变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Reformed Fiend Archetype",
+      "zhCN": "自新魔士"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Reformed Fiend Bloodrager archetype regardless of race.",
+      "zhCN": "所有种族都可以选择自新魔士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Spell Dancer Archetype",
+      "zhCN": "术舞者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Spell Dancer archetype regardless of race.",
+      "zhCN": "所有种族都可以选择术舞者变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Stonelord Archetype",
+      "zhCN": "石之领主"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Stonelord Paladin archetype regardless of race.",
+      "zhCN": "所有种族都可以选择石之领主变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Student Of Stone Archetype",
+      "zhCN": "磐石僧"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Student of Stone archetype regardless of race.",
+      "zhCN": "所有种族都可以选择磐石僧变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Wildland Shaman Archetype",
+      "zhCN": "荒野萨满"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select the Wildland Shaman archetype regardless of race.",
+      "zhCN": "所有种族都可以选择荒野萨满变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Aivu Pet",
+      "zhCN": "爱乌伙伴"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Allows you to select Aivu as a normal animal companion.",
+      "zhCN": "允许将爱乌选为普通动物伙伴。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Living Scripture",
+      "zhCN": "活圣经"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A requested  homebrew inquisitor archetype that focuses on divine spellcasting, buffed from tabletop to be a full caster.",
+      "zhCN": "专精神术的审判官变体。房规将其施法成长提高到完整施法者水平。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Mantis Zealot Achaekek",
+      "zhCN": "螳螂狂信徒与阿恰埃克"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A warpriest archetype focusing on assassination and dual wielding, must worship Achaekek. DLC6 added an improved version of this archetype.",
+      "zhCN": "专精暗杀和双持的战斗祭司变体，须信仰阿恰埃克。DLC6 已提供改进版。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Old Ice Subdomain",
+      "zhCN": "旧版冰子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/The EC version of Ice Subdomain, no longer updated due to the in-game version releasing with DLC5.",
+      "zhCN": "DLC5 已加入冰子域，保留本模组的旧版供兼容使用，不再更新。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Old Scalykind Domain",
+      "zhCN": "旧版鳞族领域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/The EC version of Scalykind Domain, no longer updated due to the in-game version releasing.",
+      "zhCN": "原版已加入鳞族领域，保留本模组的旧版供兼容使用，不再更新。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Old Undead Subdomain",
+      "zhCN": "旧版亡灵子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/The EC version of Undead Subdomain, no longer updated due to the in-game version releasing with DLC5.",
+      "zhCN": "DLC5 已加入亡灵子域，保留本模组的旧版供兼容使用，不再更新。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Purging Reviving Finale Spells",
+      "zhCN": "净化终曲与复苏终曲"
+    },
+    {
+      "Key": "UMM/ExpandedContent/These 2 spells have been added in DLC6 and will now be disabled by default.",
+      "zhCN": "DLC6 已加入这两道法术，模组版本默认关闭。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Dread Knight",
+      "zhCN": "恐惧骑士"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Antipaladin as a class, renamed and modified slightly to fit the campaign setting. For a true Antipaladin, please download the Microscopic Content Expansion mod.",
+      "zhCN": "为适应战役背景，反圣武士经过少量调整并改名。想玩原版反圣武士可使用 Microscopic Content Expansion。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Oathbreaker",
+      "zhCN": "复仇暴徒"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds a modified version of the Vindictive Bastard archetype as a full class.",
+      "zhCN": "将复仇暴徒变体调整为独立职业。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Stargazer",
+      "zhCN": "观星者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds Stargazer as a pretige class, a follower of Pulura and master of cosmic magic.",
+      "zhCN": "新增信奉普露拉、精通星辰魔法的进阶职业观星者。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Archduke Cheliax",
+      "zhCN": "切利亚斯大公"
+    },
+    {
+      "Key": "UMM/ExpandedContent/[Request, not tuned for balance] The highest rank of the standard nobility in Cheliax are the Archdukes.",
+      "zhCN": "切利亚斯常规贵族中的最高爵位。应玩家要求加入，未经平衡调整。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Archer",
+      "zhCN": "弓手"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A fighter archeype that is an archer that arches archeringly.",
+      "zhCN": "专精弓箭的战士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Bear Shaman",
+      "zhCN": "熊图腾德鲁伊"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A druid archeype channeling the power of the bear sprits, renamed to bear totem druid to avoid confusion.",
+      "zhCN": "借助熊灵力量的德鲁伊变体，为免混淆已改名为熊图腾德鲁伊。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Beastmorph",
+      "zhCN": "化形异变者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A alchemist archetype that uses mutagens to gain animalistic abilities.",
+      "zhCN": "通过诱变剂获得野兽能力的炼金术士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Child Acavna Amaznen",
+      "zhCN": "旧神圣子"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A fighter archetype with low level spellcasting.",
+      "zhCN": "可施放低环法术的战士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Clutch Thief",
+      "zhCN": "龙蛋小偷"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A rogue archeype combining sneak attacks and teamwork feats with a drake partner.",
+      "zhCN": "与龙兽伙伴配合，结合偷袭和团队专长的游荡者变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Divine Scourge",
+      "zhCN": "神圣鞭笞者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A cleric archetype that gives up wide domain selection for cursing and debuffing.",
+      "zhCN": "以缩减可选领域为代价，擅长诅咒与削弱敌人的牧师变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Divine Tracker",
+      "zhCN": "神圣追猎者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A ranger archetype that gives up hunters bond for warpriest blessings.",
+      "zhCN": "以猎人羁绊换取战斗祭司祝福的游侠变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Draconic Companion",
+      "zhCN": "龙裔伙伴"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A animal companion archeype with a faint trace of dragon blood that grants them special abilities.",
+      "zhCN": "拥有微弱龙族血脉并由此获得特殊能力的动物伙伴变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Draconic Druid",
+      "zhCN": "龙之德鲁伊"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A druid archetype that gains a drake companion and the ability to wildshape into draconic forms.",
+      "zhCN": "可获得龙兽伙伴并野性变身为龙类的德鲁伊变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Draconic Scholar",
+      "zhCN": "龙之学者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A arcanist archeype trades most exploits for a drake companion and draconic exploits.",
+      "zhCN": "牺牲大部分奥能技艺，换取龙兽伙伴和龙族技艺的奥能师变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Draconic Shaman",
+      "zhCN": "龙之萨满"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A shaman archeype swapping sprit and some hexes for a drake companion.",
+      "zhCN": "以精魂和部分巫术换取龙兽伙伴的萨满变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Drake Rider",
+      "zhCN": "龙兽骑士"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A cavalier archetype that trades teamwork abilities for a draconic mount.",
+      "zhCN": "以团队能力换取龙类坐骑的骑将变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Drake Warden",
+      "zhCN": "龙兽守望者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A ranger archetype charged with raising a young drake companion.",
+      "zhCN": "负责抚养幼年龙兽伙伴的游侠变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Faithful Paragon",
+      "zhCN": "忠贞典范"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A warpriest archetype that focuses on defence.",
+      "zhCN": "专注防御的战斗祭司变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Lion Shaman",
+      "zhCN": "狮图腾德鲁伊"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A druid archeype channeling the power of the lion sprits, renamed to lion totem druid to avoid confusion.",
+      "zhCN": "借助狮灵力量的德鲁伊变体，为免混淆已改名为狮图腾德鲁伊。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Mindchemist",
+      "zhCN": "心智药师"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A alchemist archetype that gives up poisons and basic mutagens for mental acuity.",
+      "zhCN": "舍弃毒药与基础诱变剂，转而强化心智能力的炼金术士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Mooncaller",
+      "zhCN": "唤月者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A druid archetype dedicated to the endless cycle of the moon.",
+      "zhCN": "追随月相循环的德鲁伊变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Ocean Echo",
+      "zhCN": "海洋回声"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A oracle archeype swapping serveral revelations for limited bardic abilities.",
+      "zhCN": "以部分启示换取有限吟游诗人能力的先知变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Plant Master",
+      "zhCN": "植物大师"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A hunter archetype that focuses on plants instead of animals.",
+      "zhCN": "专注植物而非动物的猎人变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Ravener Hunter",
+      "zhCN": "狩魔猎手"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A inquisitor archetype with access to minor oracle powers.",
+      "zhCN": "可使用部分先知能力的审判官变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Silver Champion",
+      "zhCN": "银冠勇士"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A paladin of Apsu gifted with a silver drake companion and a altered spellbook.",
+      "zhCN": "信奉阿普苏的圣武士变体，获得银龙兽伙伴及调整后的法术书。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Skulking Hunter",
+      "zhCN": "潜伏猎手"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A hunter archetype with a combination spell-list and a shared study target feature.",
+      "zhCN": "拥有混合法术列表、可以共享研究目标的猎人变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Soldier Gaia",
+      "zhCN": "盖亚军士"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A warpriest archetype that uses druid spells.",
+      "zhCN": "使用德鲁伊法术的战斗祭司变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Spear Fighter",
+      "zhCN": "枪矛手"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A fighter archeype that is an parries with a spear fighting style.",
+      "zhCN": "擅长用矛格挡攻击的战士变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Storm Druid",
+      "zhCN": "暴风之主"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A druid archeype focused on spontaneous casting of domain spells",
+      "zhCN": "擅长自发施放领域法术的德鲁伊变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Sworn Eldest",
+      "zhCN": "原初誓者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Charisma based inquisitor archetype serving the Eldest.",
+      "zhCN": "侍奉妖精始祖，使用魅力的审判官变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Temple Champion",
+      "zhCN": "圣殿冠军"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A paladin archetype with access to domain powers at the cost of their spellcasting, slightly buffed as archetype underperforms on tabletop.",
+      "zhCN": "以施法换取领域能力的圣武士变体，比桌面版本略有加强。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Treesinger",
+      "zhCN": "树之歌者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A druid archetype with plant companions and plant based wild shapes.",
+      "zhCN": "拥有植物伙伴、可野性变身为植物的德鲁伊变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Urban Druid",
+      "zhCN": "城镇德鲁伊"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Warhound",
+      "zhCN": "战狼"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A slayer archetype that trades delayed features for an animal comapanion.",
+      "zhCN": "推迟获得部分职业能力，换取动物伙伴的杀手变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Water Dancer",
+      "zhCN": "水舞僧"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A chained monk archetype that uses wild talents instead of ki, homebrewed to fit the unchained monk used in game.",
+      "zhCN": "用原力天赋取代气的武僧变体，已按游戏中的解放武僧调整。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Wyrm Singer",
+      "zhCN": "龙战颂者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/A skald archeype that sings tales of the ongoing battle of Apsu and Dahak.",
+      "zhCN": "歌颂阿普苏与达哈克无休止争斗的歌者变体。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Agathion Subdomain",
+      "zhCN": "盖森子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the agathion subdomain, a subdomain to the good domain.",
+      "zhCN": "为善良领域加入盖森子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Arcane Subdomain",
+      "zhCN": "奥秘子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the arcane subdomain, a subdomain to the magic domain.",
+      "zhCN": "为魔法领域加入奥秘子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Archon Subdomain",
+      "zhCN": "亚空子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the archon subdomain, a subdomain to the good and law domains.",
+      "zhCN": "为善良及守序领域加入亚空子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Ash Subdomain",
+      "zhCN": "灰烬子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the ash subdomain, a subdomain to the fire domain.",
+      "zhCN": "为火焰领域加入灰烬子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Blood Subdomain",
+      "zhCN": "鲜血子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the blood subdomain, a subdomain to the war domain.",
+      "zhCN": "为战争领域加入鲜血子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Caves Subdomain",
+      "zhCN": "洞窟子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the caves subdomain, a subdomain to the earth domain.",
+      "zhCN": "为土地领域加入洞窟子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Curse Subdomain",
+      "zhCN": "诅咒子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the curse subdomain, a subdomain to the luck domain.",
+      "zhCN": "为幸运领域加入诅咒子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Defense Subdomain",
+      "zhCN": "防御子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the defense subdomain, a subdomain to the protection domain.",
+      "zhCN": "为保护领域加入防御子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Demon Subdomain",
+      "zhCN": "恶魔子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the deamon subdomain, a subdomain to the chaos and evil domains.",
+      "zhCN": "为混乱及邪恶领域加入恶魔子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Divine Subdomain",
+      "zhCN": "神圣子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the divine subdomain, a subdomain to the magic domain.",
+      "zhCN": "为魔法领域加入神圣子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Dragon Subdomain",
+      "zhCN": "龙子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the dragon subdomain, a subdomain to the scalykind domain.",
+      "zhCN": "为鳞族领域加入龙子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Duels Subdomain",
+      "zhCN": "挑战子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the duels subdomain, a subdomain to the war domain.",
+      "zhCN": "为战争领域加入挑战子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Ferocity Subdomain",
+      "zhCN": "凶猛子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the ferocity subdomain, a subdomain to the strength domain.",
+      "zhCN": "为力量领域加入凶猛子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Fist Subdomain",
+      "zhCN": "铁拳子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the fist subdomain, a subdomain to the strength domain.",
+      "zhCN": "为力量领域加入铁拳子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Fur Subdomain",
+      "zhCN": "毛兽子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the fur subdomain, a subdomain to the animal domain.",
+      "zhCN": "为动物领域加入毛兽子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Growth Subdomain",
+      "zhCN": "生长子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the growth subdomain, a subdomain to the plant domain.",
+      "zhCN": "为植物领域加入生长子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Heroism Subdomain",
+      "zhCN": "英勇子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the heroism subdomain, a subdomain to the glory domain.",
+      "zhCN": "为荣耀领域加入英勇子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Ice Subdomain",
+      "zhCN": "冰子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the ice subdomain, a subdomain to the water domain.",
+      "zhCN": "为水领域加入冰子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Insanity Subdomain",
+      "zhCN": "狂乱子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the insanity subdomain, a subdomain to the madness domain.",
+      "zhCN": "为疯狂领域加入狂乱子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Insect Subdomain",
+      "zhCN": "昆虫子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the insect subdomain, a subdomain to the animal domain.",
+      "zhCN": "为动物领域加入昆虫子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Lightning Subdomain",
+      "zhCN": "闪电子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the lightning subdomain, a subdomain to the air domain.",
+      "zhCN": "为风领域加入闪电子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Loyalty Subdomain",
+      "zhCN": "忠诚子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the loyalty subdomain, a subdomain to the law domain.",
+      "zhCN": "为守序领域加入忠诚子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Lust Subdomain",
+      "zhCN": "情欲子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the lust subdomain, a subdomain to the charm domain.",
+      "zhCN": "为魅惑领域加入情欲子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Plant Domain Patch",
+      "zhCN": "植物领域调整"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Patches the plant domain to use the ability and spells from the tabletop game.",
+      "zhCN": "按桌面规则调整植物领域的能力和法术。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Psychopomp Subdomain",
+      "zhCN": "引魂者子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Psychopomp subdomain, a subdomain to the death and repose domains.",
+      "zhCN": "为死亡及安息领域加入引魂者子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Rage Subdomain",
+      "zhCN": "狂暴子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the rage subdomain, a subdomain to the destruction domain.",
+      "zhCN": "为毁灭领域加入狂暴子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Resolve Subdomain",
+      "zhCN": "决意子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the resolve subdomain, a subdomain to the strength domain.",
+      "zhCN": "为力量领域加入决意子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Restoration Subdomain",
+      "zhCN": "复原子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the restoration subdomain, a subdomain to the healing domain.",
+      "zhCN": "为治疗领域加入复原子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Revelation Subdomain",
+      "zhCN": "启示子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the revelation subdomain, a subdomain to the sun domain.",
+      "zhCN": "为太阳领域加入启示子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Revolution Subdomain",
+      "zhCN": "革命子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the revolution subdomain, a subdomain to the liberation domain.",
+      "zhCN": "为解放领域加入革命子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Rivers Subdomain",
+      "zhCN": "河流子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the rivers subdomain, a subdomain to the water domain.",
+      "zhCN": "为水领域加入河流子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Smoke Subdomain",
+      "zhCN": "烟雾子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the smoke subdomain, a subdomain to the fire domain.",
+      "zhCN": "为火焰领域加入烟雾子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Stars Subdomain",
+      "zhCN": "星辰子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the stars subdomain.",
+      "zhCN": "新增星辰子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Storm Subdomain",
+      "zhCN": "风暴子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the storm subdomain, a subdomain to the weather domain.",
+      "zhCN": "为天气领域加入风暴子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Thievery Subdomain",
+      "zhCN": "盗窃子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the thievery subdomain, a subdomain to the trickery domain.",
+      "zhCN": "为诡术领域加入盗窃子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Undead Subdomain",
+      "zhCN": "亡灵子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the undead subdomain, a subdomain to the death domain.",
+      "zhCN": "为死亡领域加入亡灵子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Whimsy Subdomain",
+      "zhCN": "滑稽子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the whimsy subdomain, a subdomain to the chaos domain.",
+      "zhCN": "为混乱领域加入滑稽子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Wind Subdomain",
+      "zhCN": "风子域"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the wind subdomain, a subdomain to the air domain.",
+      "zhCN": "为风领域加入风子域。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Archdevils",
+      "zhCN": "大魔鬼"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Archdevils of hell as deity options.",
+      "zhCN": "选择信仰时可选地狱的大魔鬼。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Deities Ancient Osirion",
+      "zhCN": "古奥西里昂诸神"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the deities of Ancient Oririon as deity options.",
+      "zhCN": "选择信仰时可选古奥西里昂诸神。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Deities Tian Xia",
+      "zhCN": "天洲神祇"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the deities of Tian Xia as deity options.",
+      "zhCN": "选择信仰时可选天洲诸神。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Demon Lords",
+      "zhCN": "恶魔领主"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Demon Lords of the Abyss as deity options.",
+      "zhCN": "选择信仰时可选深渊的恶魔领主。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Elven Pantheon",
+      "zhCN": "精灵万神殿"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the deities of the Elven Pantheon as deity options.",
+      "zhCN": "选择信仰时可选精灵万神殿的诸神。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Empyreal Lords",
+      "zhCN": "至高天领主"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Empyral Lords of the positive planes as deity options.",
+      "zhCN": "选择信仰时可选正能量位面的至高天领主。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Goblin Hero Gods",
+      "zhCN": "哥布林英雄神"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the goblin hero-gods as deity options.",
+      "zhCN": "选择信仰时可选哥布林英雄神。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Inner Sea Deities",
+      "zhCN": "内海诸神"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds some of the lesser known deities of the Inner Sea Region as deity options.",
+      "zhCN": "选择信仰时可选内海地区一些较少为人所知的神祇。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Lich Deity",
+      "zhCN": "巫妖指挥官"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the lich commander as a deity option.",
+      "zhCN": "选择信仰时可选巫妖指挥官。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Monitors",
+      "zhCN": "中立位面监守者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Monitors of the neutral planes as deity options.",
+      "zhCN": "选择信仰时可选中立位面的监守者。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Orc Pantheon",
+      "zhCN": "兽人万神殿"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the deities of the Orc Pantheon as deity options.",
+      "zhCN": "选择信仰时可选兽人万神殿的诸神。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/The Elder Mythos",
+      "zhCN": "古神"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Elder Mythos of the Dark Tapestry as deity options.",
+      "zhCN": "选择信仰时可选黑暗织锦中的古神。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/The Eldest",
+      "zhCN": "妖精始祖"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Eldest of The First World as deity options.",
+      "zhCN": "选择信仰时可选第一世界的妖精始祖。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/The Four Horsemen",
+      "zhCN": "四驭者"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds The Four Horsemen of Abaddon as deity options.",
+      "zhCN": "选择信仰时可选亚巴顿的四驭者。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Aboleth Curse Better Icon",
+      "zhCN": "底栖魔鱼诅咒图标"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Enhances the Aboleth Curse art.",
+      "zhCN": "改进底栖魔鱼诅咒的图标。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Aid Another",
+      "zhCN": "援助他人"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Adds the Aid Another feature from the tabletop, this toggle will also disable features and feats relating to the Aid Another feature.",
+      "zhCN": "加入桌面规则的援助他人。关闭此项也会禁用相关能力和专长。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Artifice Blessing Rework",
+      "zhCN": "工艺祝福重制"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Replaces the Artifice Blessing added by Owlcat with the Blessing from the tabletop game.",
+      "zhCN": "用桌面版本的工艺祝福替换原版效果。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Community Blessing Rework",
+      "zhCN": "社群祝福重制"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Replaces the Community Blessing added by Owlcat with the Blessing from the tabletop game.",
+      "zhCN": "用桌面版本的社群祝福替换原版效果。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Bullseye Shot",
+      "zhCN": "中的射击"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Feat that allows spending a move action to better aim ranged attacks.",
+      "zhCN": "消耗移动动作瞄准，提高远程攻击的命中率。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Demon Hunter",
+      "zhCN": "恶魔猎手"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Feat that grants a bonus to attack rolls and spell penetration against demons.",
+      "zhCN": "对抗恶魔时，攻击检定和法术穿透获得加值。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Noble Scion",
+      "zhCN": "贵族后裔"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Feat that grants bonuses to those born in noble houses.",
+      "zhCN": "为贵族出身的角色提供加值。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Opening Volley",
+      "zhCN": "远近夹攻"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Feat that grants a bonus for attacking with range before moving into melee.",
+      "zhCN": "先进行远程攻击，再转入近战时获得加值。"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Pinpoint Targeting",
+      "zhCN": "精确瞄准"
+    },
+    {
+      "Key": "UMM/ExpandedContent/Feat that allows attacking only once in a round, but ignoring all armor and shields.",
+      "zhCN": "每轮只能攻击一次，但无视盔甲和盾牌。"
+    }
+  ]
+}

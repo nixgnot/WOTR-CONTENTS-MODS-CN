@@ -1,0 +1,182 @@
+[
+  {
+    "Key": "alterasc.combat-relief.mm-skillrollmod-1",
+    "ProcessTemplates": false,
+    "enGB": "Roll normally",
+    "zhCN": "正常掷骰"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-skillrollmod-2",
+    "ProcessTemplates": false,
+    "enGB": "Take 10",
+    "zhCN": "取10"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-skillrollmod-3",
+    "ProcessTemplates": false,
+    "enGB": "Take 20",
+    "zhCN": "取20"
+  },
+  {
+    "Key": "alterasc.combat-relief.alterasc.combatrelief.title-name",
+    "ProcessTemplates": false,
+    "enGB": "Combat Relief",
+    "zhCN": "战斗减负（Combat Relief）"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-crusaders-army-always-win",
+    "ProcessTemplates": false,
+    "enGB": "Autowin Crusade",
+    "zhCN": "圣教军自动获胜"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-crusaders-army-always-win-desc",
+    "ProcessTemplates": false,
+    "enGB": "Crusaders' armies always win autoresolve. Do not forget to enable crusade setting \"Run the tactical combat automatically\" otherwise this does nothing",
+    "zhCN": "圣教军在自动结算时必定获胜。请先在圣教军设置中开启自动进行战术战斗，否则此项无效。"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-avoid-random",
+    "ProcessTemplates": false,
+    "enGB": "Avoid random encounters",
+    "zhCN": "避开随机遭遇"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-avoid-random-desc",
+    "ProcessTemplates": false,
+    "enGB": "Makes your party always avoid random encounters. Story encounters during travel are unaffected by the mod.",
+    "zhCN": "队伍总能避开随机遭遇，旅行中的剧情遭遇不受影响。"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-prevent-corruption",
+    "ProcessTemplates": false,
+    "enGB": "Prevent Corruption",
+    "zhCN": "阻止腐化"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-prevent-corruption-desc",
+    "ProcessTemplates": false,
+    "enGB": "When enabled corruption is not gained during rest.",
+    "zhCN": "休息时不再增加腐化值。"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-modify-skill-rolls",
+    "ProcessTemplates": false,
+    "enGB": "Enable skill rolls modification",
+    "zhCN": "修改技能检定"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-modify-skill-rolls-desc",
+    "ProcessTemplates": false,
+    "enGB": "When enabled allows modification of skill rolls.",
+    "zhCN": "启用后可为各项技能指定掷骰方式。勾选“仅修改战斗外的检定”后，战斗中的检定仍正常掷骰。"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-skill-settings",
+    "ProcessTemplates": false,
+    "enGB": "Skill roll mod settings",
+    "zhCN": "技能检定设置"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-only-out-of-combat",
+    "ProcessTemplates": false,
+    "enGB": "Modify only out-of-combat rolls",
+    "zhCN": "仅修改战斗外的检定"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-athletics-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Athletics",
+    "zhCN": "运动"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-mobility-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Mobility",
+    "zhCN": "灵巧"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-trickery-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Trickery",
+    "zhCN": "巧手"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-stealth-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Stealth",
+    "zhCN": "隐匿"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-knowledgearcana-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Knowledge (Arcana)",
+    "zhCN": "知识（神秘）"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-knowledgeworld-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Knowledge (World)",
+    "zhCN": "知识（世界）"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-lorenature-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Lore (Nature)",
+    "zhCN": "学识（自然）"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-lorereligion-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Lore (Religion)",
+    "zhCN": "学识（宗教）"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-perception-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Perception",
+    "zhCN": "察觉"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-persuasion-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Persuasion",
+    "zhCN": "沟通"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-persuasion-rollmod-desc",
+    "ProcessTemplates": false,
+    "enGB": "Affects things such as Demoralize and Dazzling Display, since they are skill checks too. Use with caution if you enable in-combat-rolls",
+    "zhCN": "挫败士气和炫目武技等能力也会进行技能检定。如果允许修改战斗中的检定，请谨慎调整。"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-usemagicdevice-rollmod",
+    "ProcessTemplates": false,
+    "enGB": "Use Magic Device",
+    "zhCN": "使用魔法装置"
+  },
+  {
+    "Key": "alterasc.combat-relief.mm-tool-buttons",
+    "ProcessTemplates": false,
+    "enGB": "Tricks",
+    "zhCN": "实用工具"
+  },
+  {
+    "Key": "alterasc.combat-relief.skeletrader-tp",
+    "ProcessTemplates": false,
+    "enGB": "Teleport to skeleton trader",
+    "zhCN": "传送至骷髅商人处"
+  },
+  {
+    "Key": "alterasc.combat-relief.",
+    "ProcessTemplates": false,
+    "enGB": "Teleport",
+    "zhCN": "传送"
+  },
+  {
+    "Key": "alterasc.combat-relief.skeletrader-tp-desc",
+    "ProcessTemplates": false,
+    "enGB": "Teleports to skeleton trader. Works only in Main campaign. Does NOT check where you are before teleporting. Does NOT allow returning. If you break your game by teleporting out of Act 4 or quest locked area - it's on you to reload or teleport back via ToyBox.",
+    "zhCN": "仅适用于主线战役。传送前不会检查当前位置，也不提供返回功能。从第四章或受任务限制的区域传出可能导致流程中断，届时需要读档或用 ToyBox 传送回去。"
+  }
+]

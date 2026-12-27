@@ -1,0 +1,22 @@
+[
+  {
+    "Key": "UMM/LevelableAivu/Settings",
+    "zhCN": "设置"
+  },
+  {
+    "Key": "UMM/LevelableAivu/SETTINGS WILL NOT BE UPDATED UNTIL YOU RESTART YOUR GAME.",
+    "zhCN": "重启游戏后设置才会生效。"
+  },
+  {
+    "Key": "UMM/LevelableAivu/Homebrew",
+    "zhCN": "房规"
+  },
+  {
+    "Key": "UMM/LevelableAivu/Add Bard Spells To List",
+    "zhCN": "加入吟游诗人法术"
+  },
+  {
+    "Key": "UMM/LevelableAivu/Give Aivu Bard Spell Access Per Tabletop Havoc Dragons",
+    "zhCN": "按桌面浩劫龙的规则，让爱乌可以学习吟游诗人法术。"
+  }
+]

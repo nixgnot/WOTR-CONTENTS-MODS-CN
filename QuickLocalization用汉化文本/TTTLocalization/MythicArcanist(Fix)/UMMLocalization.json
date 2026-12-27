@@ -1,0 +1,144 @@
+{
+  "LocalizedStrings": [
+    {
+      "Key": "UMM/MythicArcanist/Added Content",
+      "zhCN": "新增内容"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Homebrew",
+      "zhCN": "房规"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Third Party Publisher",
+      "zhCN": "第三方内容"
+    },
+    {
+      "Key": "UMM/MythicArcanist/SETTINGS WILL NOT BE UPDATED UNTIL YOU RESTART YOUR GAME.",
+      "zhCN": "重启游戏后设置才会生效。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/New Settings Off By Default",
+      "zhCN": "默认关闭后续新增的选项"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Archetypes",
+      "zhCN": "职业变体"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Mythic Abilties",
+      "zhCN": "神话能力"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Spells",
+      "zhCN": "法术"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Arcanist Exploits",
+      "zhCN": "奥能技艺"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Two Weapon Warrior",
+      "zhCN": "双持战士"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds the Two-Weapon Warrior archetype for Fighter.",
+      "zhCN": "为战士加入双持战士变体。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Paladin Spell Secret",
+      "zhCN": "圣武士法术秘闻"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds paladin to the selection of loremaster spell secrets.",
+      "zhCN": "允许博学士通过法术秘闻选择圣武士法术。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Abundant Preparation",
+      "zhCN": "充裕备法"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a mythic ability that grants 4 additional preparation slots for arcanists for 1st, 2nd, and 3rd levels.",
+      "zhCN": "新增神话能力，使奥能师1、2、3环的准备栏位各增加4个。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Abundant Preparation Greater",
+      "zhCN": "高等充裕备法"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a mythic ability that grants 4 additional preparation slots for arcanists for 7th, 8th, and 9th levels.",
+      "zhCN": "新增神话能力，使奥能师7、8、9环的准备栏位各增加4个。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Abundant Preparation Improved",
+      "zhCN": "精通充裕备法"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a mythic ability that grants 4 additional preparation slots for arcanists for 4th, 5th, and 6th levels.",
+      "zhCN": "新增神话能力，使奥能师4、5、6环的准备栏位各增加4个。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Force Armor",
+      "zhCN": "力场护甲"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Force Armor functions similar to Shield of Faith for alchemists/bards/wizards and lasts longer.",
+      "zhCN": "为炼金术士、吟游诗人和法师加入类似虔诚护盾、持续更久的力场护甲。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Mage Armor 2",
+      "zhCN": "法师护甲II"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Mage Armor II that grants +6 AC.",
+      "zhCN": "新增法师护甲II，AC获得+6加值。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Mage Armor 3",
+      "zhCN": "法师护甲III"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Mage Armor III that grants +8 AC.",
+      "zhCN": "新增法师护甲III，AC获得+8加值。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Mage Armor 4",
+      "zhCN": "法师护甲IV"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Mage Armor IV that grants +10 AC.",
+      "zhCN": "新增法师护甲IV，AC获得+10加值。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Mage Shield 2",
+      "zhCN": "护盾术II"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Shield II that lasts for an hour per level.",
+      "zhCN": "新增护盾术II，每个施法者等级持续1小时。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Magic Missile Greater",
+      "zhCN": "高等魔法飞弹"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Greater Magic Missile that deals extra damage and can bypass shields.",
+      "zhCN": "新增高等魔法飞弹，伤害更高，可穿透护盾。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Magic Missile Mastered",
+      "zhCN": "大师魔法飞弹"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds a new spell Mastered Magic Missile that deals extra damage and can bypass shields and has no limit to the number of missiles.",
+      "zhCN": "新增大师魔法飞弹，伤害更高，可穿透护盾，且飞弹数量没有上限。"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Martial Training",
+      "zhCN": "武术训练"
+    },
+    {
+      "Key": "UMM/MythicArcanist/Adds the Martial Training and Greater Martial Training arcanist exploits.",
+      "zhCN": "加入武术训练和高等武术训练两项奥能技艺。"
+    }
+  ]
+}

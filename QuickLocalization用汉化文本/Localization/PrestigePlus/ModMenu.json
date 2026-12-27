@@ -1,0 +1,680 @@
+[
+  {
+    "Key": "button-desc",
+    "ProcessTemplates": false,
+    "enGB": "Restart the game to apply changes!",
+    "zhCN": "更改设置后请重启游戏。"
+  },
+  {
+    "Key": "button-text",
+    "ProcessTemplates": false,
+    "enGB": "Do Not Turn Any Chosen Features Off",
+    "zhCN": "请勿关闭角色已经选取的能力"
+  },
+  {
+    "Key": "toggle-desc34",
+    "ProcessTemplates": false,
+    "enGB": "Estimated THC (not precise)",
+    "zhCN": "估算命中率（仅供参考）"
+  },
+  {
+    "Key": "toggle-desc35",
+    "ProcessTemplates": false,
+    "enGB": "Auto Heal",
+    "zhCN": "自动治疗"
+  },
+  {
+    "Key": "toggle-desc37",
+    "ProcessTemplates": false,
+    "enGB": "Weak Crits against Enemies",
+    "zhCN": "削弱对敌人的重击"
+  },
+  {
+    "Key": "toggle-desc20",
+    "ProcessTemplates": false,
+    "enGB": "Combat Maneuver+",
+    "zhCN": "战技扩展"
+  },
+  {
+    "Key": "toggle-desc43",
+    "ProcessTemplates": false,
+    "enGB": "Bull Rush Feats",
+    "zhCN": "冲撞专长"
+  },
+  {
+    "Key": "toggle-desc52",
+    "ProcessTemplates": false,
+    "enGB": "Dirty Trick Feats",
+    "zhCN": "阴招专长"
+  },
+  {
+    "Key": "toggle-desc42",
+    "ProcessTemplates": false,
+    "enGB": "Disarm Feats",
+    "zhCN": "卸武专长"
+  },
+  {
+    "Key": "toggle-desc12",
+    "ProcessTemplates": false,
+    "enGB": "Grapple Feats",
+    "zhCN": "擒抱专长"
+  },
+  {
+    "Key": "toggle-desc44",
+    "ProcessTemplates": false,
+    "enGB": "Sunder Feats",
+    "zhCN": "击破专长"
+  },
+  {
+    "Key": "toggle-desc45",
+    "ProcessTemplates": false,
+    "enGB": "Trip Feats",
+    "zhCN": "摔绊专长"
+  },
+  {
+    "Key": "toggle-desc1",
+    "ProcessTemplates": false,
+    "enGB": "Agent of the Grave",
+    "zhCN": "墓穴使徒"
+  },
+  {
+    "Key": "toggle-desc27",
+    "ProcessTemplates": false,
+    "enGB": "Anchorite of Dawn",
+    "zhCN": "晨花隐者"
+  },
+  {
+    "Key": "toggle-desc6",
+    "ProcessTemplates": false,
+    "enGB": "Arcane Archer",
+    "zhCN": "魔射手"
+  },
+  {
+    "Key": "toggle-desc7",
+    "ProcessTemplates": false,
+    "enGB": "Deadeye Devotee (Arcane Archer archetype)",
+    "zhCN": "神射信徒（魔射手变体）"
+  },
+  {
+    "Key": "toggle-desc19",
+    "ProcessTemplates": false,
+    "enGB": "Asavir",
+    "zhCN": "亚萨维尔"
+  },
+  {
+    "Key": "toggle-desc93",
+    "ProcessTemplates": false,
+    "enGB": "Bolt Ace",
+    "zhCN": "王牌弩手"
+  },
+  {
+    "Key": "toggle-desc2",
+    "ProcessTemplates": false,
+    "enGB": "Chevalier",
+    "zhCN": "骑士"
+  },
+  {
+    "Key": "toggle-desc56",
+    "ProcessTemplates": false,
+    "enGB": "Crimson Templar",
+    "zhCN": "绯红圣教军"
+  },
+  {
+    "Key": "toggle-desc82",
+    "ProcessTemplates": false,
+    "enGB": "Enchanting Courtesan",
+    "zhCN": "妩媚交际花"
+  },
+  {
+    "Key": "toggle-desc31",
+    "ProcessTemplates": false,
+    "enGB": "Esoteric Knight",
+    "zhCN": "秘契骑士"
+  },
+  {
+    "Key": "toggle-desc97",
+    "ProcessTemplates": false,
+    "enGB": "Forest Warden",
+    "zhCN": "森林守护者"
+  },
+  {
+    "Key": "toggle-desc36",
+    "ProcessTemplates": false,
+    "enGB": "Furious Guardian",
+    "zhCN": "狂怒卫士"
+  },
+  {
+    "Key": "toggle-desc88",
+    "ProcessTemplates": false,
+    "enGB": "Golden Legionnaire",
+    "zhCN": "黄金军士"
+  },
+  {
+    "Key": "toggle-desc21",
+    "ProcessTemplates": false,
+    "enGB": "Halfling Opportunist",
+    "zhCN": "半身任侠"
+  },
+  {
+    "Key": "toggle-desc87",
+    "ProcessTemplates": false,
+    "enGB": "Heritor Knight",
+    "zhCN": "后继骑士"
+  },
+  {
+    "Key": "toggle-desc5",
+    "ProcessTemplates": false,
+    "enGB": "Hinterlander",
+    "zhCN": "戍乡人"
+  },
+  {
+    "Key": "toggle-desc10",
+    "ProcessTemplates": false,
+    "enGB": "Horizon Walker",
+    "zhCN": "大地旅者"
+  },
+  {
+    "Key": "toggle-desc3",
+    "ProcessTemplates": false,
+    "enGB": "Inheritor's Crusader",
+    "zhCN": "后继者远征骑士"
+  },
+  {
+    "Key": "toggle-desc81",
+    "ProcessTemplates": false,
+    "enGB": "Lion Blade",
+    "zhCN": "狮子剑"
+  },
+  {
+    "Key": "toggle-desc18",
+    "ProcessTemplates": false,
+    "enGB": "Mammoth Rider",
+    "zhCN": "巨兽驭手"
+  },
+  {
+    "Key": "toggle-desc98",
+    "ProcessTemplates": false,
+    "enGB": "Mortal Usher",
+    "zhCN": "凡世摆渡人"
+  },
+  {
+    "Key": "toggle-desc9",
+    "ProcessTemplates": false,
+    "enGB": "Sanguine Angel (Lite)",
+    "zhCN": "染血天使（精简版）"
+  },
+  {
+    "Key": "toggle-desc8",
+    "ProcessTemplates": false,
+    "enGB": "Scar Seeker",
+    "zhCN": "负痕求道者"
+  },
+  {
+    "Key": "toggle-desc4",
+    "ProcessTemplates": false,
+    "enGB": "Shadowdancer",
+    "zhCN": "影舞者"
+  },
+  {
+    "Key": "toggle-desc74",
+    "ProcessTemplates": false,
+    "enGB": "Souldrinker",
+    "zhCN": "魂饮者"
+  },
+  {
+    "Key": "toggle-desc17",
+    "ProcessTemplates": false,
+    "enGB": "Umbral Agent",
+    "zhCN": "阴影代理人"
+  },
+  {
+    "Key": "toggle-desc49",
+    "ProcessTemplates": false,
+    "enGB": "Construct Rider",
+    "zhCN": "构装骑士"
+  },
+  {
+    "Key": "toggle-desc61",
+    "ProcessTemplates": false,
+    "enGB": "Internal Alchemist",
+    "zhCN": "内修药师"
+  },
+  {
+    "Key": "toggle-desc50",
+    "ProcessTemplates": false,
+    "enGB": "Mad Scientist",
+    "zhCN": "科学狂人"
+  },
+  {
+    "Key": "toggle-desc65",
+    "ProcessTemplates": false,
+    "enGB": "Aeromancer",
+    "zhCN": "御天使"
+  },
+  {
+    "Key": "toggle-desc76",
+    "ProcessTemplates": false,
+    "enGB": "Drunken Brute",
+    "zhCN": "醉蛮"
+  },
+  {
+    "Key": "toggle-desc95",
+    "ProcessTemplates": false,
+    "enGB": "Savage Barbarian",
+    "zhCN": "野性蛮人"
+  },
+  {
+    "Key": "toggle-desc101",
+    "ProcessTemplates": false,
+    "enGB": "Cavalier Orders",
+    "zhCN": "前项为泰坦猛士，后项为骑士团"
+  },
+  {
+    "Key": "toggle-desc96",
+    "ProcessTemplates": false,
+    "enGB": "Untamed Rager",
+    "zhCN": "不驯蛮人"
+  },
+  {
+    "Key": "toggle-desc90",
+    "ProcessTemplates": false,
+    "enGB": "Geisha",
+    "zhCN": "艺伎"
+  },
+  {
+    "Key": "toggle-desc64",
+    "ProcessTemplates": false,
+    "enGB": "Juggler",
+    "zhCN": "杂耍者"
+  },
+  {
+    "Key": "toggle-desc91",
+    "ProcessTemplates": false,
+    "enGB": "Sound Striker",
+    "zhCN": "音爆使"
+  },
+  {
+    "Key": "toggle-desc63",
+    "ProcessTemplates": false,
+    "enGB": "Blood Conduit",
+    "zhCN": "狂血导魔者"
+  },
+  {
+    "Key": "toggle-desc70",
+    "ProcessTemplates": false,
+    "enGB": "Constable",
+    "zhCN": "警长"
+  },
+  {
+    "Key": "toggle-desc71",
+    "ProcessTemplates": false,
+    "enGB": "Emissary",
+    "zhCN": "先锋使者"
+  },
+  {
+    "Key": "toggle-desc72",
+    "ProcessTemplates": false,
+    "enGB": "Menhir Savant",
+    "zhCN": "立石贤者"
+  },
+  {
+    "Key": "toggle-desc100",
+    "ProcessTemplates": false,
+    "enGB": "Supernaturalist",
+    "zhCN": "超自然学家"
+  },
+  {
+    "Key": "toggle-desc78",
+    "ProcessTemplates": false,
+    "enGB": "Toxicologist",
+    "zhCN": "毒理学家"
+  },
+  {
+    "Key": "toggle-desc84",
+    "ProcessTemplates": false,
+    "enGB": "Dawnflower Dervish",
+    "zhCN": "晨花狂舞者"
+  },
+  {
+    "Key": "toggle-desc23",
+    "ProcessTemplates": false,
+    "enGB": "Eldritch Guardian",
+    "zhCN": "奥法卫士"
+  },
+  {
+    "Key": "toggle-desc24",
+    "ProcessTemplates": false,
+    "enGB": "Lore Warden",
+    "zhCN": "学识守卫"
+  },
+  {
+    "Key": "toggle-desc94",
+    "ProcessTemplates": false,
+    "enGB": "Savage Warrior",
+    "zhCN": "野性战士"
+  },
+  {
+    "Key": "toggle-desc25",
+    "ProcessTemplates": false,
+    "enGB": "Warlord",
+    "zhCN": "战争领主"
+  },
+  {
+    "Key": "toggle-desc85",
+    "ProcessTemplates": false,
+    "enGB": "Weapon Master",
+    "zhCN": "武器大师"
+  },
+  {
+    "Key": "toggle-desc58",
+    "ProcessTemplates": false,
+    "enGB": "Truth Seeker",
+    "zhCN": "真理追寻者"
+  },
+  {
+    "Key": "toggle-desc33",
+    "ProcessTemplates": false,
+    "enGB": "Spire Defender",
+    "zhCN": "尖塔防卫者"
+  },
+  {
+    "Key": "toggle-desc103",
+    "ProcessTemplates": false,
+    "enGB": "Staff Magus",
+    "zhCN": "杖法师"
+  },
+  {
+    "Key": "toggle-desc73",
+    "ProcessTemplates": false,
+    "enGB": "Maneuver Master",
+    "zhCN": "战技宗师"
+  },
+  {
+    "Key": "toggle-desc83",
+    "ProcessTemplates": false,
+    "enGB": "Master of Many Styles",
+    "zhCN": "拆招僧"
+  },
+  {
+    "Key": "toggle-desc77",
+    "ProcessTemplates": false,
+    "enGB": "Weapon Adept",
+    "zhCN": "执械僧"
+  },
+  {
+    "Key": "toggle-desc62",
+    "ProcessTemplates": false,
+    "enGB": "Shining Knight",
+    "zhCN": "光耀骑士"
+  },
+  {
+    "Key": "toggle-desc47",
+    "ProcessTemplates": false,
+    "enGB": "Divine Marksman",
+    "zhCN": "神射手"
+  },
+  {
+    "Key": "toggle-desc57",
+    "ProcessTemplates": false,
+    "enGB": "Infiltrator",
+    "zhCN": "渗透者"
+  },
+  {
+    "Key": "toggle-desc48",
+    "ProcessTemplates": false,
+    "enGB": "Witchguard",
+    "zhCN": "守巫人"
+  },
+  {
+    "Key": "toggle-desc67",
+    "ProcessTemplates": false,
+    "enGB": "Kidnapper",
+    "zhCN": "巴克雅尔绑匪"
+  },
+  {
+    "Key": "toggle-desc92",
+    "ProcessTemplates": false,
+    "enGB": "Ankou's Shadow",
+    "zhCN": "死魂精之影"
+  },
+  {
+    "Key": "toggle-desc79",
+    "ProcessTemplates": false,
+    "enGB": "Fated Champion",
+    "zhCN": "天命勇者"
+  },
+  {
+    "Key": "toggle-desc107",
+    "ProcessTemplates": false,
+    "enGB": "Arsenal Chaplain",
+    "zhCN": "随军神父"
+  },
+  {
+    "Key": "toggle-desc66",
+    "ProcessTemplates": false,
+    "enGB": "Divine Champion",
+    "zhCN": "神伐先勇"
+  },
+  {
+    "Key": "toggle-desc75",
+    "ProcessTemplates": false,
+    "enGB": "Cartomancer",
+    "zhCN": "卡牌占卜师"
+  },
+  {
+    "Key": "toggle-desc32",
+    "ProcessTemplates": false,
+    "enGB": "White-Haired Witch",
+    "zhCN": "白发魔女"
+  },
+  {
+    "Key": "toggle-desc26",
+    "ProcessTemplates": false,
+    "enGB": "Dragon Fury (Path of War)",
+    "zhCN": "龙怒狂徒（战争之道）"
+  },
+  {
+    "Key": "toggle-desc11",
+    "ProcessTemplates": false,
+    "enGB": "Black Seraph Style (Path of War)",
+    "zhCN": "黑堕流（战争之道）"
+  },
+  {
+    "Key": "toggle-desc53",
+    "ProcessTemplates": false,
+    "enGB": "Cloak and Dagger Style",
+    "zhCN": "美人三招-贵妃回眸"
+  },
+  {
+    "Key": "toggle-desc14",
+    "ProcessTemplates": false,
+    "enGB": "Charging Stag Style",
+    "zhCN": "鹿家赶蟾步"
+  },
+  {
+    "Key": "toggle-desc40",
+    "ProcessTemplates": false,
+    "enGB": "Jabbing Style",
+    "zhCN": "散花掌"
+  },
+  {
+    "Key": "toggle-desc13",
+    "ProcessTemplates": false,
+    "enGB": "Grabbing Style",
+    "zhCN": "擒拿手"
+  },
+  {
+    "Key": "toggle-desc16",
+    "ProcessTemplates": false,
+    "enGB": "Kraken Style",
+    "zhCN": "缠丝手"
+  },
+  {
+    "Key": "toggle-desc41",
+    "ProcessTemplates": false,
+    "enGB": "Panther Style",
+    "zhCN": "豹尾脚"
+  },
+  {
+    "Key": "toggle-desc15",
+    "ProcessTemplates": false,
+    "enGB": "Snapping Turtle Style",
+    "zhCN": "玄武掌"
+  },
+  {
+    "Key": "toggle-desc104",
+    "ProcessTemplates": false,
+    "enGB": "Spear Dancing Style",
+    "zhCN": "枪舞流"
+  },
+  {
+    "Key": "toggle-desc105",
+    "ProcessTemplates": false,
+    "enGB": "Deadly Agility",
+    "zhCN": "灵巧夺命"
+  },
+  {
+    "Key": "toggle-desc22",
+    "ProcessTemplates": false,
+    "enGB": "Mythic Prestige Class Features",
+    "zhCN": "神话进阶职业特性"
+  },
+  {
+    "Key": "toggle-desc111",
+    "ProcessTemplates": false,
+    "enGB": "More Mythic Features",
+    "zhCN": "更多神话特性"
+  },
+  {
+    "Key": "toggle-desc112",
+    "ProcessTemplates": false,
+    "enGB": "Like the Sun",
+    "zhCN": "灿如烈阳"
+  },
+  {
+    "Key": "toggle-desc30",
+    "ProcessTemplates": false,
+    "enGB": "Rogue Talents",
+    "zhCN": "游荡者天赋"
+  },
+  {
+    "Key": "toggle-desc29",
+    "ProcessTemplates": false,
+    "enGB": "Atheism Feats",
+    "zhCN": "无神论专长"
+  },
+  {
+    "Key": "toggle-desc28",
+    "ProcessTemplates": false,
+    "enGB": "Bodyguard Feats",
+    "zhCN": "保镖专长"
+  },
+  {
+    "Key": "toggle-desc55",
+    "ProcessTemplates": false,
+    "enGB": "Deific Obedience",
+    "zhCN": "崇神仪典"
+  },
+  {
+    "Key": "toggle-desc60",
+    "ProcessTemplates": false,
+    "enGB": "Guided Hand",
+    "zhCN": "神导之手"
+  },
+  {
+    "Key": "toggle-desc59",
+    "ProcessTemplates": false,
+    "enGB": "Sentinel",
+    "zhCN": "信仰哨卫"
+  },
+  {
+    "Key": "toggle-desc69",
+    "ProcessTemplates": false,
+    "enGB": "Exalted Evangelist",
+    "zhCN": "崇圣者与传道者"
+  },
+  {
+    "Key": "toggle-desc86",
+    "ProcessTemplates": false,
+    "enGB": "Racial Heritage (Mythic)",
+    "zhCN": "种族传承（神话）"
+  },
+  {
+    "Key": "toggle-desc99",
+    "ProcessTemplates": false,
+    "enGB": "Bardic Masterpieces",
+    "zhCN": "诗人传世名作"
+  },
+  {
+    "Key": "toggle-desc39",
+    "ProcessTemplates": false,
+    "enGB": "Magic Trick Feats",
+    "zhCN": "魔术技法专长"
+  },
+  {
+    "Key": "toggle-desc54",
+    "ProcessTemplates": false,
+    "enGB": "New Spells",
+    "zhCN": "新增法术"
+  },
+  {
+    "Key": "toggle-desc80",
+    "ProcessTemplates": false,
+    "enGB": "Better Teleport Stuff",
+    "zhCN": "改进传送能力"
+  },
+  {
+    "Key": "toggle-desc109",
+    "ProcessTemplates": false,
+    "enGB": "Enduring Spells Stay On Death",
+    "zhCN": "死亡后保留持久法术效果"
+  },
+  {
+    "Key": "toggle-desc110",
+    "ProcessTemplates": false,
+    "enGB": "Dimensional Retribution Bypasses Dimensional Lock",
+    "zhCN": "次元反击无视次元锁"
+  },
+  {
+    "Key": "toggle-desc38",
+    "ProcessTemplates": false,
+    "enGB": "(Nerf) Seize the Opportunity as a Mythic Feat",
+    "zhCN": "削弱把握机会，改为神话专长"
+  },
+  {
+    "Key": "toggle-desc51",
+    "ProcessTemplates": false,
+    "enGB": "Fix Difficulty CMD Tripple-Dipped",
+    "zhCN": "修复难度加值在CMD上重复计算三次的问题"
+  },
+  {
+    "Key": "toggle-desc106",
+    "ProcessTemplates": false,
+    "enGB": "Fix Head Kicking",
+    "zhCN": "修复倒地后仍可被摔绊的问题"
+  },
+  {
+    "Key": "toggle-desc113",
+    "ProcessTemplates": false,
+    "enGB": "Lazy Crusade",
+    "zhCN": "简化圣教军管理"
+  },
+  {
+    "Key": "toggle-desc89",
+    "ProcessTemplates": false,
+    "enGB": "Ensure Compability with Expanded Content",
+    "zhCN": "兼容 Expanded Content"
+  },
+  {
+    "Key": "toggle-desc108",
+    "ProcessTemplates": false,
+    "enGB": "English Learning Mode",
+    "zhCN": "英语学习模式"
+  },
+  {
+    "Key": "toggle-desc46",
+    "ProcessTemplates": false,
+    "enGB": "Remove Duplicate Feats from Other MODs",
+    "zhCN": "移除其他模组中的重复专长"
+  }
+]
