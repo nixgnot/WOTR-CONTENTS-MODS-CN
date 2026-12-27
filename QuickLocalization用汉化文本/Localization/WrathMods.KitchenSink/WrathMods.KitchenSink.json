@@ -18372,6 +18372,126 @@
     "zhCN": "欢愉之园：已营造"
   },
   {
+    "Key": "KitchenSink.KS_GargoyleDamageReduction.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle has damage reduction 10/magic. Each time it takes physical damage, the damage is reduced by 10 unless the attack is made with a magic weapon.",
+    "zhCN": "石像鬼拥有伤害减免10/魔法。每次受到物理伤害时，除非攻击来自魔法武器，否则伤害降低10点。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleDamageReduction.Name",
+    "ProcessTemplates": false,
+    "enGB": "Damage Reduction",
+    "zhCN": "伤害减免"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleFlight.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle flies on its stone wings. Ground effects such as grease and entangle do not touch it and it cannot be tripped. The game has no altitude, so the wings are not shown in flight.",
+    "zhCN": "石像鬼凭借石翼飞行。它不受油腻术、纠缠术等地面效果影响，且无法被摔绊。由于本游戏没有高度机制，因此飞行时不会展现振翅升空的状态。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleFlight.Name",
+    "ProcessTemplates": false,
+    "enGB": "Flight",
+    "zhCN": "飞行"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleForm.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle's body is living stone shaped like a winged, horned humanoid. Armor, weapons and other gear work as they do for any other race.",
+    "zhCN": "石像鬼的身躯是由活石构成的带翼有角人形生物。护甲、武器及其他装备的使用方式与其他种族相同。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleForm.Name",
+    "ProcessTemplates": false,
+    "enGB": "Stone Body",
+    "zhCN": "石质身躯"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleFormBuff.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle's body is living stone shaped like a winged, horned humanoid.",
+    "zhCN": "石像鬼的身躯是由活石构成的带翼有角人形生物。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleFormBuff.Name",
+    "ProcessTemplates": false,
+    "enGB": "Stone Body",
+    "zhCN": "石质身躯"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleNaturalArmor.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle's stone hide gives it a +4 natural armor bonus to AC.",
+    "zhCN": "石像鬼的石质表皮使其防御等级（AC）获得+4天生防御加值。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleNaturalArmor.Name",
+    "ProcessTemplates": false,
+    "enGB": "Stone Hide",
+    "zhCN": "石质表皮"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleNaturalAttacks.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle has two claws, a bite and a gore. Its claws are its unarmed strike: they do 1d6 damage and are used when its hands are empty. The bite (1d4) and the gore (1d4) are secondary natural attacks that it makes in addition to the attacks of the weapon it wields.",
+    "zhCN": "石像鬼拥有两记爪抓、一记啮咬和一记顶撞。它的爪抓视为徒手打击：造成1d6点伤害，在空手时使用。啮咬（1d4）和顶撞（1d4）属于次要天生攻击，会在使用手持武器攻击时额外发动。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleNaturalAttacks.Name",
+    "ProcessTemplates": false,
+    "enGB": "Natural Attacks",
+    "zhCN": "天生攻击"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleRace.Desc",
+    "ProcessTemplates": false,
+    "enGB": "Gargoyles are winged monstrous humanoids of living stone, with horned heads, clawed hands and a hide as hard as rock. They are strong, quick and tough, and slow of wit and of manner. A gargoyle can stand so still that it passes for a statue. Gargoyles speak Common and Terran, and those with a high Intelligence also speak other tongues.",
+    "zhCN": "石像鬼是由活石构成的带翼人形怪物，生有双角、利爪以及坚硬如岩的表皮。它们强壮、迅捷而坚韧，但在才智与举止上显得迟钝。石像鬼可以一动不动地伫立，宛如一尊真正的雕像。石像鬼通晓通用语和土族语，高智力者还能掌握其他语言。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleRace.Name",
+    "ProcessTemplates": false,
+    "enGB": "Gargoyle",
+    "zhCN": "石像鬼"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleSenses.Desc",
+    "ProcessTemplates": false,
+    "enGB": "Gargoyles have darkvision and can see perfectly in the dark up to 60 feet. The game has no light level rules, so this sense is not simulated.",
+    "zhCN": "石像鬼拥有60尺黑暗视觉，可在黑暗中清晰视物。由于本游戏没有光照等级规则，此感官特性未做模拟。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleSenses.Name",
+    "ProcessTemplates": false,
+    "enGB": "Darkvision",
+    "zhCN": "黑暗视觉"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleSpeed.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle's base land speed is 40 feet.",
+    "zhCN": "石像鬼的基础陆地速度为40尺。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleSpeed.Name",
+    "ProcessTemplates": false,
+    "enGB": "Speed 40 Feet",
+    "zhCN": "基础速度40尺"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleStealth.Desc",
+    "ProcessTemplates": false,
+    "enGB": "A gargoyle can hold itself so still that it appears to be a statue. It gains a +2 racial bonus on Stealth checks, and a +6 bonus in stony areas. The game cannot tell stony areas from others, so the bonus is +2 everywhere and the statue pose is not simulated.",
+    "zhCN": "石像鬼能够保持纹丝不动，看上去宛如一尊雕像。它在隐匿检定上获得+2种族加值，在多石区域中则获得+6加值。由于本游戏无法区分多石区域与其他地形，因此在任何区域均固定提供+2加值，且不模拟雕像姿态。"
+  },
+  {
+    "Key": "KitchenSink.KS_GargoyleStealth.Name",
+    "ProcessTemplates": false,
+    "enGB": "Freeze",
+    "zhCN": "凝滞如石"
+  },
+  {
     "Key": "KitchenSink.KS_GaslighterArchetype.Desc",
     "ProcessTemplates": false,
     "enGB": "A gaslighter takes joy in others' suffering, delighting in driving them to madness.\nAlignment: A gaslighter must be of an evil alignment. A gaslighter who becomes nonevil cannot gain new levels as a mesmerist but retains all his class abilities.\nPhantasmal Foes: At 10th level, a gaslighter can spend one use of his horrid mask ability as a standard action to convince the target of his hypnotic stare that it is surrounded by foes only it can see. The target is treated as flanked for any melee attacks against it until the hypnotic stare ends. This is a mind-affecting fear effect. This replaces the greater touch treatment.\nHorrid mask is not in this version; phantasmal foes has the horrid mask's uses, 3 + Charisma modifier per day. Consummate cruelty, horrid mask, phantasmal force and corrosion of sanity are not in this version: the gaslighter keeps consummate liar and his other touch treatments.",
