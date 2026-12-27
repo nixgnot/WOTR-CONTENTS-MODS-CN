@@ -30,6 +30,20 @@
       ]
     },
     {
+      "desc": "想跳过圣教军战斗，又不想把整个圣教军交给电脑？先在圣教军设置里开启自动进行战术战斗，再到「选项 → 模组 → 战斗减负」开启自动获胜。",
+      "target": "AlterAsc.CombatRelief",
+      "files": [
+        "ModMenu.json"
+      ],
+      "lastUpdate": "2026-12-27T06:31:45Z",
+      "fileHashes": {
+        "ModMenu.json": "a57d9fa8a1b8bf40bbb116fcf79d1320791d7ec7386154e2238648d5910360d9"
+      },
+      "modIds": [
+        "AlterAsc.CombatRelief"
+      ]
+    },
+    {
       "desc": "人类替换特性 - 提供来自规则书的人类可选替换种族特性",
       "target": "AlternateRacialTraits",
       "files": [
@@ -321,11 +335,13 @@
       "desc": "自定义爱乌 - 允许自定义爱乌的成长和发展",
       "target": "LevelableAivu",
       "files": [
-        "LevelableAivu.json"
+        "LevelableAivu.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2024-07-11T13:38:33Z",
+      "lastUpdate": "2026-12-27T06:31:45Z",
       "fileHashes": {
-        "LevelableAivu.json": "07e6a9d915270bdb5802d92222f72592d219224d03fc7b3b862627debd2624db"
+        "LevelableAivu.json": "07e6a9d915270bdb5802d92222f72592d219224d03fc7b3b862627debd2624db",
+        "UMMLocalization.json": "9a714775420cf2e056f7892380300ed67584c1ecca28463195d44502b40536ad"
       },
       "modIds": [
         "LevelableAivu"
@@ -382,6 +398,20 @@
       ]
     },
     {
+      "desc": "在游戏「选项 → 模组」里集中调整各个MOD的设置。读档时还能查看存档用过哪些模组，哪些没装、哪些没开。",
+      "target": "ModMenu",
+      "files": [
+        "ModMenu.json"
+      ],
+      "lastUpdate": "2026-12-27T06:31:45Z",
+      "fileHashes": {
+        "ModMenu.json": "55b3e5a811962151cdaeeb327943938809343602a080b0066a6ac15f59c90a29"
+      },
+      "modIds": [
+        "ModMenu"
+      ]
+    },
+    {
       "desc": "MPE扩展 - 游戏风格扩展MOD，增加新的游戏玩法和选项",
       "target": "MorvarchsPlaystyleExpansions",
       "files": [
@@ -407,6 +437,20 @@
       },
       "modIds": [
         "MysticalMayhem"
+      ]
+    },
+    {
+      "desc": "神话法术重制",
+      "target": "MythicMagicMayhem",
+      "files": [
+        "ModMenu.json"
+      ],
+      "lastUpdate": "2026-12-27T06:31:45Z",
+      "fileHashes": {
+        "ModMenu.json": "f48f9bb1cfbc0625fe8b31107744515cb0e9b08f72a856307deb8b7c1ebcb63c"
+      },
+      "modIds": [
+        "MythicMagicMayhem"
       ]
     },
     {
@@ -443,6 +487,20 @@
       ]
     },
     {
+      "desc": "进阶职业扩展",
+      "target": "PrestigePlus",
+      "files": [
+        "ModMenu.json"
+      ],
+      "lastUpdate": "2026-12-27T06:31:45Z",
+      "fileHashes": {
+        "ModMenu.json": "08951d59c04c563fcc90d8cc0e8c65f5f7f2059d6db682de6fd53798f261af56"
+      },
+      "modIds": [
+        "PrestigePlus"
+      ]
+    },
+    {
       "desc": "灵能MOD - 增加了灵能内容，目前增加了魂刃基础职业和少量灵能专长，仍在开发阶段",
       "target": "Psionics",
       "files": [
@@ -454,6 +512,20 @@
       },
       "modIds": [
         "Psionics"
+      ]
+    },
+    {
+      "desc": "随机装备 - 允许装备随机掉落。打开「选项 → 模组 → 随机装备」，普通、隐藏、上锁三种容器可以分别调整装备和消耗品的掉落概率。想让费劲撬开的箱子更值钱，就单独调上锁容器。",
+      "target": "RandomEquipment",
+      "files": [
+        "ModMenu.json"
+      ],
+      "lastUpdate": "2026-12-27T06:31:45Z",
+      "fileHashes": {
+        "ModMenu.json": "f286f23a25488bd72e0a039c7161e6750542abbc9c17646c0aadd17a9788bafe"
+      },
+      "modIds": [
+        "RandomEquipment"
       ]
     },
     {
@@ -637,11 +709,13 @@
       "desc": "内容扩展2022 - 大型MOD，增加很多新内容，包括大量信仰、变体、专长等",
       "target": "ExpandedContent(Fix)",
       "files": [
-        "ExpandedContent(Fix).json"
+        "ExpandedContent(Fix).json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2026-12-12T16:03:57Z",
+      "lastUpdate": "2026-12-27T06:31:45Z",
       "fileHashes": {
-        "ExpandedContent(Fix).json": "af6bbca122cc969f13274e14b034bcf06fdb5ff71c5941116131065b4133b59e"
+        "ExpandedContent(Fix).json": "af6bbca122cc969f13274e14b034bcf06fdb5ff71c5941116131065b4133b59e",
+        "UMMLocalization.json": "084e869af087c2571043fd384aa77895239bee3a69d598cee654d0040985212f"
       },
       "modIds": [
         "ExpandedContent"
@@ -651,11 +725,13 @@
       "desc": "异世界主角 - 提供异世界风格的角色创建和游戏体验",
       "target": "IsekaiMod",
       "files": [
-        "IsekaiMod.json"
+        "IsekaiMod.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2026-12-27T05:50:34Z",
+      "lastUpdate": "2026-12-27T06:31:45Z",
       "fileHashes": {
-        "IsekaiMod.json": "fed5442d03f0ec7905fe3882718a7894b841ed84644bc1f0984cfa6e5550b4e0"
+        "IsekaiMod.json": "fed5442d03f0ec7905fe3882718a7894b841ed84644bc1f0984cfa6e5550b4e0",
+        "UMMLocalization.json": "0747319a0a429a8bf8ef2f71c273837b269394f8cb362c5e244bd98d4cb67a22"
       },
       "modIds": [
         "IsekaiMod"
@@ -693,11 +769,13 @@
       "desc": "神话秘术 - 为秘术师职业添加神话能力和扩展内容",
       "target": "MythicArcanist(Fix)",
       "files": [
-        "LocalizationPack.json"
+        "LocalizationPack.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2026-12-12T15:51:54Z",
+      "lastUpdate": "2026-12-27T06:31:45Z",
       "fileHashes": {
-        "LocalizationPack.json": "806f25f6e4a4263421c096dc57171d3ae4035ed05bd949c88cc8b1bdaa60d810"
+        "LocalizationPack.json": "806f25f6e4a4263421c096dc57171d3ae4035ed05bd949c88cc8b1bdaa60d810",
+        "UMMLocalization.json": "0b46c1891962dbeeaf9afbabcb9187519d9f0208515db6a439cb112df44324b2"
       },
       "modIds": [
         "MythicArcanist"
@@ -707,11 +785,13 @@
       "desc": "物品扩展 - 主要增加物品，包括约40件前作装备和10件新物品，修复辉光最终形态附魔效果",
       "target": "SparsSorcerousSundries",
       "files": [
-        "LocalizationPack.json"
+        "LocalizationPack.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2026-12-12T14:14:15Z",
+      "lastUpdate": "2026-12-27T06:31:45Z",
       "fileHashes": {
-        "LocalizationPack.json": "ccba5c8c5960f9778af02477efdffe5bf495e9d8fde15b3000351a6ecd232cf4"
+        "LocalizationPack.json": "ccba5c8c5960f9778af02477efdffe5bf495e9d8fde15b3000351a6ecd232cf4",
+        "UMMLocalization.json": "72594755eaffe50ec1de994c97a9ba4a06cce48e64c2bbfc62dbce4b4e7c0c33"
       },
       "modIds": [
         "SparsSorcerousSundries"
