@@ -133,6 +133,7 @@
 | [TomeOfTheFirebird](#TomeOfTheFirebird) | TOTF扩展 | QL汉化 | :heavy_check_mark: | :+1::+1::+1: | :file_folder::file_folder::file_folder: |||
 | [HomebrewArchetypes](#HomebrewArchetypes) | 房规变体 | 自带 | :x: | :v::heart_eyes::v: | :file_folder::file_folder::file_folder: |||
 | [ExpandedContent2022](#ExpandedContent2022)  | 内容扩展2022 | 汉化 | :heavy_check_mark: | :+1::+1: | :file_folder::file_folder::file_folder: |||
+| [Kitchen Sink](#kitchen-sink) | 种族、职业及变体扩展 | QL汉化 | :heavy_check_mark: | | :file_folder::file_folder::file_folder: |||
 | [ToggleableThrowingWeapons](#ToggleableThrowingWeapons) | 切换投掷 | QL汉化 | :heavy_check_mark: | :+1::+1::+1: | :file_folder: |||
 | [MorvarchsPlaystyleExpansions](#MorvarchsPlaystyleExpansions)  | MPE扩展 | QL汉化 | :heavy_check_mark: | :+1::+1::+1: | :file_folder:|||
 | [PhoenixsCantrips](#PhoenixsCantrips) | 戏法强化 | 汉化 | :heavy_check_mark: | :+1: | :file_folder: | 🛠️ ||
@@ -2322,6 +2323,50 @@
    <tr><td>Transmute Blood To Acid 转血为酸</td></tr>
    <tr><td>Vermin Shape I & II 虫类形态 I & II</td></tr>
  </table>   
+
+-------------------------------------------
+### [Kitchen Sink](https://github.com/halgari/kitchen-sink)
+> *前置：* 无<br>
+> *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/WrathMods.KitchenSink)**<br>
+> *安装方式：* **UMM或非UMM**<br>
+> *新增内容：* 大量种族、职业、变体、职业特性、法术、专长、武器等<br>
++ 大型MOD，主要将桌面规则中尚未实装的内容搬进游戏里
++ 非常杂，基本上什么都往里塞了一点，倒是很符合这个MOD的名字
++ 召唤师和解放召唤师都做了，有专门的幻灵进化界面，可以自己给幻灵捏各种能力
++ 此外还做了一套死灵法术相关的机制，可以把敌人的尸体拉起来当宝宝用，也可以用魔魂壶直接夺舍
++ 目前仍在频繁更新中，以下内容以0.8.0版本为准
+
+<table>
+ <tr><th colspan="2">新增内容列表</th></tr>
+ <tr><td rowspan="4">种族<br>Races</td><td>食人魔 Ogre，天生大型，吃个变巨术就超大型了</td></tr>
+ <tr><td>魔偶木灵 Wyrwood，构装体，正能量不能回血，得用完全修复之类的法术修</td></tr>
+ <tr><td>地底侏儒 Svirfneblin</td></tr>
+ <tr><td>穆纳夫里 Munavri</td></tr>
+ <tr><td rowspan="5">职业<br>Classes</td><td>召唤师 Summoner</td></tr>
+ <tr><td>解放召唤师 Unchained Summoner</td></tr>
+ <tr><td>灵能师 Psychic</td></tr>
+ <tr><td>催眠师 Mesmerist</td></tr>
+ <tr><td>枪手 Gunslinger</td></tr>
+ <tr><td>进阶职业<br>Prestige Classes</td><td>肿胀法师 Bloatmage</td></tr>
+ <tr><td rowspan="6">变体<br>Archetypes</td><td>共91个变体，涉及原版及本MOD新增职业，数量太多就不一一列举了</td></tr>
+ <tr><td>召唤师 - 融合者 Synthesist，可以和自己的幻灵合体</td></tr>
+ <tr><td>召唤师 - 召唤大师 Master Summoner</td></tr>
+ <tr><td>吟游诗人 - 托钵舞者 Dervish Dancer</td></tr>
+ <tr><td>吟游诗人 - 矮人学者 Dwarven Scholar，感知施法，唱歌给队友发战斗专长</td></tr>
+ <tr><td>炼金术士 - 草药师 Herbalist，感知炼金，用扔种荚替代扔炸弹</td></tr>
+ <tr><td rowspan="6">职业特性</td><td>95种幻灵进化选项</td></tr>
+ <tr><td>10种灵能师戒律</td></tr>
+ <tr><td>19种狂暴之力</td></tr>
+ <tr><td>20种巫术</td></tr>
+ <tr><td>更多的先知诅咒、秘示域、血怒者血承、炼金术士科研发现、法师学派等</td></tr>
+ <tr><td>补完了原版圣武士石卫士变体的部分缺失能力</td></tr>
+ <tr><td>专长<br>Feats</td><td>78个新专长</td></tr>
+ <tr><td>法术<br>Spells</td><td>55个新法术，包括灵能法术、魔魂壶、人形怪物形态I~IV等</td></tr>
+ <tr><td>召唤</td><td>为原版二至九级怪物召唤术增加了183种召唤选项</td></tr>
+ <tr><td>死灵</td><td>制造及控制骷髅、僵尸等不死生物，控制死灵、魔魂壶等</td></tr>
+ <tr><td rowspan="2">武器<br>Weapons</td><td>屠戮斧 Butchering Axe</td></tr>
+ <tr><td>手枪、滑膛枪等5种早期火器</td></tr>
+</table>
 
 -------------------------------------------
 ### [ToggleableThrowingWeapons](https://github.com/pheonix99/ToggleableThrowingWeapons)

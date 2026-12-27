@@ -618,7 +618,7 @@
       ]
     },
     {
-      "desc": "WrathMods.KitchenSink",
+      "desc": "种族、职业及变体扩展 - 大型MOD，主要将桌面规则中尚未实装的内容搬进游戏里",
       "target": "WrathMods.KitchenSink",
       "files": [
         "WrathMods.KitchenSink.json"
