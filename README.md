@@ -126,7 +126,7 @@
 |  ----  | ----  | ----  | ----  | ----  | ----  | ----  | ----  |
 | [TabletopTweaks-Base](#TabletopTweaks-Base)  | TTT | 自带 | :heavy_check_mark:  | :+1::+1::+1: | :file_folder::file_folder::file_folder: | 🛠️🛠️ ||
 | [TabletopTweaks-Reworks](#TabletopTweaks-Reworks)  | TTT神话扩展 | 自带 | :heavy_check_mark:  | :+1::+1: | :file_folder::file_folder: | 🛠️🛠️ ||
-| [TabletopTweaks-Flanking](#TabletopTweaks-Flanking)   | TTT夹击扩展 |   | :heavy_check_mark:  | :+1::+1: | :file_folder: | 🛠️🛠️ ||
+| [TabletopTweaks-Flanking](#TabletopTweaks-Flanking)   | TTT夹击扩展 | QL汉化 | :heavy_check_mark:  | :+1::+1: | :file_folder: | 🛠️🛠️ ||
 | [WrathMods-MultipleArchetypes](#WrathMods-MultipleArchetypes)   | 多重变体 |   | :heavy_check_mark:  | :+1::+1::+1: | :file_folder: | 🛠️ ||
 | [MicroscopicContentExpansion](#MicroscopicContentExpansion)|MCE内容扩展| QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder::file_folder: |||
 | [SparsSorcerousSundries](#SparsSorcerousSundries) | 物品扩展 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder::file_folder: |||
@@ -159,7 +159,7 @@
 | [WOTR_IsekaiMod](#WOTR_IsekaiMod) | 异世界主角| |:heavy_check_mark: | :+1: | :file_folder: ||:steam_locomotive:|
 | [Way-of-the-shield](#Way-of-the-shield) | 盾牌之道 |自带 |:heavy_check_mark: | :+1: | :file_folder::file_folder: |🛠️||
 | [CyniikalBrokenFeatures](#CyniikalBrokenFeatures) | 法师虚学派 |QL汉化| :heavy_check_mark: | :+1: | :file_folder::file_folder: |||
-| [重装魔战](#重装魔战) | 重装魔战 | 自带 | :heavy_check_mark: | :+1: | :file_folder: |||
+| [重装魔战](#重装魔战) | 重装魔战 | 自带 | :x: | :+1: | :file_folder: |||
 | [CompanionAscension](#CompanionAscension) | 同伴提升 |  | :heavy_check_mark: | :+1: | :file_folder: ||::|
 | [SwashbucklerWOTR](#SwashbucklerWOTR) | 游荡剑客 | QL汉化 | :heavy_check_mark: | :+1::+1::+1: | :file_folder: |||
 | [SmolCraft](#SmolCraft) | SmolCraft | QL汉化 | :heavy_check_mark: | :+1: | :file_folder: ||:steam_locomotive:|
@@ -170,7 +170,7 @@
 | [MinosPlayerRace](#MinosPlayerRace) | 牛头人种族 | QL汉化 | :heavy_check_mark: | :+1: | :file_folder: |||
 | [WoTRHolyVindicator](#WoTRHolyVindicator) | 神圣辩护者 | 临时汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [PrestigePlus](#PrestigePlus) | 进阶职业扩展 | 自带 | :heavy_check_mark: | :v::heart_eyes::v: | :file_folder::file_folder::file_folder: |||
-| [TransfiguredCasterArchetypes](#TransfiguredCasterArchetypes) | 施法者变体 | 暂无 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
+| [TransfiguredCasterArchetypes](#TransfiguredCasterArchetypes) | 施法者变体 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [HomebrewWarlock](#HomebrewWarlock) | 3.5e邪术师 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [AutomaticBonusProgression](#AutomaticBonusProgression) | 自动增长加值 | QL汉化 | :heavy_check_mark: | :+1::+1: | :file_folder: |||
 | [WOTR_MAKING_FRIENDS](#WOTR_MAKING_FRIENDS) | 召唤师 | QL汉化 | :heavy_check_mark: | :+1: | :file_folder: |🛠️||
@@ -179,31 +179,31 @@
 | [MythicSpellFlexibility](#MythicSpellFlexibility) | 灵活神话法术 |  | :heavy_check_mark: | :+1:| :file_folder: |🛠️||
 | [SpellSlotFreedom](#SpellSlotFreedom) | 灵活法术位 |  | :heavy_check_mark: | :+1:| :file_folder: |🛠️||
 | [MagicArmory](#MagicArmory) | 魔法军械库 | QL汉化 | :heavy_check_mark: | :+1:| :file_folder: |||
-| [LevelableAivu](#LevelableAivu) | 自定义爱乌 | 暂无 | :heavy_check_mark: | :+1::+1:| :file_folder: |🛠️||
+| [LevelableAivu](#LevelableAivu) | 自定义爱乌 | QL汉化 | :heavy_check_mark: | :+1::+1:| :file_folder: |🛠️||
 | [Mythic-Magic-Mayhem](#Mythic-Magic-Mayhem) | 神话法术重制 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder::file_folder: |🛠️🛠️||
-| [OnePear](#OnePearl) | 珍珠合一 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder: |🛠️🛠️||
+| [OnePearl](#OnePearl) | 珍珠合一 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder: |🛠️🛠️||
 | [deceiverbuff](#deceiverbuff) | 魔法诈欺师加强 | 暂无 | :heavy_check_mark: | :+1::+1::+1:| :file_folder: |🛠️🛠️||
 | [FinessableSabers](#FinessableSabers) | FinessableSabers | QL汉化 | :heavy_check_mark: | :+1:| :file_folder: |🛠️||
 | [HombrewFighterMagus](#HombrewFighterMagus) | 原创魔战 | QL汉化 | :x: | :+1:| :file_folder: |🛠️||
 | [Prestige-Minus](#Prestige-Minus) | 小队伍游玩 | 部分自带 | :heavy_check_mark: | :+1::+1:| :file_folder: |🛠️🛠️🛠️||
 | [Mesmerist](#Mesmerist) | 催眠师 | QL汉化 | :heavy_check_mark: | :+1:| :file_folder: :file_folder: |||
 | [deathknightandmore](#deathknightandmore) | 死亡骑士 | QL汉化 | :heavy_check_mark: || :file_folder: |||
-| [HalflingPartisan](#HalflingPartisan) | 半身人游击者 | QL汉化 | :heavy_check_mark: || :file_folder: |||
+| [HalflingPartisan](#HalflingPartisan) | 半身人游击者 | QL汉化 | :x: || :file_folder: |||
 | [Commander](#Commander) | 神圣圣徒 | QL汉化 | :heavy_check_mark: || :file_folder: |||
 | [WOTRNineSwords](#WOTRNineSwords) | 九剑 | QL汉化 | :heavy_check_mark:  | :+1::+1::+1:| :file_folder:  :file_folder: |||
 | [EarlierMythicLevelUps](#EarlierMythicLevelUps) | 更早的神话等级 |  | :heavy_check_mark:  | :+1::+1::+1:| :file_folder: |🛠️||
-| [Ebon's Content Mod](#Ebon'sContentMod) | Ebon的内容mod | QL汉化 | :heavy_check_mark:  | :+1::+1::+1:| :file_folder: |🛠️||
-| [DragonChanges](#DragonChanges) | DragonChanges |  | :heavy_check_mark:  | :+1::+1:| :file_folder: |🛠️||
+| [Ebon's Content Mod](#ebons-content-mod) | Ebon的内容mod | QL汉化 | :heavy_check_mark:  | :+1::+1::+1:| :file_folder: |🛠️||
+| [DragonChanges](#DragonChanges) | DragonChanges | QL汉化 | :heavy_check_mark:  | :+1::+1:| :file_folder: |🛠️||
 | [RelationsAndRomances](#RelationsandRomances) | 浪漫事件链    |   N网汉化 |   :heavy_check_mark: | :+1::+1::+1:| :file_folder: |🛠️||
 | [RandomReinforcementsperEncounter](#RandomReinforcementsperEncounter) | 随机遭遇 |  | :heavy_check_mark:  | :+1::+1:| |🛠️||
-| [Cowboys&Demons](#Cowboys&Demons) | 牛仔与恶魔 | QL汉化 | :heavy_check_mark:  | :+1::+1:| :file_folder:  :file_folder: |||
-| [qqyx的3r扩展](#qqyx的3r扩展) | qqyx的3r扩展 | QL汉化 | :heavy_check_mark:  | :+1::+1:| :file_folder: |||
-| [CotW-Wrath](#CotW-Wrath) | COTW的移植 | QL汉化 | :x:  | 未正式完成，但也能用| :file_folder::file_folder: |🛠️🛠️||
+| [Cowboys&Demons](#cowboysdemons) | 牛仔与恶魔 | QL汉化 | :heavy_check_mark:  | :+1::+1:| :file_folder:  :file_folder: |||
+| [qqyx的3r扩展](#qqyx的3r扩展) | 九剑、灵能及3R职业扩展 | 自带 | :heavy_check_mark:  | :+1::+1:| :file_folder: |||
+| [CotW-Wrath](#CotW-Wrath) | COTW的移植 | 自带 | :x:  | 未正式完成，但也能用| :file_folder::file_folder: |🛠️🛠️||
 
 备注
 + UMM一栏为是否使用UMM安装
 + 🛠️ 表示对游戏原本内容有大幅度修改，需要注意自行开关选项<br>
-+ :steam_locomotive: 表示暂未更新到最新版本(DLC6)，或运行有已知问题
++ :steam_locomotive: 表示曾有兼容性或运行问题，装前请先看对应版本的说明。没标记的也不代表已经过实机测试
 
 -------------------------------------------
 
@@ -1886,7 +1886,7 @@
 
 
 -------------------------------------------
-### [TabletopTweaks-Flanking](https://github.com/Vek17/TabletopTweaks-Flanking/releases/tag/v0.1.0)
+### [TabletopTweaks-Flanking](https://github.com/Vek17/TabletopTweaks-Flanking/releases)
 > *前置：* TabletopTweaks-Core<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/TTTLocalization/TabletopTweaks-Flanking)**<br>
 > *安装方式：* UMM<br>
@@ -3164,7 +3164,8 @@ Metamagic Master 超魔主宰：指定一个法术。当你超魔施展该法术
 > *安装方式：* **UMM**<br>
 > *修改内容：* <br>
 > *新增内容：* 专长，法术<br>
-+ 小型内容Mod，持续开发中
++ 给猎人和动物伙伴加了一批专长，另有拿团队专长换偷袭的猎人变体
++ **从1.6以前的版本升级要注意**，按[作者的说明](https://github.com/Telyl/AddedFeats/releases/tag/1.6)，先用旧版洗掉Evolved Companion、Planar Focus等本MOD的内容再更新，否则可能坏档
 
  <table>  
  <tr><th colspan="3">新增内容列表<br></th></tr> 
@@ -3588,7 +3589,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 ### [WOTR_PATH_OF_BLING](https://github.com/Balkoth-dev/WOTR_PATH_OF_BLING)
 ### [WOTR_PATH_OF_HELL](https://github.com/Balkoth-dev/WOTR_PATH_OF_HELL)
 ### [WOTR_PATH_OF_RAGE](https://github.com/Balkoth-dev/WOTR_PATH_OF_RAGE)
-> *前置：* 无<br>
+> *前置：* [魔鬼道途重做需要ModMenu](https://github.com/Balkoth-dev/WOTR_PATH_OF_HELL/releases/tag/1.1.3)<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/WOTR_PATH_OF_XXX)**<br>
 > *安装方式：* **UMM**<br>
 > *修改内容：* <br>
@@ -3645,7 +3646,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
   </table>
   
   -------------------------------------------   
-### [WOTR_IsekaiMod](https://github.com/bkeath/PathfinderWOTR-IsekaiMod/tree/V2)
+### [WOTR_IsekaiMod](https://github.com/LionheartGames/PathfinderWOTR-IsekaiMod/releases/tag/V3)
 > *前置：* 无<br>
 > *中文：* **自带中文（机翻），提供[QL用修正](QuickLocalization用汉化文本/TTTLocalization/IsekaiMod)（By 无望的灰烬）**<br>
 > *安装方式：* **UMM**<br>
@@ -3654,6 +3655,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 + **极端不平衡imba警告**
 + 提供新职业“异世界主角”及其变体，还有相关的专长、神祗等
 + 大量动漫NETA
++ 标题链接已换成接手维护的V3，作者调整了部分数值。旧版QL修正能否覆盖V3尚未核实
 + 都是异世界主角了，能有多离谱你们自己想象下
 
   -------------------------------------------   
@@ -3755,7 +3757,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *中文：* **自带中文**<br>
 > *安装方式：* **非UMM**<br>
 > *新增内容：* 魔战士变体：重装魔战<br>
-+ 正义之怒群友自制，增加魔战士新变体重装魔战。本文档[Release页面](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)处可下载，注意非UMM安装
++ 正义之怒群友自制，增加魔战士新变体重装魔战。本文档[Release页面](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases)处可下载，注意非UMM安装，和[原创魔战](#HombrewFighterMagus)只能装一个
 
 -------------------------------------------   
 ### [CompanionAscension](https://github.com/WraithJT/CompanionAscension)
@@ -3977,7 +3979,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 </table>    
 
 -------------------------------------------   
-### [PrestigePlus](https://github.com/YLMstring/PrestigePlus)
+### [PrestigePlus](https://github.com/YLMstring/Prestige-Plus)
 > *前置：* 影舞者专长需要MicroscopicContentExpansion和TabletopTweaks-Core，戍乡人专长需要TabletopTweaks-Base和ExpandedContent,德丝娜的流星飞刃需要CharacterOptionsPlus<br>
 > *中文：* **自带中文**<br>
 > *安装方式：* **UMM**<br>
@@ -4527,7 +4529,8 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 </table>    
 
 -------------------------------------------   
-### [TransfiguredCasterArchetypes](https://github.com/AdamMeloy/TransfiguredCasterArchetypes)
+### [TransfiguredCasterArchetypes](https://github.com/search?q=TransfiguredCasterArchetypes&type=repositories)
+> **原发布页已无法访问，标题暂时指向仓库搜索。下面的QL链接只有汉化，不含MOD本体。**<br>
 > *前置：* 无<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/TransfiguredCasterArchetypes)**<br>
 > *安装方式：* **UMM**<br>
@@ -4917,7 +4920,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 ### [Commander](https://github.com/Teraunce/Commander/releases/tag/1.0.2)
 > *前置：* 无<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/Commander)**<br>
-> *安装方式：* **非UMM**<br>
+> *安装方式：* **UMM**<br>
 > *新增内容：* 先知变体神圣圣徒
 <table>
 <tr><th colspan="3">新增内容列表<br></th></tr> 
@@ -4931,6 +4934,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *安装方式：* **UMM**<br>
 > *新增内容：* 大名鼎鼎的九剑<br>
 + 添加来自DND中九剑的武技系统。
++ 旧档的Eternal Blade到了11级或以上，更新到[2.1.3](https://github.com/V0idhead/WOTRNineSwords/releases/tag/2.1.3)或之后的版本记得洗点，补上之前少给的步法
 <table>
 <tr><th colspan="4">房规改动<br></th></tr>
        <tr><td colspan="5">所有武技无需像法师那样准备，而是像术士那样可以自由使用已知的武技</td></tr>
@@ -5316,11 +5320,35 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 -------------------------------------------
 
 ### [qqyx的3r扩展](https://github.com/qianqianyuxi233/Qqyx3RExpansion)
-> *前置：* TabletopTweaks-Core
-> *中文：* **自带汉化**<br>
-> *安装方式：* **UMM**<br>
-> *新增内容：* 把 D&D 3.5 的部分内容搬进《正义之怒》，部分内容经过作者修改<br>
-+ 作者看起来像是国人，mod页面介绍也是纯中文，所以我也懒得写了，去mod页面看加了什么吧
+> *前置：* TabletopTweaks-Core、[QqyxCore](https://github.com/qianqianyuxi233/QqyxCore/releases) 1.1.0及以上<br>
+> *中文：* **自带中文，仅支持中文**<br>
+> *安装方式：* **UMM**（0.32.4及以上）<br>
+> *新增内容：* 九剑、灵能、职业、变体、法术、专长、物品及缺陷等<br>
++ 把D&D 3.5的部分内容搬进了正义之怒，作者自己也做了些调整。有些东西放到PF里强度相当离谱，比如1级就能拿猛扑的野蛮人
++ 和上面的[九剑](#WOTRNineSwords)玩法不太一样，这家的招式学完了还得准备。战斗外随便换，不用睡觉，步法也不占准备位
++ **建议用回合制玩九剑**，反应、天诛授招和部分招式只有回合制能用
++ **注意，开着这个MOD存过档之后再关掉，有可能读不了档**
++ 以下内容以1.2.0.0版本为准，灵能和九剑的详细规则见作者的[灵能体系](https://github.com/qianqianyuxi233/Qqyx3RExpansion/blob/1.2.0.0/PSIONICS.md)和[九剑体系](https://github.com/qianqianyuxi233/Qqyx3RExpansion/blob/1.2.0.0/NINE_SWORDS.md)
+
+<table>
+ <tr><th colspan="2">新增内容列表</th></tr>
+ <tr><td rowspan="4">九剑<br>Tome of Battle</td><td>9个流派，共167项招式和步法。在「面板核心 → 九剑」里学招、备招，打起来还是从能力栏里放</td></tr>
+ <tr><td>军道之剑 Warblade，满BAB，迅捷动作收招后接一次普通近战攻击或用标准动作整备，能一次回满用掉的军道招式</td></tr>
+ <tr><td>贤者之剑 Swordsage，3/4 BAB，能学漠风、钢魂、暮日、影手、石龙、虎爪六个流派。能备的招多，但要花一个整轮动作才能回一招</td></tr>
+ <tr><td>天诛之剑 Crusader，满BAB，开战时从备好的招式里随机抽一部分，每回合结束再发一招，发完了下回合结束重新洗牌</td></tr>
+ <tr><td rowspan="3">其他基础职业<br>Classes</td><td>心灵术士 Psion，智力显能，消耗灵能点（PP）。六大能系可选，学异能、增幅都在灵能典籍里，别在升级界面找了。另有构装术士变体</td></tr>
+ <tr><td>卷宗学者 Archivist，智力准备神术，能抄各家的神术卷轴。领域法术和部分神话法术能不能抄可以在UMM里调</td></tr>
+ <tr><td>武士 Samurai，拔刀术检定越高，打措手不及或被自己夹击的敌人时额外的精准伤害越高</td></tr>
+ <tr><td rowspan="4">进阶职业<br>Prestige Classes</td><td>神圣驱魔师 Sacred Exorcist，满施法进度，额外获得引导能量，能选不死生物和异界生物作宿敌</td></tr>
+ <tr><td>荒野行者 Wildrunner，原始之吼加力量和敏捷，还送一口啮咬</td></tr>
+ <tr><td>拔刀师 Iaijutsu Master，不穿甲时智力加AC，2级起魅力加先攻</td></tr>
+ <tr><td>魂之弓 Soulbow，开启灵箭后用弓攻击额外加感知调整值的伤害</td></tr>
+ <tr><td>野蛮人变体</td><td>猛扑野蛮人，1级用快速移动换猛扑<br>旋风狂暴野蛮人，狂暴时不再扣AC，改加闪避AC，还多一次攻击，代价是没了临时生命值，意志加值换成反射</td></tr>
+ <tr><td>法术与反应</td><td>时间暂停、反魔场、3R变形术、3R解除魔法等。想在敌人出手时开迅捷爆发、高等镜影术，可以在「3R扩展 → 反应」里按角色设置，回合外用直觉动作要占下回合的迅捷动作</td></tr>
+ <tr><td>专长与超魔</td><td>龙火鼓舞、雪花战舞、影之刃、绿缚召唤等。法术持久升6环把持续时间改成24小时，神圣超魔可以消耗引导能量次数给神术上超魔</td></tr>
+ <tr><td>物品及传说地点</td><td>沃尔吉夫那儿能买到蛙神寺、超魔风暴等传说地点的奖励，做成了书，吃了给专长。超魔风暴一次只能留一种</td></tr>
+ <tr><td>缺陷（可选房规）</td><td>1级建卡时有13种缺陷可选，最多拿两个，一个换一个奖励专长。不想用可以在UMM里关掉</td></tr>
+</table>
 
 -------------------------------------------
 
