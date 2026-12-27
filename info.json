@@ -721,11 +721,13 @@
       "desc": "TTT基础 - 提到正义之怒MOD就必定会提到TTT，新增海量游戏内容，包括变体、巅峰、法术、专长、种族、背景等，对原版做出大量修改和修复",
       "target": "TTT-Base(Fix)",
       "files": [
-        "LocalizationPack.json"
+        "LocalizationPack.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2026-12-27T05:50:34Z",
+      "lastUpdate": "2026-12-27T06:15:18Z",
       "fileHashes": {
-        "LocalizationPack.json": "fca459fd33c76144411e9e0ae00e25d2c13dfe8652d8b17e175015478cbac0a1"
+        "LocalizationPack.json": "fca459fd33c76144411e9e0ae00e25d2c13dfe8652d8b17e175015478cbac0a1",
+        "UMMLocalization.json": "ac26a74c069234ef96784f8e426b1ca8104dd349ba91a025cd150c1241935642"
       },
       "modIds": [
         "TabletopTweaks-Base"
@@ -735,11 +737,13 @@
       "desc": "TTT神话扩展 - TTT的扩展附件，主要集中在神话道途的修改，对神话能力、神话专长、道途均有修改",
       "target": "TTT-Rework(Fix)",
       "files": [
-        "LocalizationPack.json"
+        "LocalizationPack.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2026-12-27T05:50:34Z",
+      "lastUpdate": "2026-12-27T06:15:18Z",
       "fileHashes": {
-        "LocalizationPack.json": "8a13b965e48af661a634c25c45056570655d0e20f277fa83f0c1762d5e41d155"
+        "LocalizationPack.json": "8a13b965e48af661a634c25c45056570655d0e20f277fa83f0c1762d5e41d155",
+        "UMMLocalization.json": "05032b8c4e5e3f60379d5ed16492be5b1de08d8992c58d7c19d79058582e3c5a"
       },
       "modIds": [
         "TabletopTweaks-Reworks"
@@ -749,11 +753,13 @@
       "desc": "TTT夹击扩展 - TTT的新扩展附件，主要集中在夹击规则的修改，恢复了桌面规则对夹击角度的要求，同时增加了相关专长",
       "target": "TabletopTweaks-Flanking",
       "files": [
-        "TabletopTweaks-Flanking.json"
+        "TabletopTweaks-Flanking.json",
+        "UMMLocalization.json"
       ],
-      "lastUpdate": "2023-04-05T01:53:40Z",
+      "lastUpdate": "2026-12-27T06:15:18Z",
       "fileHashes": {
-        "TabletopTweaks-Flanking.json": "4f0836f3851eafa5557de5412065e2dc0fe81b197721250d44a406f6834a9602"
+        "TabletopTweaks-Flanking.json": "4f0836f3851eafa5557de5412065e2dc0fe81b197721250d44a406f6834a9602",
+        "UMMLocalization.json": "f09af4e9fc605d44844d4cadeb3b0e357a5d9775094f1b18076254099a318070"
       },
       "modIds": [
         "TabletopTweaks-Flanking"
