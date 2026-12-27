@@ -1922,7 +1922,7 @@
 > *修改内容：* 无<br>
 > *新增内容：* 职业、专长、法术等<br>
 + 特别注意。本MOD不依赖于[TabletopTweaks-Base](#TabletopTweaks-Base)，但是作者建议安装来获得完整功能。
-+ 增加部分新内容
++ 用散星式玩投掷的可以看看[神话散星击](https://github.com/alterasc/MicroscopicContentExpansion/releases/tag/1.22.0)，弹射次数翻倍。另有禅宗射手的房规选项，默认关闭
 <table>
 <tr><th colspan="2">新增内容列表</th></tr> 
    <tr><td>职业</td>
@@ -1935,8 +1935,8 @@
    <tr><td>Flawless Mind 无垢识：19级起，武僧将可以完全掌控自己的心灵。当武僧进行意志豁免检定时，可以骰两次并取较好的结果。</td></tr>
    <tr><td rowspan="12">专长</td>
        <td>Unsanctioned Knowledge 禁忌学识（反圣武士版）：添加其他职业法术到圣武士法表</td></tr>
-   <tr><td>Snake Style 蛇拳：察言观色+2，徒手攻击可造成穿刺伤害</td></tr>
-   <tr><td>Snake Sidewind 蛇行：使用蛇拳流派徒手时对抗击倒和地面效果的反射检定+4，徒手攻击重击确认+4</td></tr>
+   <tr><td>Snake Style 蛇拳：闪避AC+1，察言观色+2，徒手攻击可造成穿刺伤害</td></tr>
+   <tr><td>Snake Sidewind 蛇行：再加1点闪避AC，使用蛇拳流派徒手时对抗击倒和地面效果的反射检定+4，徒手攻击重击确认+4</td></tr>
    <tr><td>Snake Fang 白蛇吐信：使用蛇拳流派徒手时对方攻击失手后对其借机攻击</td></tr>
    <tr><td>Startoss Style 散星式：<i>参阅PF文档</i>，投掷远程攻击增益</td></tr>
    <tr><td>Startoss Comet 散星击：<i>参阅PF文档</i>，投掷二目标攻击</td></tr>
@@ -2055,7 +2055,7 @@
 > *安装方式：* **非UMM**<br>
 > *修改内容：* 物品、变体和机制（AC）<br>
 > *新增内容：* 大量变体，职业、信仰、领域、专长<br>
-+ 大型MOD，增加很多新内容
++ 大型MOD，除了调查员、忍者等职业，还塞了不少原版职业的变体。奥能师有潜影学者（Lurking Scholar），亡灵大师（Undead Master）也补了两道操纵死尸相关的奖励法术
 + Homebrew Archetypes分为三个部分：
   + 本体：核心内容
   + AC：修改部分物品和机制，**队友入队等级变为1**
@@ -2177,7 +2177,8 @@
 > *中文：* **有汉化，提供[QL汉化修正](QuickLocalization用汉化文本/TTTLocalization/ExpandedContent(Fix))**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 大量信仰、变体、专长等<br>
-+ 大型MOD，增加很多新内容
++ 大型MOD，想多选点神祇、领域和先知秘示域的可以看看这个
++ [0.13.55](https://github.com/ka-dyn/ExpandedContent/releases/tag/v0.13.55)给先知加了神爪（Godclaw）秘示域和6个启示，另有怪物眩晕术（Daze Monster）。龙兽开局就能用敏捷算命中了
  <table>
 	 	 <tr><th colspan="3">目前不能关闭的TT-Base选项</th></tr>
 	   <tr><td rowspan="7">专长<br>Feats</td>
@@ -2334,11 +2335,12 @@
 + 非常杂，基本上什么都往里塞了一点，倒是很符合这个MOD的名字
 + 召唤师和解放召唤师都做了，有专门的幻灵进化界面，可以自己给幻灵捏各种能力
 + 此外还做了一套死灵法术相关的机制，可以把敌人的尸体拉起来当宝宝用，也可以用魔魂壶直接夺舍
-+ 目前仍在频繁更新中，以下内容以0.8.0版本为准
++ 目前仍在频繁更新中，以下内容以[0.9.0](https://github.com/halgari/kitchen-sink/releases/tag/v0.9.0)为准。QL汉化按0.8.0制作，新增的石像鬼可能还有英文
 
 <table>
  <tr><th colspan="2">新增内容列表</th></tr>
- <tr><td rowspan="4">种族<br>Races</td><td>食人魔 Ogre，天生大型，吃个变巨术就超大型了</td></tr>
+ <tr><td rowspan="5">种族<br>Races</td><td>食人魔 Ogre，天生大型，吃个变巨术就超大型了。0.9.0给男性食人魔换了新模型</td></tr>
+ <tr><td>石像鬼 Gargoyle，能飞，天生防御+4、伤害减免10/魔法，自带两爪、一咬和一次抵撞。选的是种族，照样可以变形</td></tr>
  <tr><td>魔偶木灵 Wyrwood，构装体，正能量不能回血，得用完全修复之类的法术修</td></tr>
  <tr><td>地底侏儒 Svirfneblin</td></tr>
  <tr><td>穆纳夫里 Munavri</td></tr>
@@ -2499,7 +2501,8 @@
 > *安装方式：* **UMM**<br>
 > *修改内容：* 较多可选，包括核心规则<br>
 > *新增内容：* 大量<br>
-+ 大型MOD，增加很多新内容 
++ 大型MOD，增加很多新内容
++ 玩死灵召唤的可以看看Fix Cruoromancer和Fix Necromancer’s Staff，分别让指挥注能和死灵法师法杖也能管到队友召出来的不死生物
 + **特别注意，本MOD的滥强离谱东西很多，尤其是房规内容** 
 > **重要对游戏机制改变选项提示**<br>
 > **下列选项默认为关闭状态**<br>
@@ -3274,7 +3277,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *安装方式：* **UMM**<br>
 > *修改内容：* <br>
 > *新增内容：* 变体，专长，神话能力，法术等<br>
-+ 增加了新内容， **自带中文！** 推荐
++ **自带中文！** 玩卷轴的可以看看[0.7.0](https://gitgud.io/Kreaddy/mysticalmayhem/-/releases/v0.7.0)加的进阶职业Cyphermage和专长Cypher Magic。另有Paranoia、Borrowed Time、Heart of the Mammoth三个法术
 <table>
 <tr><th colspan="4">新增内容列表</th></tr> 
 <tr><td>类别</td>
@@ -4933,13 +4936,14 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/Nine%20Swords)**<br>
 > *安装方式：* **UMM**<br>
 > *新增内容：* 大名鼎鼎的九剑<br>
-+ 添加来自DND中九剑的武技系统。
-+ 旧档的Eternal Blade到了11级或以上，更新到[2.1.3](https://github.com/V0idhead/WOTRNineSwords/releases/tag/2.1.3)或之后的版本记得洗点，补上之前少给的步法
++ 军道之剑和贤者之剑各有两个变体，八个流派，100多项招式和16种战姿。这家用的是战争之路的裂时流（Riven Hourglass），顶替了原版九剑的暮日
++ 和下面的[3R扩展](#qqyx的3r扩展)不同，这家学会了就能用，不用提前备招
++ 旧档的永恒之刃（Eternal Blade）到了11级或以上，更新到[2.1.3](https://github.com/V0idhead/WOTRNineSwords/releases/tag/2.1.3)或之后的版本记得洗点，补上之前少给的战姿
 <table>
 <tr><th colspan="4">房规改动<br></th></tr>
        <tr><td colspan="5">所有武技无需像法师那样准备，而是像术士那样可以自由使用已知的武技</td></tr>
-       <tr><td colspan="5">军道之剑通过攻击一个敌人，如果命中则恢复2点武技点</td></tr>
-       <tr><td colspan="5">贤者之剑冥想一轮以恢复所有武技点</td></tr>
+       <tr><td colspan="5">军道之剑用移动动作发动恢复能力，打中敌人回2点武技点</td></tr>
+       <tr><td colspan="5">贤者之剑用一个整轮动作回满武技点</td></tr>
    <tr><td rowspan="11">专长<br></th></tr>
            <td colspan="2">武技专攻 Maneuver Focus<br>你的武技特别难以被人招架。效果：你的所有武技的豁免DC+1</td></tr>
            <td colspan="2">武技专攻（神话） Maneuver Focus (Mythic)<br>你的神话力量使你的武技更加难以被人招架。效果：将你的神话等级加入武技豁免DC中。</td></tr>
@@ -5142,10 +5146,13 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 
 ------------------------------------------- 
 ### [Ebon's Content Mod](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/758?tab=description)
-> *前置：* TabletopTweaks-Core WrathPatches(https://github.com/microsoftenator2022/WrathPatches)<br>
-> *中文：**[QL汉化](QuickLocalization用汉化文本/Localization/EbonsContentMod)**<br>
+> *前置：* TabletopTweaks-Core、[WrathPatches](https://github.com/microsoftenator2022/WrathPatches)<br>
+> *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/EbonsContentMod)**<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：
+> *新增内容：* 种族、职业、变体、吟游杰作、装备等<br>
++ 玩吟游诗人的可以留意一下，除了下面列的内容还有进阶职业Battle Herald和按桌面规则改的考古学家（Tabletop Archaeologist）
++ 加了8首吟游杰作，可以和PrestigePlus的杰作一起用。还有3件吟游诗人装备，军营商人和第三章的骷髅商人那儿记得看看
++ **存档已经用到的内容别随便关掉，可能会读不了档**
 <table>
 <tr><th colspan="5">新增内容列表<br></th></tr> 
   <tr><td rowspan="24">种族 Races</i></td>
@@ -5200,17 +5207,19 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 ------------------------------------------- 
 ### [DragonChanges](https://github.com/CasDragon/DragonChanges)
 > *前置：* 无，和部分MOD联动<br>
-> *中文：**[QL汉化](QuickLocalization用汉化文本/Localization/DragonChanges)**<br>
+> *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/DragonChanges)**<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：
-一个包含了作者不想做进修复MOD [DragonFixes](https://github.com/CasDragon/DragonFixes)的自定义额外内容的小型集合MOD
+> *新增内容：* 动物伙伴、法术、专长、神话能力等<br>
++ 作者把不想塞进修复MOD [DragonFixes](https://github.com/CasDragon/DragonFixes)的内容单独做了个合集，越加越多
 <table>
 <tr><th colspan="3">新增内容列表<br></th></tr> 
-  <tr><td rowspan="4">动物伙伴 Races</i></td>
+  <tr><td rowspan="4">动物伙伴</td>
        <td>鹫马 Hippogriff </td><td>变为通用动物伙伴</td></tr>
        <td>亡灵战马 Undead Horse</td><td></td></tr>
-       <td>独角兽 Unicorn</td><td></td></tr>
-       <td>狮鹫 Griffon</td><td>开发中，外观存在错误</td></tr>
+       <td>独角兽 Unicorn</td><td>1.25.4修正了骑乘位置</td></tr>
+       <td>狮鹫 Griffon</td><td>1.25.4修正了骑乘位置，补了坐骑说明和7级成长能力</td></tr>
+  <tr><td>法术</td><td colspan="2">烈焰火球术 Flaming Fireball、共用行动自如 Communal Freedom of Movement等。装了Ebon的内容MOD后，部分射线打死原目标会转火</td></tr>
+  <tr><td>神话能力</td><td colspan="2">神话虚招 Mythic Feint、无尽化身 Limitless Aspects等，后者让化形师的化身每天不限轮数</td></tr>
   <tr><td rowspan="2">专长</i></td>
        <td>强力投掷 Powerful Throw</td><td>你使用力量调整值取代敏捷调整值，来计算使用投掷武器时的远程攻击检定。同时你也可以对远程投掷武器应用猛力攻击专长，来替代致命瞄准。</td></tr>
        <td>强力之翼 Powerful Wings</td><td>你获得两次翼击攻击（2d8伤害），视为次要天生攻击。</td></tr>
@@ -5269,15 +5278,16 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 -------------------------------------------
 
 ### [Cowboys&Demons](https://github.com/Sumotoad987/Cowboys-and-Demons)
-> *前置：* 请参考N网页面的安装教程(https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1111)<br>
+> *前置：* 请参考[N网页面的安装教程](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1111)<br>
 > *中文：* **[QL汉化](QuickLocalization用汉化文本/Localization/Cowboys&Demons)**<br>
 > *安装方式：* **UMM**<br>
-> *新增内容：* 铳士、枪械武器与模型与相关内容<br>
+> *新增内容：* 铳士、变体、火器及模型等<br>
 + 仍处于开发阶段的mod，但核心内容已可使用
 <table>
-<tr><th colspan="5">新增内容列表<br></th></tr> 
-   <tr><td rowspan="2">职业<br></th></tr> 
-           <td colspan="2">铳士 Gunslinger</td></tr> 
+<tr><th colspan="3">新增内容列表<br></th></tr>
+ <tr><td>职业</td><td colspan="2">铳士 Gunslinger</td></tr>
+ <tr><td>变体</td><td colspan="2">海盗 Buccaneer、火枪大师 Musket Master</td></tr>
+ <tr><td>专长</td><td colspan="2">爆风射击 Blowout Shot、龙息射击 Dragon Shot、额外勇毅 Extra Grit</td></tr>
 <tr><td rowspan="6">炫技<br>Deeds</td>
 	<td>快速清膛<br>Quick Clear</td>
 		<td>1级时，只要有勇毅值，可通过标准动作或花费1点勇毅以移动动作移除火器的破损状态（限哑火导致）。</td>
@@ -5308,6 +5318,7 @@ C:\Users\你的用户名\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The R
 	<tr><td>弹仓装填<br>Chamber Loading</td>
 		<td>先进火器装填方式，移动动作可装满容量，搭配快速装填可降为自由动作。</td>
 <tr><td rowspan="5">武器<br>Firearms</td>
+    <td>霰弹枪<br>Shotgun</td><td>装独头弹打单个目标，基础射程20尺。换上霰弹就能打30尺锥形范围内的所有生物</td></tr>
 	<tr><td>滑膛枪<br>Musket</td>
 		<td>早期双手火器，比手枪射程远得多，单发装填。</td>
 	<tr><td>手枪<br>Pistol</td>
