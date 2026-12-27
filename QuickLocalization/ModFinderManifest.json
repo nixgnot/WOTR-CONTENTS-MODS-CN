@@ -17,13 +17,18 @@
   },
   "Version": {
     "Latest": {
-      "Version": "1.6.0",
-      "Url": "https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases/download/v1.6.0/QuickLocalization-1.6.0.zip",
+      "Version": "1.7.0",
+      "Url": "https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases/download/v1.7.0/QuickLocalization-1.7.0.zip",
       "Changelog": ""
     },
-    "LastUpdated": "2026-12-12T16:12:28Z",
+    "LastUpdated": "2026-12-27T06:17:19Z",
     "DeprecatedInGameVersion": "-",
     "VersionHistory": [
+      {
+        "Version": "1.7.0",
+        "Url": null,
+        "Changelog": "## QuickLocalization v1.7.0\n\n- 新增 UMM 设置菜单汉化。选择简体中文，在 QL 中更新对应汉化包，再用 Ctrl+F10 打开 TTT 的设置。重载译文无需重启，修改 TTT 规则后需重启游戏。\n- 首批适配 Base 2.6.18、Reworks 1.4.6、Flanking 0.2.1。[规则对照表](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN#tabletoptweaks-base)按现行菜单分类，列出默认开关、房规和效果。充裕施法、高等持久法术、精通重击（神话）等已按代码核对。\n- 菜单译文按 Mod 隔离，支持数字占位符、保留富文本、记录未翻译的菜单标签与提示。自制译文可放在 UMMLocalization 或 Custom。部分自绘控件需要单独适配。\n\n### 安装\n\n使用 ModFinder 或 UMM 安装 QuickLocalization-1.7.0.zip。手改过 config.json 请先备份。已有 1.6.0 的玩家需要同时更新本体与对应汉化包。\n\n[离线汉化包](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/releases/download/v1.7.0/QuickLocalization-Packs-1.7.0.zip)含 48 个包、95 份文件。手动安装时按需合并对应目录，请先备份同名文件。\n\n已通过 100 项单元测试、游戏程序集离线加载与 Harmony 菜单模拟测试。尚未实机验证游戏内排版。\n\n[使用说明](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN/blob/main/QL使用说明.md)"
+      },
       {
         "Version": "1.6.0",
         "Url": null,
@@ -36,7 +41,7 @@
       }
     ]
   },
-  "LastChecked": "2026-12-12T16:12:28Z",
+  "LastChecked": "2026-12-27T06:17:19Z",
   "Description": "# QuickLocalization\n\nExternal Chinese localization loader, updater, and mod localization auditor for **Pathfinder: Wrath of the Righteous** (UMM & Owlcat mods).\n\n### Features\n- **External Localization Loading**: Loads regular `MultiLocaleString` and TTT `SimpleName`-mapped JSON packs without modifying original mods.\n- **Incremental Auto-Update**: Checks and downloads updated Chinese localization packs directly from `WOTR-CONTENTS-MODS-CN` with SHA256 diffing, atomic file replacement, and mirror fallback.\n- **Untranslated Mod Detection & Feedback**: Scans installed UMM/Owlcat mods (disk & embedded resources), matches them against the repository, and provides a toggleable runtime English-text recorder to export Markdown feedback summaries and ready-to-translate JSON templates.\n- **UMM & ModFinder Auto-Update**: Supports both UMM `Repository.json` and ModFinder external manifest updates; upgrading preserves your `Localization/`, `TTTLocalization/`, `Settings.xml`, and `Feedback/` directories.\n\n---\n\n# QuickLocalization（正义之怒外挂汉化工具）\n\n面向《开拓者：正义之怒》的外挂式 Mod 汉化加载、增量更新与未汉化检测工具。\n\n### 主要功能\n- **外挂加载与热重载**：无需修改原 Mod，支持标准 `MultiLocaleString` 及 TTT `SimpleName` 动态重映射（O(N+M) 索引优化），支持切换语言及蓝图加载后自动覆盖。\n- **汉化包增量更新与本体自检**：支持基于 SHA256 哈希的精确比对与增量更新、分段 URL 转义、镜像故障转移、启动自动检查及可选启动静默自动更新，并提示 QuickLocalization 本体新版。\n- **未汉化 Mod 识别与反馈导出**：联合静态文件/DLL嵌入资源扫描与运行时追踪，识别已安装 UMM/Owlcat Mod 的汉化状态；提供「记录未汉化文本（用于反馈）」开关，可一键复制 Markdown 反馈摘要或导出待翻译 JSON 模板。\n",
   "HomepageUrl": "https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN",
   "Tags": [
