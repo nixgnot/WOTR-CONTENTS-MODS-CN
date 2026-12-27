@@ -13,14 +13,14 @@
         "Settings.json",
         "Spells.json"
       ],
-      "lastUpdate": "2026-12-12T16:01:46Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
         "Archetypes.json": "ca763fdbf0357762e452d0290cbbb627f1641ce402715c82536f3af19985ddc3",
         "BugFixes.json": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
         "ClassFeatures.json": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
         "Components.json": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
-        "Features.json": "ec5ce5b2a5d2f6cb1f2c07520baad6ee86dc8c557ec154b9355068a777548a9d",
-        "Homebrew.json": "14eeab55dbb99ce1327b9b5ccec80ca5f1e3b53a733ece5b3743f8007ce90ccb",
+        "Features.json": "82f3b53bac34c2a2f0de833ae68f5aee934947d74d6212bc48d8299d128f2a01",
+        "Homebrew.json": "b6241ae1181badad0410d8c313fad4e436fa4ad053ef274dc045ebd8dc81792e",
         "Settings.json": "4b0b250ce37e7d75937d14e33f6bd2c7b69552e72b1bcfe0a4d1ccdeb19d6f4d",
         "Spells.json": "691d84118c8723c790c686e33e3da88d8f55703ff05d9b2d0bc6e90c84b14eb4"
       },
@@ -56,7 +56,7 @@
         "Settings.json",
         "UI.json"
       ],
-      "lastUpdate": "2026-12-12T16:01:46Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
         "Abilities.json": "8bd98f98afd3605cd9e5d7003eed1147889f9b915ef58a0d3c0c6ddb45fc8def",
         "Attunement.json": "48a72c20f4d3f02b72609f9134cdd156f87c8797255ad7afae9694077ce45485",
@@ -64,7 +64,7 @@
         "LegendaryArmor.json": "25a034136db1b0e5fdb29ab23b49d12228c1b998ccb5b287204cc0028a0b174a",
         "LegendaryGifts.json": "0a09f5652e125fc21343913b28df2f9c588e7768bd641f97c83aed357841bd7e",
         "LegendaryWeapon.json": "2a69de3e86da0b6c95dce0f98f4d08098298d8dcff15147294d96029f82066ea",
-        "Settings.json": "cb57f52df428e41cdb978018fb9e8cb915fe70276bc50817322e79ba920a78cb",
+        "Settings.json": "d8a478c625a6663b19907bf114830745373b09f7df3722f54e287f6c0195776a",
         "UI.json": "279bebbfe03e3ad51b3d0c740e396a0c8369d3d47debb6754dfe9edb2dfc41c4"
       },
       "modIds": [
@@ -176,9 +176,9 @@
       "files": [
         "Cowboys&Demons.json"
       ],
-      "lastUpdate": "2026-09-06T10:59:34Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "Cowboys&Demons.json": "69ff991e857f0484e101f2a27609fc921d343efe61bcc6dfa20d7336ddacf632"
+        "Cowboys&Demons.json": "fa1f880fe49a196a1320f15dc3525a9879de20ff6978d15b14137542e3e39515"
       },
       "modIds": [
         "Cowboys&Demons",
@@ -205,9 +205,9 @@
       "files": [
         "DragonChanges.json"
       ],
-      "lastUpdate": "2026-12-12T14:48:24Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "DragonChanges.json": "84c8c1f88f5c63528ae6e3946539114af07499198b0330770bfbcb0c90fe7086"
+        "DragonChanges.json": "3823a40eb390b4f3c1dd220bb9ab229833cd1d3a9757c21e84e98eb2c7d5ff45"
       },
       "modIds": [
         "DragonChanges"
@@ -219,9 +219,9 @@
       "files": [
         "LocalizedStrings.json"
       ],
-      "lastUpdate": "2026-12-12T14:44:40Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "LocalizedStrings.json": "091eb10ce0a48f89768ae5e0d189e71689139ee702c57ebd4e06645fbef62884"
+        "LocalizedStrings.json": "74d84a5033b330d50b053254a3106a6e035110f7f06586b80cd1f45ec343eea5"
       },
       "modIds": [
         "DragonFixes",
@@ -234,9 +234,9 @@
       "files": [
         "EbonsContentMod.json"
       ],
-      "lastUpdate": "2026-12-12T16:01:46Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "EbonsContentMod.json": "6f2321afbceb1433ddd4eb3169a32d9de06a5f84ab16ee910e1066a1e21a4134"
+        "EbonsContentMod.json": "30132ee666caf88d85d22225f345fee5f39d8e233217d235b891424b5068b90a"
       },
       "modIds": [
         "EbonsContentMod",
@@ -337,9 +337,9 @@
       "files": [
         "MagicArmory.json"
       ],
-      "lastUpdate": "2024-05-05T00:52:13Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "MagicArmory.json": "8a1620dd616a29f6ddd0514c3d8f8b2a051be25a984ad895f837f98abbd1de01"
+        "MagicArmory.json": "51992a72ca18461f1da853f0320aff43490517081d668192e53aadb30edd5f61"
       },
       "modIds": [
         "MagicArmory"
@@ -351,9 +351,9 @@
       "files": [
         "MediumClass.json"
       ],
-      "lastUpdate": "2026-09-24T19:26:06Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "MediumClass.json": "18206a4e07c3360ac7b0fabb75f64ba450559cae0daabe4a5d986f832e71bd0d"
+        "MediumClass.json": "bb0fc3d3c0f47b75232e1fd793cda6e3dcd06e1cb55b2552c251be4b62aea1da"
       },
       "modIds": [
         "MediumClass"
@@ -369,11 +369,11 @@
         "Homebrew.json",
         "Settings.json"
       ],
-      "lastUpdate": "2026-12-12T14:48:24Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
         "Archetypes.json": "af13bbf91310d50d206958ec2d5b1985bde41e525da01707c0e0e7cd08984234",
-        "ClassFeatures.json": "e8c67e3579984f299b79bb0172684623db5ea6f543e77d93005f09b8c8c20e6d",
-        "Features.json": "9284342c5b929feab452ce22135c3ec4a704efbd9622ab96afb038313053da0a",
+        "ClassFeatures.json": "405f4aee38564a21ccc7ab8d74d4fd7feb77bd3060a871f35726257a48508440",
+        "Features.json": "898a5631aa89becb0b148e2b74c90bef73ccbe8a1e1700afc727d70256288a90",
         "Homebrew.json": "4423d6a366627cf28f29fc1ed8f7acbcc5268b7eeaaf5c56642a7fe3f6752149",
         "Settings.json": "694929e1799b6324ec1bde085c39c3819493b059d85dce1d8124fbc872c667a4"
       },
@@ -415,9 +415,9 @@
       "files": [
         "Nine Swords.json"
       ],
-      "lastUpdate": "2026-12-12T14:47:13Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "Nine Swords.json": "0d667adaa662826d969db762f07db4f1571a95b96928229977b3ab3210319d93"
+        "Nine Swords.json": "a721ed2390bf9a01efe75a67150b4a21abdf3a3c481f545997606d02bd2092ac"
       },
       "modIds": [
         "VoidHeadWOTRNineSwords",
@@ -567,14 +567,14 @@
         "Spells.json",
         "Units.json"
       ],
-      "lastUpdate": "2026-12-12T16:03:57Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
         "CharacterClasses.json": "c1af633d0a1d03b64d622b1ce48651e49ece6b48d1fb05a218dd0075af3f42f8",
-        "Features.json": "9cbf0d503209a8bd5cb837b21cf1c3786419865f8c2cc805e8e6244084a50436",
+        "Features.json": "43424d2dc9e8e9ae41035afeb272289e68d4724915c106efc11ba22ce5fb6d03",
         "Other.json": "5cada29124805d8e0454dc5b67225bbf87075cffd53418e9c56f674708220e2c",
         "Progression.json": "94f34d06874c633eec1f2a0a6d30ba92f7754b7368b1129b60dadd1a1c7dca36",
         "Scrolls.json": "8e486e655d340c7d5d5b8941deb0393b49460a15620efbcc57b28dd9e29149c9",
-        "Settings.json": "4d32d2958b16c179044bb08f34a69775c308147e45ab244b7e9eb572af47c700",
+        "Settings.json": "15357f1228cda58eaef17b8041f964b8161f5315f0ecd2eb52d72314535d24c3",
         "Spells.json": "262ce98bd3a3c2d746fc2fb0ca55280fea39e9e1c24bb81f40a9b4ed4a3e2439",
         "Units.json": "e3ce71b9bcc551094eb4174db41bb973c35fde5117421bb59faf1efb4bec1889"
       },
@@ -653,9 +653,9 @@
       "files": [
         "IsekaiMod.json"
       ],
-      "lastUpdate": "2026-12-12T15:54:46Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "IsekaiMod.json": "780bddea2a73f6e55f9679961594f602839cf9fe102ecb81527197e5a5263729"
+        "IsekaiMod.json": "fed5442d03f0ec7905fe3882718a7894b841ed84644bc1f0984cfa6e5550b4e0"
       },
       "modIds": [
         "IsekaiMod"
@@ -667,9 +667,9 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2026-12-05T16:40:01Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "LocalizationPack.json": "45a8f8a2755a0486015ae0ee4008dcc4c4f2c6279037a6367b1e42c25b564e24"
+        "LocalizationPack.json": "a667d2b6409ab1a34e5db7f407ad06299de325908f346ae494c973561a63f109"
       },
       "modIds": [
         "MicroscopicContentExpansion"
@@ -723,9 +723,9 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2026-12-12T15:51:54Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "LocalizationPack.json": "f7ee3ed132d7624e4f36535795fde834966a2f1f7ea7fc884e152a1da18652de"
+        "LocalizationPack.json": "fca459fd33c76144411e9e0ae00e25d2c13dfe8652d8b17e175015478cbac0a1"
       },
       "modIds": [
         "TabletopTweaks-Base"
@@ -737,9 +737,9 @@
       "files": [
         "LocalizationPack.json"
       ],
-      "lastUpdate": "2026-12-12T15:51:54Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "LocalizationPack.json": "f1b866cf42d4c30783a5dcca77aaedfd2f655196f78bedb18cd01cadf1842611"
+        "LocalizationPack.json": "8a13b965e48af661a634c25c45056570655d0e20f277fa83f0c1762d5e41d155"
       },
       "modIds": [
         "TabletopTweaks-Reworks"
@@ -765,9 +765,9 @@
       "files": [
         "TomeOfTheFirebird.json"
       ],
-      "lastUpdate": "2026-12-12T14:14:15Z",
+      "lastUpdate": "2026-12-27T05:50:34Z",
       "fileHashes": {
-        "TomeOfTheFirebird.json": "82dd5ad7a972e7cfd9201c6ac36cb6b9afb6d7bffdca9d286e3b8b097ae33649"
+        "TomeOfTheFirebird.json": "5d18d4ab4569614f00453c280fd36a6be64871f76ec30faf6e8ddaf2f683821e"
       },
       "modIds": [
         "TomeOfTheFirebird"
