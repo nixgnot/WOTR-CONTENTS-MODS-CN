@@ -616,6 +616,20 @@
         "WorldCrawl",
         "WrathScaling"
       ]
+    },
+    {
+      "desc": "WrathMods.KitchenSink",
+      "target": "WrathMods.KitchenSink",
+      "files": [
+        "WrathMods.KitchenSink.json"
+      ],
+      "lastUpdate": "2026-12-27T04:55:51Z",
+      "fileHashes": {
+        "WrathMods.KitchenSink.json": "bc383a7305544bb67eff000e8de6fa7d56b3e5106ec99e9c2ab87a2296d27dd3"
+      },
+      "modIds": [
+        "WrathMods.KitchenSink"
+      ]
     }
   ],
   "TTTLocalizationList": [
